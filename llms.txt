@@ -14,7 +14,7 @@ Profiles: [LinkedIn](https://www.linkedin.com/in/tetiana-kotolup/) · [GitHub](h
 ## Featured case studies
 
 - [SERP Extractor (INIZIO practical test)](https://tetianakotolup.com/20.html): one-input web app returning organic Google page-1 results as JSON/CSV; Node.js, TypeScript, Express; 61 unit tests, Playwright end-to-end tests on 9 devices, WCAG 2.2 AA check; built with AI assistance (Claude), stated openly
-- [AI Trading Journal](https://tetianakotolup.com/19.html): personal trading workspace with strategy desk, pre-trade risk sizing, performance dashboard, MT5 import and server-side AI reviews; vanilla JavaScript and Supabase
+- [AI Trading Journal](https://tetianakotolup.com/19.html): personal trading workspace with a TradingView-style Pro Terminal on live Binance data, AI market forecast (technical summary + Claude analysis with live news), futures positioning, Polymarket macro odds, a forecast accuracy log, a gold and metals desk, strategy desk, pre-trade risk sizing, performance dashboard, MT5 import and server-side AI reviews; vanilla JavaScript and Supabase
 - [AURELIUS — Universal AI Search Agent](https://tetianakotolup.com/18.html): demo of an AI research agent — one query to sources, evidence checks, deduplication, CSV/XLSX/PDF/JSON export, Telegram delivery; Next.js, TypeScript
 - [RealityPraha — AI ticket routing & SLA agent](https://tetianakotolup.com/17.html): classifies client e-mails for a real-estate office, assigns an owner, calculates SLA deadlines and escalates; n8n + OpenAI
 - [Apulia Olive Oil CZ](https://tetianakotolup.com/16.html): multilingual e-shop — product data, payment gateway, Google Ads, GDPR Consent Mode v2
