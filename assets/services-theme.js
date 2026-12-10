@@ -10,6 +10,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const button = document.querySelector('.theme-toggle');
+    if (!button) return;
     button.setAttribute('aria-pressed', String(page.dataset.theme === 'light'));
     button.hidden = false;
     button.addEventListener('click', () => {
