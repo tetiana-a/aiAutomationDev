@@ -17,6 +17,9 @@ header, main, footer { width: min(100% - 2.5rem, 67rem); margin-inline: auto; }
 header, footer { padding-block: 1.25rem; }
 nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
 nav { justify-content: space-between; }
+.language-links { display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
+.language-links a { display: inline-flex; align-items: center; min-height: 2rem; }
+.language-links a[aria-current="page"] { color: var(--text); font-weight: 680; }
 .brand { color: var(--text); font-weight: 680; }
 section { padding-block: clamp(2.2rem, 6vw, 4.5rem); border-top: 1px solid var(--border); }
 h1, h2, h3 { font-family: Georgia, serif; line-height: 1.12; }
