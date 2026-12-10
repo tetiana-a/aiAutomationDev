@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="128x128" href="icon128.png">
 
 <!-- === Основне SEO === -->
-<meta name="description" content="Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations, and full-stack applications for businesses in Brno, Prague and remotely.">
+<meta name="description" content="Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations for businesses in Europe and worldwide. Based in Brno, Czechia.">
 <meta name="keywords" content="AI automation developer, n8n developer, AI voice agent developer, Telegram bot developer, OpenAI integration, Anthropic Claude developer, full-stack AI developer, AI SaaS developer">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -29,7 +29,7 @@
 <!-- === Open Graph === -->
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Tetiana Kotolup | AI Automation Developer – Brno &amp; Prague">
-<meta property="og:description" content="Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations, and full-stack applications for businesses in Brno, Prague and remotely.">
+<meta property="og:description" content="Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations for businesses in Europe and worldwide. Based in Brno, Czechia.">
 <meta property="og:image" content="https://tetianakotolup.com/foto.jpeg">
 <meta property="og:url" content="https://tetianakotolup.com/">
 <meta property="og:locale" content="en_US">
@@ -38,7 +38,7 @@
 <!-- === Twitter/X Card === -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tetiana Kotolup | AI Automation Developer – Brno &amp; Prague">
-<meta name="twitter:description" content="Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations, and full-stack applications for businesses in Brno, Prague and remotely.">
+<meta name="twitter:description" content="Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations for businesses in Europe and worldwide. Based in Brno, Czechia.">
 <meta name="twitter:image" content="https://tetianakotolup.com/foto.jpeg">
 
 <!-- === Structured Data (JSON-LD): Person / ProfessionalService ===
@@ -245,6 +245,8 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;o
 .hero-avatar{width:200px;height:200px;border-radius:50%;object-fit:cover;border:2px solid var(--line2);opacity:0;animation:fadeUp .7s .42s both;flex-shrink:0;margin-bottom:8px;filter:grayscale(20%)}
 @media(max-width:480px){.hero-avatar{width:68px;height:68px}}
 .hero-role{margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--txt3);opacity:0;animation:fadeUp .7s .55s both;line-height:2}
+.hero-service-languages{display:flex;flex-wrap:wrap;gap:.2rem .8rem}
+.hero-service-languages a{color:var(--txt);text-decoration:underline;text-underline-offset:.2em;display:inline-flex;align-items:center;min-height:28px}
 .hero-service-link{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:var(--txt);text-decoration:underline;text-underline-offset:.25em}
 .hero-desc{margin-top:24px;max-width:560px;font-size:18px;color:var(--txt2);line-height:1.8;opacity:0;animation:fadeUp .7s .65s both}
 .hero-stats{display:flex;flex-wrap:wrap;gap:40px;margin-top:60px;padding-top:40px;border-top:1px solid var(--line);opacity:0;animation:fadeUp .7s .75s both}
@@ -570,7 +572,7 @@ body{font-size:16px;letter-spacing:.005em}
       <a href="#skills" data-i18n="nav_skills">Skills</a>
       <a href="#certs" data-i18n="nav_certs">Certs</a>
       <a href="#projects" data-i18n="nav_projects">Projects</a>
-      <a href="/services/" data-i18n="nav_services">Services</a>
+      <a href="/services/" data-i18n="nav_services" data-services-link>Services</a>
       <a href="#otherwork" class="minor" data-i18n="nav_otherwork">Other Experience</a>
       <a href="#faq" class="minor">FAQ</a>
     </nav>
@@ -597,7 +599,7 @@ body{font-size:16px;letter-spacing:.005em}
   <a href="#skills" data-i18n="nav_skills" onclick="closeMob()">Skills</a>
   <a href="#certs" data-i18n="nav_certs" onclick="closeMob()">Certs</a>
   <a href="#projects" data-i18n="nav_projects" onclick="closeMob()">Projects</a>
-  <a href="/services/" data-i18n="nav_services">Services</a>
+  <a href="/services/" data-i18n="nav_services" data-services-link>Services</a>
   <a href="#otherwork" class="minor" data-i18n="nav_otherwork" onclick="closeMob()">Other Experience</a>
   <a href="#faq" class="minor" onclick="closeMob()">FAQ</a>
   <div class="mobile-lang-row">
@@ -636,8 +638,13 @@ body{font-size:16px;letter-spacing:.005em}
       <h1 class="hero-name">Tetiana<br><em>Kotolup</em></h1>
     </div>
     <div class="hero-role">n8n · OpenAI GPT-4o · Anthropic Claude · Telegram Bot API · AI Voice Agents · Node.js · TypeScript · PostgreSQL · React</div>
-    <p class="hero-desc" data-i18n="hero_desc">Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations, and full-stack applications for businesses in Brno, Prague and remotely.</p>
-    <a class="hero-service-link" href="/services/" data-i18n="hero_services">Discuss a project</a>
+    <p class="hero-desc" data-i18n="hero_desc">Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations for businesses in Europe and worldwide. Based in Brno, Czechia.</p>
+    <a class="hero-service-link" href="/services/" data-i18n="hero_services" data-services-link>Discuss a project</a>
+    <div class="hero-service-languages" aria-label="Service languages">
+      <a href="/cs/sluzby/" hreflang="cs" lang="cs">Čeština</a>
+      <a href="/uk/posluhy/" hreflang="uk" lang="uk">Українська</a>
+      <a href="/ru/uslugi/" hreflang="ru" lang="ru">Русский</a>
+    </div>
     <div class="hero-stats">
       <div><div class="stat-n">20</div><div class="stat-l" data-i18n="stat_projects">Projects</div></div>
       <div><div class="stat-n">9</div><div class="stat-l" data-i18n="stat_certs">Certificates</div></div>
@@ -1281,7 +1288,7 @@ en:{
   btn_details:"Details",btn_site:"Website ↗",btn_bot:"Telegram Bot ↗",btn_github:"GitHub ↗",
   hero_eyebrow:"AI Automation Developer · Automation and Full-Stack · AI Voice Agents · Full-Stack AI Products",
   hero_hint:"Move your mouse to reveal",
-  hero_desc:"Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations, and full-stack applications for businesses in Brno, Prague and remotely.",
+  hero_desc:"Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations for businesses in Europe and worldwide. Based in Brno, Czechia.",
   stat_projects:"Projects",stat_certs:"Certificates",stat_saas:"Live SaaS",stat_first:"AI-first approach",
   about_title:"About me",about_who_lbl:"Who I am",
   about_who_p1:"<strong>Tetiana Kotolup</strong> — AI Automation Developer · Automation and Full-Stack. I build n8n automations, AI voice agents, Telegram AI bots, and full-stack AI SaaS products with Node.js, TypeScript, PostgreSQL, OpenAI, Anthropic Claude and React.",
@@ -2573,6 +2580,8 @@ const skKeys=[['sk1_name','sk1_desc'],['sk2_name','sk2_desc'],['sk3_name','sk3_d
 function applyLang(lang){
   curLang=lang;localStorage.setItem('tk_lang',lang);
   const t=i18n[lang];
+  const servicesPath={cs:'/cs/sluzby/',uk:'/uk/posluhy/',ru:'/ru/uslugi/'}[lang] || '/services/';
+  document.querySelectorAll('[data-services-link]').forEach(link=>{link.href=servicesPath});
   document.documentElement.setAttribute('data-lang',lang);
   document.documentElement.setAttribute('lang',lang==='uk'?'uk':lang==='ru'?'ru':lang==='cs'?'cs':'en');
   document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(t[k]!==undefined)el.innerHTML=t[k]});

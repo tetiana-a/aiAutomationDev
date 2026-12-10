@@ -138,16 +138,38 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tetianakotolup.com/services/</loc>
+    <loc>https://tetianakotolup.com/cs/sluzby/</loc>
     <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/sluzby/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/posluhy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/uslugi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/services/"/>
     <lastmod>2026-12-10</lastmod>
   </url>
   <url>
-    <loc>https://tetianakotolup.com/cs/sluzby/</loc>
+    <loc>https://tetianakotolup.com/services/</loc>
     <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/sluzby/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/posluhy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/uslugi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/services/"/>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/uk/posluhy/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/sluzby/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/posluhy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/uslugi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/services/"/>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/ru/uslugi/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/sluzby/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/posluhy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/uslugi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/services/"/>
     <lastmod>2026-12-10</lastmod>
   </url>
