@@ -370,17 +370,22 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;o
 .proj-folder:hover{border-color:var(--txt3)}
 .folder-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 28px;cursor:pointer;transition:background .2s;user-select:none}
 .folder-header:hover{background:var(--bg2)}
+summary.folder-header::-webkit-details-marker{display:none}
+summary.folder-header:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+summary .folder-title,summary .folder-sub{display:block}
+.cert-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0}
+#certFolder .certs-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .folder-left{display:flex;align-items:center;gap:14px;min-width:0}
 .folder-icon{width:36px;height:36px;border:1px solid var(--line2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;background:var(--tag)}
 .folder-title{font-family:'Playfair Display',serif;font-size:19px;color:var(--txt);line-height:1.3}
 .folder-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--txt3);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
 .folder-chevron{width:18px;height:18px;color:var(--txt3);transition:transform .35s cubic-bezier(.4,0,.2,1);flex-shrink:0}
-.proj-folder.open .folder-chevron{transform:rotate(180deg)}
+.proj-folder:is(.open,[open]) .folder-chevron{transform:rotate(180deg)}
 .folder-right{display:flex;align-items:center;gap:14px;flex-shrink:0}
 .folder-badge{display:flex;align-items:center;gap:6px;background:var(--txt);color:var(--bg);font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.04em;padding:6px 12px;border-radius:100px;flex-shrink:0;animation:badgePulse 2.2s ease-in-out infinite}
 .folder-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--bg);opacity:.6;animation:badgeDot 2.2s ease-in-out infinite}
-.proj-folder.open .folder-badge{animation:none}
-.proj-folder.open .folder-badge::before{animation:none;opacity:.3}
+.proj-folder:is(.open,[open]) .folder-badge{animation:none}
+.proj-folder:is(.open,[open]) .folder-badge::before{animation:none;opacity:.3}
 @keyframes badgePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.07);opacity:.85}}
 @keyframes badgeDot{0%,100%{opacity:.4}50%{opacity:1}}
 .folder-body{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1)}
@@ -438,7 +443,7 @@ body{font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rend
 .faq-q{font-size:16px}.faq-a{font-size:13px}
 .ft-name{font-size:19px}
 .lead{font-size:13.5px}
-.a-cell,.job-item,.p-card,.c-card,.value-card,.faq-item,.license-box,.edu-box,.mini-item,.sk-row,.folder-hdr,#prodFolder{
+.a-cell,.job-item,.p-card,.c-card,.value-card,.faq-item,.license-box,.edu-box,.mini-item,.sk-row,.folder-hdr,#certFolder,#prodFolder{
   background:color-mix(in srgb,var(--bg2) 55%,transparent);
   border:1px solid color-mix(in srgb,var(--txt) 12%,transparent);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:6px}
@@ -511,7 +516,7 @@ body{font-size:16px;letter-spacing:.005em}
 .job-list li::before,.c-list li::before,.app-item::before{position:absolute;left:0;top:.15em;margin:0}
 
 /* ===== borderless glass: 90% / 95% transparent ===== */
-.a-cell,.job-item,.p-card,.c-card,.value-card,.faq-item,.mini-item,.case-box,.status-note,.folder-hdr,#prodFolder,.sk-row{
+.a-cell,.job-item,.p-card,.c-card,.value-card,.faq-item,.mini-item,.case-box,.status-note,.folder-hdr,#certFolder,#prodFolder,.sk-row{
   background:color-mix(in srgb,var(--txt) 10%,transparent)!important;border:0!important;box-shadow:none!important;outline:0}
 .edu-box,.license-box,.c-blk,.case-box .c-blk,.case-hdr,.pat-head{
   background:color-mix(in srgb,var(--txt) 5%,transparent)!important;border:0!important;box-shadow:none!important}
@@ -636,7 +641,7 @@ body{font-size:16px;letter-spacing:.005em}
     <div class="hero-stats">
       <div><div class="stat-n">20</div><div class="stat-l" data-i18n="stat_projects">Projects</div></div>
       <div><div class="stat-n">9</div><div class="stat-l" data-i18n="stat_certs">Certificates</div></div>
-      <div><div class="stat-n">3</div><div class="stat-l" data-i18n="stat_cases">Case studies</div></div>
+      <div><div class="stat-n" id="caseCount">4</div><div class="stat-l" data-i18n="stat_cases">Case studies</div></div>
     </div>
   </div>
 </section>
@@ -856,66 +861,73 @@ body{font-size:16px;letter-spacing:.005em}
 </section>
 <section class="sec" id="certs">
   <div class="wrap">
-    <div class="sec-head rv">
-      <span class="sec-num">04</span>
-      <h2 class="sec-title" data-i18n="certs_title">Certificates</h2>
-    </div>
-    <div class="certs-grid">
-      <div class="c-card rv rv-d1">
-        <div class="c-iss">GoIT · Course Certificate · Unique ID 46370</div>
-        <div class="c-name">AI Automator</div>
-        <div class="c-desc" data-i18n="cert9_desc">243-hour program: no-code automation with n8n, prompt engineering & AI agents, marketing/sales/customer-service automation, production-ready AI agent build</div>
-        <div class="c-foot"><span class="c-date">18 Jun 2026</span><a href="https://github.com/tetiana-a/aiAutomationDev/blob/main/Tetiana%20Kotolup%20(2).pdf" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
+    <details class="proj-folder" id="certFolder">
+      <summary class="folder-header">
+        <h2 class="cert-summary">
+          <span class="folder-left"><span class="sec-num">04</span><span class="sec-title" data-i18n="certs_title">Certificates</span></span>
+          <span class="folder-right" aria-hidden="true">
+            <span class="folder-badge">+9</span>
+            <svg class="folder-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </h2>
+      </summary>
+      <div class="certs-grid">
+        <div class="c-card rv rv-d1">
+          <div class="c-iss">GoIT · Course Certificate · Unique ID 46370</div>
+          <div class="c-name">AI Automator</div>
+          <div class="c-desc" data-i18n="cert9_desc">243-hour program: no-code automation with n8n, prompt engineering & AI agents, marketing/sales/customer-service automation, production-ready AI agent build</div>
+          <div class="c-foot"><span class="c-date">18 Jun 2026</span><a href="https://github.com/tetiana-a/aiAutomationDev/blob/main/Tetiana%20Kotolup%20(2).pdf" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
+        </div>
+        <div class="c-card rv rv-d2">
+          <div class="c-iss">Alison · CPD Certified · Diploma</div>
+          <div class="c-name">Advanced Diploma in Brain and Behaviour</div>
+          <div class="c-desc" data-i18n="cert1_desc">Cognitive processes and behavioural patterns — strengthens building human-centred automations</div>
+          <div class="c-foot"><span class="c-date">01 Jan 2026</span><a href="https://alison.com/verify/676d6c5a6d" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
+        </div>
+        <div class="c-card rv rv-d3">
+          <div class="c-iss">Alison · CPD Certified · Certificate</div>
+          <div class="c-name">AI Marketing</div>
+          <div class="c-desc" data-i18n="cert2_desc">AI in marketing: content automation, personalisation, analytics. Business context for marketing automation</div>
+          <div class="c-foot"><span class="c-date">28 Jun 2025</span><a href="https://alison.com/verify/77a395484d" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
+        </div>
+        <div class="c-card rv rv-d4">
+          <div class="c-iss">EITCI Brussels · 2 ECTS · 86.67%</div>
+          <div class="c-name">HTML &amp; CSS Fundamentals</div>
+          <div class="c-desc" data-i18n="cert3_desc">Responsive layout, Flexbox, Grid, CSS animations, forms, validation</div>
+          <div class="c-foot"><span class="c-date">Aug 2024</span><a href="https://www.eitci.org/certificatesupplement?id=EITC/WD/HCF/YTE24004731&t=fdL6fN2J3ctfWKrm" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
+        </div>
+        <div class="c-card rv rv-d1">
+          <div class="c-iss">EITCI Brussels · 2 ECTS · 86.67%</div>
+          <div class="c-name">JavaScript Fundamentals</div>
+          <div class="c-desc" data-i18n="cert4_desc">Functions, arrays, objects, DOM, event listeners, debugging, Chrome DevTools</div>
+          <div class="c-foot"><span class="c-date">Aug 2024</span><a href="https://www.eitci.org/certificatesupplement?id=EITC/WD/JSF/YTE24004731&t=jpd7VPm9gh8X1qqW" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
+        </div>
+        <div class="c-card rv rv-d2">
+          <div class="c-iss">EITCI Brussels · 2 ECTS · 66.67%</div>
+          <div class="c-name">Google Cloud Platform</div>
+          <div class="c-desc" data-i18n="cert5_desc">Compute Engine, Cloud Storage, BigQuery, Kubernetes Engine, Cloud Functions, GCP security</div>
+          <div class="c-foot"><span class="c-date">Jul 2024</span><a href="https://www.eitci.org/certificatesupplement?id=EITC/CL/GCP/YTE24004731&t=tG3TSjfFds5LmmHc" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
+        </div>
+        <div class="c-card rv rv-d3">
+          <div class="c-iss">EITCI Brussels · 2 ECTS · 60%</div>
+          <div class="c-name">PHP &amp; MySQL Fundamentals</div>
+          <div class="c-desc" data-i18n="cert6_desc">Back-end development, databases, forms, sessions, XSS protection, error handling</div>
+          <div class="c-foot"><span class="c-date">Feb 2026</span><a href="https://eitci.org/val?id=EITC/WD/PMSF/YTE24004731&t=f6VF6kMpXql5vpQ9" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
+        </div>
+        <div class="c-card rv rv-d4">
+          <div class="c-iss">Great Learning · Certificate of Completion</div>
+          <div class="c-name">ChatGPT for Business Communication</div>
+          <div class="c-desc" data-i18n="cert7_desc">ChatGPT in business communication: automating correspondence, reports and presentations</div>
+          <div class="c-foot"><span class="c-date">30 Jul 2025</span><a href="https://www.mygreatlearning.com/certificate/YOJKHQQT" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
+        </div>
+        <div class="c-card rv rv-d1">
+          <div class="c-iss">Femme Palette · 6-Month Mentoring Program</div>
+          <div class="c-name">Mentoring for Professionals</div>
+          <div class="c-desc" data-i18n="cert8_desc">12 hours of 1-to-1 mentorship from industry experts: goal setting, career development, strategy</div>
+          <div class="c-foot"><span class="c-date">—</span><a href="https://certificate.femmepalette.com/verify/YWMI9J0OKAM4/" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
+        </div>
       </div>
-      <div class="c-card rv rv-d2">
-        <div class="c-iss">Alison · CPD Certified · Diploma</div>
-        <div class="c-name">Advanced Diploma in Brain and Behaviour</div>
-        <div class="c-desc" data-i18n="cert1_desc">Cognitive processes and behavioural patterns — strengthens building human-centred automations</div>
-        <div class="c-foot"><span class="c-date">01 Jan 2026</span><a href="https://alison.com/verify/676d6c5a6d" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
-      </div>
-      <div class="c-card rv rv-d3">
-        <div class="c-iss">Alison · CPD Certified · Certificate</div>
-        <div class="c-name">AI Marketing</div>
-        <div class="c-desc" data-i18n="cert2_desc">AI in marketing: content automation, personalisation, analytics. Business context for marketing automation</div>
-        <div class="c-foot"><span class="c-date">28 Jun 2025</span><a href="https://alison.com/verify/77a395484d" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
-      </div>
-      <div class="c-card rv rv-d4">
-        <div class="c-iss">EITCI Brussels · 2 ECTS · 86.67%</div>
-        <div class="c-name">HTML &amp; CSS Fundamentals</div>
-        <div class="c-desc" data-i18n="cert3_desc">Responsive layout, Flexbox, Grid, CSS animations, forms, validation</div>
-        <div class="c-foot"><span class="c-date">Aug 2024</span><a href="https://www.eitci.org/certificatesupplement?id=EITC/WD/HCF/YTE24004731&t=fdL6fN2J3ctfWKrm" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
-      </div>
-      <div class="c-card rv rv-d1">
-        <div class="c-iss">EITCI Brussels · 2 ECTS · 86.67%</div>
-        <div class="c-name">JavaScript Fundamentals</div>
-        <div class="c-desc" data-i18n="cert4_desc">Functions, arrays, objects, DOM, event listeners, debugging, Chrome DevTools</div>
-        <div class="c-foot"><span class="c-date">Aug 2024</span><a href="https://www.eitci.org/certificatesupplement?id=EITC/WD/JSF/YTE24004731&t=jpd7VPm9gh8X1qqW" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
-      </div>
-      <div class="c-card rv rv-d2">
-        <div class="c-iss">EITCI Brussels · 2 ECTS · 66.67%</div>
-        <div class="c-name">Google Cloud Platform</div>
-        <div class="c-desc" data-i18n="cert5_desc">Compute Engine, Cloud Storage, BigQuery, Kubernetes Engine, Cloud Functions, GCP security</div>
-        <div class="c-foot"><span class="c-date">Jul 2024</span><a href="https://www.eitci.org/certificatesupplement?id=EITC/CL/GCP/YTE24004731&t=tG3TSjfFds5LmmHc" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
-      </div>
-      <div class="c-card rv rv-d3">
-        <div class="c-iss">EITCI Brussels · 2 ECTS · 60%</div>
-        <div class="c-name">PHP &amp; MySQL Fundamentals</div>
-        <div class="c-desc" data-i18n="cert6_desc">Back-end development, databases, forms, sessions, XSS protection, error handling</div>
-        <div class="c-foot"><span class="c-date">Feb 2026</span><a href="https://eitci.org/val?id=EITC/WD/PMSF/YTE24004731&t=f6VF6kMpXql5vpQ9" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
-      </div>
-      <div class="c-card rv rv-d4">
-        <div class="c-iss">Great Learning · Certificate of Completion</div>
-        <div class="c-name">ChatGPT for Business Communication</div>
-        <div class="c-desc" data-i18n="cert7_desc">ChatGPT in business communication: automating correspondence, reports and presentations</div>
-        <div class="c-foot"><span class="c-date">30 Jul 2025</span><a href="https://www.mygreatlearning.com/certificate/YOJKHQQT" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
-      </div>
-      <div class="c-card rv rv-d1">
-        <div class="c-iss">Femme Palette · 6-Month Mentoring Program</div>
-        <div class="c-name">Mentoring for Professionals</div>
-        <div class="c-desc" data-i18n="cert8_desc">12 hours of 1-to-1 mentorship from industry experts: goal setting, career development, strategy</div>
-        <div class="c-foot"><span class="c-date">—</span><a href="https://certificate.femmepalette.com/verify/YWMI9J0OKAM4/" target="_blank" rel="noopener noreferrer" class="c-link">Verify ↗</a></div>
-      </div>
-    </div>
+    </details>
   </div>
 </section>
 <section class="sec" id="projects">
@@ -925,24 +937,22 @@ body{font-size:16px;letter-spacing:.005em}
       <h2 class="sec-title" data-i18n="proj_title">All Projects</h2>
     </div>
     <div class="proj-grid" id="proj-grid"></div>
-    <div class="proj-folder rv rv-d1" id="prodFolder">
-      <div class="folder-header" onclick="toggleProdFolder()">
-        <div class="folder-left">
-          <div class="folder-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg></div>
-          <div>
-            <div class="folder-title" data-i18n="prod_folder_title">AI Products and SaaS</div>
-            <div class="folder-sub" id="prodFolderSub"></div>
-          </div>
-        </div>
-        <div class="folder-right">
+    <details class="proj-folder rv rv-d1" id="prodFolder">
+      <summary class="folder-header">
+        <span class="folder-left">
+          <span class="folder-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg></span>
+          <span>
+            <span class="folder-title" data-i18n="prod_folder_title">AI Products and SaaS</span>
+            <span class="folder-sub" id="prodFolderSub"></span>
+          </span>
+        </span>
+        <span class="folder-right">
           <span class="folder-badge" id="prodFolderBadge"></span>
           <svg class="folder-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-        </div>
-      </div>
-      <div class="folder-body" id="prodFolderBody">
-        <div class="mini-list" id="prodFolderList"></div>
-      </div>
-    </div>
+        </span>
+      </summary>
+      <div class="mini-list" id="prodFolderList"></div>
+    </details>
     <div class="proj-folder rv rv-d1" id="projFolder">
       <div class="folder-header" onclick="toggleFolder()">
         <div class="folder-left">
@@ -1337,7 +1347,7 @@ en:{
   res_q1:"Auto-qualified",res_q2:"Zero manual work",
   res_ql1:"Full transparency",res_ql2:"Real-time insights",res_ql3:"CEO visibility",
   res_b1:"Scale-ready",res_b2:"Data-driven",res_b3:"Monetization-ready",
-  proj_title:"Projects — three case studies",
+  proj_title:"Projects",
   folder_title:"Automation Library",
   folder_sub:"{n} n8n workflows across {p} engineering patterns — click to expand",
   folder_badge:"+{n}",
@@ -1504,7 +1514,7 @@ en:{
       desc:"Autonomous AI agent for a Prague real estate office: classifies incoming client emails in under a minute (Chain-of-Thought), assigns the right owner, calculates SLA deadlines and runs 3-level escalation — zero human dispatchers. 24-node n8n workflow across two parallel tracks (inbound classification + SLA watcher).",
       tags:["n8n","OpenAI GPT-4o-mini","Chain of Thought","Google Sheets API","Slack API","Gmail OAuth2","SLA Logic"],
       site:"https://tetiana-a.github.io/realitka/",bot:null,github:"https://github.com/tetiana-a/realitka"},
-    {idx:"18/20",id:"aurelius",cat:"flagship",title:"AURELIUS — Universal AI Search Agent",year:"2026",featured:true,
+    {idx:"18/20",id:"aurelius",cat:"product",title:"AURELIUS — Universal AI Search Agent",year:"2026",featured:true,
       desc:"Research and data-acquisition agent demo: one natural-language query goes through sources, research, evidence checks and deduplication to a structured result with CSV/XLSX/PDF/JSON export and Telegram delivery. Quality Gate, source memory, provider fallback, SSRF guard and 44 regression tests. Bilingual RU/EN interface; demo data is illustrative.",
       tags:["Next.js 16","React 19","TypeScript","Tailwind CSS 4","OpenAI Responses API","Vitest","Vercel"],
       site:"https://universal-ai-search-agent-demo.vercel.app/",bot:"https://t.me/+mQ1fB5SG3r5jZjAy",github:"https://github.com/tetiana-a/universal-ai-search-agent-demo"},
@@ -1512,7 +1522,7 @@ en:{
       desc:"Personal trading operating system with a TradingView-style Pro Terminal on live Binance data (up to 16 charts, 38 indicators, replay, strategy tester, screener, alerts), an AI market forecast (technical summary on 8 timeframes + Claude analysis with live news via a Supabase Edge Function), futures positioning, Polymarket macro odds, a forecast accuracy log that scores every forecast, and a gold & metals desk with a 9-module course. Plus Strategy Desk, pre-trade risk sizing, performance dashboard, server-side AI reviews, direct Supabase storage, read-only MT5 import and Prop Risk Guard with STOP DAY. 205 automated tests. Educational tool, not financial advice.",
       tags:["Vanilla JS","Supabase","Edge Functions","Claude API","OpenAI","TradingView Charts","Binance","Jest"],
       site:"https://tetiana-a.github.io/ai-trading-journal/",bot:null,github:"https://github.com/tetiana-a/ai-trading-journal"},
-    {idx:"20/20",id:"inizio",cat:"flagship",title:"SERP Extractor — INIZIO practical test",year:"2026",featured:true,
+    {idx:"20/20",id:"inizio",cat:"product",title:"SERP Extractor — INIZIO practical test",year:"2026",featured:true,
       desc:"Practical hiring test for INIZIO (Collabim): a one-input web page that returns organic Google page-1 results for google.cz — no ads, map pack or “People also ask” — downloadable as JSON or CSV (RFC 4180, Excel-ready). Resolves Google’s new /goto redirect links. Node.js 22, TypeScript, Express 5; 61 unit tests, Playwright e2e on 9 devices, axe WCAG 2.2 AA, Docker Compose, GitHub Actions, auto-deploy to Vercel.",
       tags:["Node.js","TypeScript","Express","SerpApi","Playwright","Docker"],
       site:"https://inizio-serp-kotolup.vercel.app",bot:null,github:"https://github.com/tetiana-a/Inizio-test"}
@@ -1591,12 +1601,12 @@ uk:{
   res_q1:"Авто-кваліфікація",res_q2:"Нуль ручної роботи",
   res_ql1:"Повна прозорість",res_ql2:"Real-time інсайти",res_ql3:"CEO видимість",
   res_b1:"Готово до масштабування",res_b2:"Data-driven",res_b3:"Готово до монетизації",
-  proj_title:"Проекти — три кейси",
+  proj_title:"Проєкти",
   folder_title:"Бібліотека автоматизацій",
   folder_sub:"{n} n8n-процесів за {p} інженерними патернами — натисніть, щоб розгорнути",
   folder_badge:"+{n}",
   prod_folder_title:"AI-продукти та SaaS",
-  prod_folder_sub:"{n} продукти — натисніть, щоб розгорнути",
+  prod_folder_sub:"{n} продуктів — натисніть, щоб розгорнути",
   prod_folder_badge:"+{n}",
   badge_case:"Кейс",
   stat_cases:"Кейси",
@@ -1758,7 +1768,7 @@ uk:{
       desc:"Автономний AI-агент для празького агентства нерухомості: класифікує вхідні листи клієнтів менш ніж за хвилину (Chain-of-Thought), призначає відповідального, розраховує дедлайни SLA та запускає 3-рівневу ескалацію — без диспетчерів-людей. 24-нодовий n8n-воркфлоу з двома паралельними треками (класифікація вхідних + SLA watcher).",
       tags:["n8n","OpenAI GPT-4o-mini","Chain of Thought","Google Sheets API","Slack API","Gmail OAuth2","SLA Logic"],
       site:"https://tetiana-a.github.io/realitka/",bot:null,github:"https://github.com/tetiana-a/realitka"},
-    {idx:"18/20",id:"aurelius",cat:"flagship",title:"AURELIUS — Universal AI Search Agent",year:"2026",featured:true,
+    {idx:"18/20",id:"aurelius",cat:"product",title:"AURELIUS — Universal AI Search Agent",year:"2026",featured:true,
       desc:"Демо агента для досліджень і збору даних: один запит природною мовою проходить через джерела, дослідження, перевірку доказів і дедуплікацію до структурованого результату з експортом CSV/XLSX/PDF/JSON та доставкою в Telegram. Quality Gate, пам'ять джерел, резервні провайдери, захист від SSRF і 44 регресійні тести. Інтерфейс RU/EN; дані в демо — ілюстративні.",
       tags:["Next.js 16","React 19","TypeScript","Tailwind CSS 4","OpenAI Responses API","Vitest","Vercel"],
       site:"https://universal-ai-search-agent-demo.vercel.app/",bot:"https://t.me/+mQ1fB5SG3r5jZjAy",github:"https://github.com/tetiana-a/universal-ai-search-agent-demo"},
@@ -1766,7 +1776,7 @@ uk:{
       desc:"Особиста трейдингова операційна система з Pro Terminal у стилі TradingView на живих даних Binance (до 16 графіків, 38 індикаторів, реплей, тестер стратегій, скринер, алерти), AI-прогнозом ринку (технічне зведення на 8 таймфреймах + аналіз Claude зі свіжими новинами через Supabase Edge Function), позиціонуванням на ф'ючерсах, макроімовірностями Polymarket, журналом точності, що оцінює кожен прогноз, і розділом «Золото й метали» з курсом із 9 модулів. А також Strategy Desk, розрахунок ризику до входу, дашборд результатів, AI-розбори на сервері, збереження в Supabase, імпорт MT5 лише для читання та Prop Risk Guard зі STOP DAY. 205 автотестів. Навчальний інструмент, не фінансова порада.",
       tags:["Vanilla JS","Supabase","Edge Functions","Claude API","OpenAI","TradingView Charts","Binance","Jest"],
       site:"https://tetiana-a.github.io/ai-trading-journal/",bot:null,github:"https://github.com/tetiana-a/ai-trading-journal"},
-    {idx:"20/20",id:"inizio",cat:"flagship",title:"SERP Extractor — тестове завдання INIZIO",year:"2026",featured:true,
+    {idx:"20/20",id:"inizio",cat:"product",title:"SERP Extractor — тестове завдання INIZIO",year:"2026",featured:true,
       desc:"Практичне тестове завдання для INIZIO (Collabim): сторінка з одним полем, що повертає органічні результати 1-ї сторінки Google для google.cz — без реклами, карти й «Люди також питають» — із завантаженням у JSON або CSV (RFC 4180, для Excel). Розв’язує нові посилання Google /goto. Node.js 22, TypeScript, Express 5; 61 юніт-тест, e2e у Playwright на 9 пристроях, axe WCAG 2.2 AA, Docker Compose, GitHub Actions, автодеплой на Vercel.",
       tags:["Node.js","TypeScript","Express","SerpApi","Playwright","Docker"],
       site:"https://inizio-serp-kotolup.vercel.app",bot:null,github:"https://github.com/tetiana-a/Inizio-test"}
@@ -1845,12 +1855,12 @@ cs:{
   res_q1:"Auto-kvalifikace",res_q2:"Nulová ruční práce",
   res_ql1:"Plná transparentnost",res_ql2:"Real-time vhledy",res_ql3:"CEO viditelnost",
   res_b1:"Připraveno k škálování",res_b2:"Data-driven",res_b3:"Připraveno k monetizaci",
-  proj_title:"Projekty — tři případové studie",
+  proj_title:"Projekty",
   folder_title:"Knihovna automatizací",
   folder_sub:"{n} n8n workflows v {p} inženýrských vzorech — klikněte pro rozbalení",
   folder_badge:"+{n}",
   prod_folder_title:"AI produkty a SaaS",
-  prod_folder_sub:"{n} produkty — klikněte pro rozbalení",
+  prod_folder_sub:"{n} produktů — klikněte pro rozbalení",
   prod_folder_badge:"+{n}",
   badge_case:"Případová studie",
   stat_cases:"Případové studie",
@@ -2012,7 +2022,7 @@ cs:{
       desc:"Autonomní AI agent pro pražskou realitní kancelář: klasifikuje příchozí e-maily klientů za méně než minutu (Chain-of-Thought), přiřadí odpovědnou osobu, vypočítá SLA termíny a spouští 3-úrovňovou eskalaci — bez lidských dispečerů. n8n workflow o 24 uzlech ve dvou paralelních drahách (klasifikace příchozích + SLA watcher).",
       tags:["n8n","OpenAI GPT-4o-mini","Chain of Thought","Google Sheets API","Slack API","Gmail OAuth2","SLA Logic"],
       site:"https://tetiana-a.github.io/realitka/",bot:null,github:"https://github.com/tetiana-a/realitka"},
-    {idx:"18/20",id:"aurelius",cat:"flagship",title:"AURELIUS — Universal AI Search Agent",year:"2026",featured:true,
+    {idx:"18/20",id:"aurelius",cat:"product",title:"AURELIUS — Universal AI Search Agent",year:"2026",featured:true,
       desc:"Demo agenta pro výzkum a získávání dat: jeden dotaz v přirozeném jazyce projde zdroji, researchem, ověřením důkazů a deduplikací až ke strukturovanému výsledku s exportem CSV/XLSX/PDF/JSON a doručením do Telegramu. Quality Gate, paměť zdrojů, záložní poskytovatelé, ochrana SSRF a 44 regresních testů. Rozhraní RU/EN; data v demu jsou ilustrativní.",
       tags:["Next.js 16","React 19","TypeScript","Tailwind CSS 4","OpenAI Responses API","Vitest","Vercel"],
       site:"https://universal-ai-search-agent-demo.vercel.app/",bot:"https://t.me/+mQ1fB5SG3r5jZjAy",github:"https://github.com/tetiana-a/universal-ai-search-agent-demo"},
@@ -2020,7 +2030,7 @@ cs:{
       desc:"Osobní tradingový operační systém s Pro Terminalem ve stylu TradingView na živých datech Binance (až 16 grafů, 38 indikátorů, přehrávání, tester strategií, screener, alerty), AI předpovědí trhu (technické shrnutí na 8 timeframech + analýza Claude s aktuálními zprávami přes Supabase Edge Function), pozicemi na futures, makro pravděpodobnostmi z Polymarketu, deníkem přesnosti, který vyhodnotí každou předpověď, a sekcí zlato a kovy s kurzem v 9 modulech. Dále Strategy Desk, výpočet rizika před vstupem, výkonnostní dashboard, AI hodnocení na serveru, ukládání do Supabase, import z MT5 pouze pro čtení a Prop Risk Guard se STOP DAY. 205 automatických testů. Vzdělávací nástroj, ne finanční poradenství.",
       tags:["Vanilla JS","Supabase","Edge Functions","Claude API","OpenAI","TradingView Charts","Binance","Jest"],
       site:"https://tetiana-a.github.io/ai-trading-journal/",bot:null,github:"https://github.com/tetiana-a/ai-trading-journal"},
-    {idx:"20/20",id:"inizio",cat:"flagship",title:"SERP extraktor — praktický test INIZIO",year:"2026",featured:true,
+    {idx:"20/20",id:"inizio",cat:"product",title:"SERP extraktor — praktický test INIZIO",year:"2026",featured:true,
       desc:"Praktický test pro INIZIO (Collabim): stránka s jedním polem, která vrací organické výsledky 1. strany Google pro google.cz — bez reklam, mapy a „Lidé se také ptají“ — ke stažení jako JSON nebo CSV (RFC 4180, pro Excel). Rozbaluje nové odkazy Google /goto. Node.js 22, TypeScript, Express 5; 61 unit testů, e2e v Playwrightu na 9 zařízeních, axe WCAG 2.2 AA, Docker Compose, GitHub Actions, automatické nasazení na Vercel.",
       tags:["Node.js","TypeScript","Express","SerpApi","Playwright","Docker"],
       site:"https://inizio-serp-kotolup.vercel.app",bot:null,github:"https://github.com/tetiana-a/Inizio-test"}
@@ -2099,7 +2109,7 @@ it:{
   res_q1:"Auto-qualificati",res_q2:"Zero lavoro manuale",
   res_ql1:"Trasparenza totale",res_ql2:"Insight in tempo reale",res_ql3:"Visibilità per il CEO",
   res_b1:"Pronto per la scalabilità",res_b2:"Guidato dai dati",res_b3:"Pronto per la monetizzazione",
-  proj_title:"Progetti — tre casi studio",
+  proj_title:"Progetti",
   folder_title:"Libreria di automazioni",
   folder_sub:"{n} workflow n8n in {p} pattern ingegneristici — clicca per espandere",
   folder_badge:"+{n}",
@@ -2266,7 +2276,7 @@ it:{
       desc:"Agente AI autonomo per un'agenzia immobiliare di Praga: classifica le email in arrivo dei clienti in meno di un minuto (Chain-of-Thought), assegna il responsabile corretto, calcola le scadenze SLA ed esegue un'escalation a 3 livelli — zero dispatcher umani. Workflow n8n a 24 nodi su due percorsi paralleli (classificazione in entrata + monitoraggio SLA).",
       tags:["n8n","OpenAI GPT-4o-mini","Chain of Thought","Google Sheets API","Slack API","Gmail OAuth2","SLA Logic"],
       site:"https://tetiana-a.github.io/realitka/",bot:null,github:"https://github.com/tetiana-a/realitka"},
-    {idx:"18/20",id:"aurelius",cat:"flagship",title:"AURELIUS — Universal AI Search Agent",year:"2026",featured:true,
+    {idx:"18/20",id:"aurelius",cat:"product",title:"AURELIUS — Universal AI Search Agent",year:"2026",featured:true,
       desc:"Demo di un agente di ricerca e acquisizione dati: una richiesta in linguaggio naturale attraversa fonti, ricerca, verifica delle prove e deduplicazione fino a un risultato strutturato con export CSV/XLSX/PDF/JSON e consegna su Telegram. Quality Gate, memoria delle fonti, fallback dei provider, protezione SSRF e 44 test di regressione. Interfaccia RU/EN; i dati della demo sono illustrativi.",
       tags:["Next.js 16","React 19","TypeScript","Tailwind CSS 4","OpenAI Responses API","Vitest","Vercel"],
       site:"https://universal-ai-search-agent-demo.vercel.app/",bot:"https://t.me/+mQ1fB5SG3r5jZjAy",github:"https://github.com/tetiana-a/universal-ai-search-agent-demo"},
@@ -2274,7 +2284,7 @@ it:{
       desc:"Sistema operativo personale per il trading con un Pro Terminal in stile TradingView su dati live di Binance (fino a 16 grafici, 38 indicatori, replay, strategy tester, screener, alert), previsione AI del mercato (riepilogo tecnico su 8 timeframe + analisi di Claude con notizie aggiornate tramite Supabase Edge Function), posizionamento sui futures, probabilità macro di Polymarket, un registro di accuratezza che valuta ogni previsione e una sezione oro e metalli con un corso in 9 moduli. Inoltre Strategy Desk, calcolo del rischio prima dell’ingresso, dashboard delle performance, revisioni AI lato server, salvataggio su Supabase, import MT5 in sola lettura e Prop Risk Guard con STOP DAY. 205 test automatici. Strumento educativo, non consulenza finanziaria.",
       tags:["Vanilla JS","Supabase","Edge Functions","Claude API","OpenAI","TradingView Charts","Binance","Jest"],
       site:"https://tetiana-a.github.io/ai-trading-journal/",bot:null,github:"https://github.com/tetiana-a/ai-trading-journal"},
-    {idx:"20/20",id:"inizio",cat:"flagship",title:"SERP Extractor — test pratico INIZIO",year:"2026",featured:true,
+    {idx:"20/20",id:"inizio",cat:"product",title:"SERP Extractor — test pratico INIZIO",year:"2026",featured:true,
       desc:"Test pratico di selezione per INIZIO (Collabim): pagina con un solo campo che restituisce i risultati organici della 1ª pagina di Google per google.cz — senza annunci, mappa e «Le persone chiedono anche» — scaricabili in JSON o CSV (RFC 4180, pronto per Excel). Risolve i nuovi link Google /goto. Node.js 22, TypeScript, Express 5; 61 unit test, e2e con Playwright su 9 dispositivi, axe WCAG 2.2 AA, Docker Compose, GitHub Actions, deploy automatico su Vercel.",
       tags:["Node.js","TypeScript","Express","SerpApi","Playwright","Docker"],
       site:"https://inizio-serp-kotolup.vercel.app",bot:null,github:"https://github.com/tetiana-a/Inizio-test"}
@@ -2355,12 +2365,12 @@ i18n.ru={
   res_q1:"Автоквалификация",res_q2:"Без ручной работы",
   res_ql1:"Полная прозрачность",res_ql2:"Данные в реальном времени",res_ql3:"Контроль руководителя",
   res_b1:"Готово к масштабированию",res_b2:"Решения на основе данных",res_b3:"Готово к монетизации",
-  proj_title:"Проекты — три кейса",
+  proj_title:"Проекты",
   folder_title:"Библиотека автоматизаций",
   folder_sub:"{n} n8n-процессов по {p} инженерным паттернам — нажмите, чтобы развернуть",
   folder_badge:"+{n}",
   prod_folder_title:"AI-продукты и SaaS",
-  prod_folder_sub:"{n} продукта — нажмите, чтобы развернуть",
+  prod_folder_sub:"{n} продуктов — нажмите, чтобы развернуть",
   prod_folder_badge:"+{n}",
   badge_case:"Кейс",
   stat_cases:"Кейса",
@@ -2505,12 +2515,6 @@ function openProject(id){
   const file=projectMap[id];
   if(file)window.open(file,'_blank','noopener');
 }
-function toggleProdFolder(){
-  const folder=document.getElementById('prodFolder');
-  const body=document.getElementById('prodFolderBody');
-  const isOpen=folder.classList.toggle('open');
-  body.style.maxHeight=isOpen?body.scrollHeight+'px':'0px';
-}
 function toggleFolder(){
   const folder=document.getElementById('projFolder');
   const body=document.getElementById('folderBody');
@@ -2574,6 +2578,7 @@ function applyLang(lang){
   const FLAG_ORDER=['realitka','aicrm','apulia'];
   const byCat=c=>t.projects.filter(p=>p.cat===c);
   const flagship=byCat('flagship').slice().sort((a,b)=>FLAG_ORDER.indexOf(a.id)-FLAG_ORDER.indexOf(b.id));
+  document.getElementById('caseCount').textContent=flagship.length;
   const products=byCat('product');
   const autos=byCat('automation');
   const linkBtns=p=>{
@@ -2607,9 +2612,6 @@ function applyLang(lang){
   document.getElementById('prodFolderBadge').textContent=(t.prod_folder_badge||'+{n}').replace('{n}',products.length);
   document.getElementById('folderSub').textContent=(t.folder_sub||'').replace('{n}',autos.length).replace('{p}',groups.length);
   document.getElementById('folderBadge').textContent=(t.folder_badge||'+{n}').replace('{n}',autos.length);
-  const prodFolder=document.getElementById('prodFolder');
-  const prodFolderBody=document.getElementById('prodFolderBody');
-  if(prodFolder.classList.contains('open')){prodFolderBody.style.maxHeight=prodFolderBody.scrollHeight+'px';}
   const projFolder=document.getElementById('projFolder');
   const folderBody=document.getElementById('folderBody');
   if(projFolder.classList.contains('open')){folderBody.style.maxHeight=folderBody.scrollHeight+'px';}
