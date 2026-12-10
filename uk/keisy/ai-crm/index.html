@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="uk" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI CRM · Керування клієнтами та зустрічами через Telegram | Tetiana Kotolup</title>
+<meta name="description" content="Я створила прототип CRM, що поєднує дашборд React і Telegram-асистента. Задача — спростити внесення повсякденних змін у дані клієнтів та записи на зустрічі.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://tetianakotolup.com/uk/keisy/ai-crm/">
+<link rel="alternate" hreflang="en" href="https://tetianakotolup.com/cases/ai-crm/">
+<link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/pripadove-studie/ai-crm/">
+<link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/keisy/ai-crm/">
+<link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/keisy/ai-crm/">
+<link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/cases/ai-crm/">
+<link rel="icon" href="/infinity.svg" type="image/svg+xml">
+<script src="/assets/services-theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/services.css?v=2">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="AI CRM · Керування клієнтами та зустрічами через Telegram | Tetiana Kotolup">
+<meta property="og:description" content="Я створила прототип CRM, що поєднує дашборд React і Telegram-асистента. Задача — спростити внесення повсякденних змін у дані клієнтів та записи на зустрічі.">
+<meta property="og:url" content="https://tetianakotolup.com/uk/keisy/ai-crm/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Керування клієнтами та зустрічами через Telegram",
+  "description": "Я створила прототип CRM, що поєднує дашборд React і Telegram-асистента. Задача — спростити внесення повсякденних змін у дані клієнтів та записи на зустрічі.",
+  "inLanguage": "uk",
+  "url": "https://tetianakotolup.com/uk/keisy/ai-crm/",
+  "mainEntityOfPage": "https://tetianakotolup.com/uk/keisy/ai-crm/",
+  "about": {
+    "@type": "Thing",
+    "name": "AI CRM"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://tetianakotolup.com/#tetiana-kotolup",
+    "name": "Tetiana Kotolup",
+    "url": "https://tetianakotolup.com/"
+  },
+  "isBasedOn": "https://tetianakotolup.com/13.html"
+}
+</script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap site-nav" aria-label="Проєкти">
+      <a class="brand" href="/">T. Kotolup</a>
+      <div class="section-links">
+        <a href="/uk/posluhy/">Послуги</a>
+        <a href="/uk/posluhy/#projects">Проєкти</a>
+      </div>
+      <div class="language-links">
+        <a href="/cases/ai-crm/" hreflang="en" lang="en" aria-label="English">EN</a>
+        <a href="/cs/pripadove-studie/ai-crm/" hreflang="cs" lang="cs" aria-label="Čeština">CZ</a>
+        <a href="/uk/keisy/ai-crm/" hreflang="uk" lang="uk" aria-label="Українська" aria-current="page">UA</a>
+        <a href="/ru/keisy/ai-crm/" hreflang="ru" lang="ru" aria-label="Русский">RU</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <header class="hero">
+        <div class="wrap hero-layout">
+          <div>
+            <p class="eyebrow">Кейс · AI CRM</p>
+            <h1>Керування клієнтами та зустрічами через Telegram</h1>
+            <p class="lead">Я створила прототип CRM, що поєднує дашборд React і Telegram-асистента. Задача — спростити внесення повсякденних змін у дані клієнтів та записи на зустрічі.</p>
+            <div class="actions">
+              <a class="button primary" href="/uk/posluhy/#contact">Обговорити схожий проєкт</a>
+              <a class="button" href="/13.html">Технічні деталі</a>
+            </div>
+          </div>
+          <div class="card">
+            <p class="stack">React · Node.js · Express · PostgreSQL · OpenAI API · Telegram</p>
+            <h2>Що може команда</h2>
+            <p>Прототип показує два способи роботи з одними записами: швидкі оновлення в чаті й огляд у дашборді. Підхід можна адаптувати для бронювань або обліку нових заявок.</p>
+          </div>
+        </div>
+      </header>
+      <section class="section" aria-labelledby="process">
+        <div class="wrap">
+          <h2 id="process">Як це працює</h2>
+          <ol class="steps">
+        <li><strong>Збір запиту</strong><p>Користувач описує потрібну дію з клієнтом або зустріччю повідомленням у Telegram.</p></li>
+        <li><strong>Перетворення на дію в CRM</strong><p>OpenAI допомагає розпізнати запит. Застосунок передає структуровану операцію в REST API на Express. Записи зберігаються в PostgreSQL.</p></li>
+        <li><strong>Перегляд записів</strong><p>Поруч із чат-інтерфейсом є дашборд React, у якому можна переглядати клієнтів і записи на зустрічі.</p></li>
+          </ol>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Tetiana Kotolup · Brno</span>
+      <a href="/uk/posluhy/">Послуги</a>
+    </div>
+  </footer>
+</body>
+</html>
