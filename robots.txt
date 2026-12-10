@@ -19,4 +19,9 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+# Search crawlers
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+Allow: /
+
 Sitemap: https://tetianakotolup.com/sitemap.xml

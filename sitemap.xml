@@ -3,15 +3,19 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tetianakotolup.com/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/?lang=uk"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/?lang=cs"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://tetianakotolup.com/?lang=it"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/?lang=en"/>
-    <lastmod>2026-10-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/"/>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/cs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/"/>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://tetianakotolup.com/15.html</loc>
@@ -132,5 +136,19 @@
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/services/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/sluzby/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/services/"/>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/cs/sluzby/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/sluzby/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/services/"/>
+    <lastmod>2026-12-10</lastmod>
   </url>
 </urlset>
