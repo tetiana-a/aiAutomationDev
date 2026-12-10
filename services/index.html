@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -131,52 +131,127 @@
 </script>
 </head>
 <body>
-<header>
-  <nav aria-label="Main navigation">
-    <a class="brand" href="/">Tetiana Kotolup</a>
-    <div class="language-links" role="group" aria-label="Page language">
-      <a href="/cs/sluzby/" hreflang="cs" lang="cs">Čeština</a>
-      <a href="/services/" hreflang="en" lang="en" aria-current="page">English</a>
-      <a href="/uk/posluhy/" hreflang="uk" lang="uk">Українська</a>
-      <a href="/ru/uslugi/" hreflang="ru" lang="ru">Русский</a>
+  <header class="site-header">
+    <nav class="wrap site-nav" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="Back to portfolio">T. Kotolup</a>
+      <div class="section-links">
+        <a href="#offers">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-tools">
+        <div class="language-links" role="group" aria-label="Page language">
+          <a href="/cs/sluzby/" hreflang="cs" lang="cs" aria-label="Čeština" title="Čeština">CZ</a>
+          <a href="/services/" hreflang="en" lang="en" aria-label="English" title="English" aria-current="page">EN</a>
+          <a href="/uk/posluhy/" hreflang="uk" lang="uk" aria-label="Українська" title="Українська">UA</a>
+          <a href="/ru/uslugi/" hreflang="ru" lang="ru" aria-label="Русский" title="Русский">RU</a>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Light theme" hidden>◐</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heading">
+      <div class="wrap hero-layout">
+        <div>
+          <p class="eyebrow">n8n · CRM · Web Apps</p>
+          <h1 id="heading">AI automation for your business</h1>
+          <p class="lead">I build automations that move leads, emails and data between the tools your team already uses. Tell me where work gets stuck and I’ll help design a workflow your team can use.</p>
+          <p class="location">I&#x27;m based in Brno, Czechia. I work with businesses in Brno and Prague and collaborate remotely with teams across Europe and worldwide.</p>
+          <div class="actions">
+            <a class="button primary" href="#contact">Discuss a project</a>
+            <a class="button" href="#projects">Selected projects</a>
+          </div>
+        </div>
+        <figure class="hero-portrait">
+          <img src="/foto.jpeg" alt="Tetiana Kotolup" width="1385" height="1136" fetchpriority="high">
+          <figcaption><strong>Tetiana Kotolup</strong><span>AI Automation Developer</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="offers" aria-labelledby="services">
+      <div class="wrap">
+        <h2 id="services">How I can help</h2>
+        <div class="grid">
+        <article class="card" id="service-1">
+          <p class="stack">n8n · Gmail · Slack</p>
+          <h3>n8n workflow automation</h3>
+          <p>Route messages, leads and form submissions automatically, assign them to the right person and send alerts or reminders.</p>
+          <p class="example"><strong>Example.</strong> A website inquiry creates a CRM record and notifies the right person in Slack.</p>
+        </article>
+        <article class="card" id="service-2">
+          <p class="stack">REST API · Webhooks · CRM</p>
+          <h3>CRM and REST API integrations</h3>
+          <p>Connect your CRM to email, Google Sheets, Slack or a custom application. I design for data mapping, duplicates and failed requests.</p>
+          <p class="example"><strong>Example.</strong> A new CRM contact updates a shared spreadsheet, with a record of failed transfers.</p>
+        </article>
+        <article class="card" id="service-3">
+          <p class="stack">OpenAI API · Telegram · Voice AI</p>
+          <h3>AI chatbots and voice assistants</h3>
+          <p>Build an assistant to qualify incoming leads, answer routine questions or handle bookings, with handoff to a person when needed.</p>
+          <p class="example"><strong>Example.</strong> A voice assistant collects booking details and hands unusual requests to your team.</p>
+        </article>
+        <article class="card" id="service-4">
+          <p class="stack">React · TypeScript · PostgreSQL</p>
+          <h3>Internal apps and dashboards</h3>
+          <p>Build tools for managing clients, appointments and workflow data with React, Node.js, TypeScript and PostgreSQL or Supabase.</p>
+          <p class="example"><strong>Example.</strong> A dashboard shows which requests are open, who owns them and what needs attention.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="wrap">
+        <h2 id="projects-heading">Selected projects</h2>
+        <p>See how routing, integrations and internal tools work in practice.</p>
+        <div class="grid">
+        <article class="card case">
+          <p class="stack">n8n · Email · Slack</p>
+          <h3>RealityPraha</h3>
+          <p>An email workflow for a Prague real estate office that classifies incoming messages, assigns responsibility and alerts the team when deadlines pass.</p>
+          <a class="button" href="/17.html">View the case study – RealityPraha</a>
+        </article>
+        <article class="card case">
+          <p class="stack">React · REST API · Telegram</p>
+          <h3>AI CRM</h3>
+          <p>A client and appointment management app with a React dashboard, REST API and a Telegram interface.</p>
+          <a class="button" href="/13.html">View the case study – AI CRM</a>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="process">
+      <div class="wrap">
+        <h2 id="process">How we work together</h2>
+        <ol class="steps">
+        <li><strong>Define the scope</strong><p>We map your current process, the tools involved and the outcome you want.</p></li>
+        <li><strong>Build and test</strong><p>I implement the workflow and test it with representative data and failure scenarios.</p></li>
+        <li><strong>Launch and handover</strong><p>We review the results together. I explain how to use the workflow and handle exceptions.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap contact-panel">
+        <h2 id="contact-heading">Which process would you like to simplify?</h2>
+        <p>Tell me what you do manually today, which tools you use and what a good outcome would look like. We can then discuss the scope and the first step.</p>
+        <div class="actions">
+          <a class="button primary" href="mailto:kotolup24@gmail.com?subject=AI%20automation%20project%20inquiry%20%7C%20Tetiana%20Kotolup&amp;body=Hi%20Tetiana%2C%0A%0AWe%27d%20like%20to%20discuss%20an%20automation%20project.%0A%0AWhat%20we%20do%20manually%20today%3A%0ATools%20we%20use%3A%0AOutcome%20we%20need%3A%0AIndicative%20timeline%3A%0A">Send an email</a>
+          <a class="button" href="https://wa.me/420608317700?text=Hi%20Tetiana%2C%20we%27d%20like%20to%20discuss%20an%20AI%20automation%20project.">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Tetiana Kotolup · Brno</span>
+      <a href="/">Back to portfolio</a>
     </div>
-  </nav>
-</header>
-<main>
-  <section aria-labelledby="heading">
-    <h1 id="heading">AI automation and integrations for businesses</h1>
-    <p class="lead">I connect CRM, email, forms and internal tools with n8n and REST APIs. I help teams automate recurring work and move data between the tools they already use.</p>
-    <p>I&#x27;m based in Brno, Czechia. I work with businesses in Brno and Prague and collaborate remotely with teams across Europe and worldwide.</p>
-    <div class="actions">
-      <a class="primary" href="#contact">Discuss a project</a>
-      <a href="#projects">Selected projects</a>
-    </div>
-  </section>
-  <section aria-labelledby="services">
-    <h2 id="services">How I can help</h2>
-    <div class="grid">
-      <article id="service-1"><h3>n8n workflow automation</h3><p>Route messages, leads and form submissions automatically, assign them to the right person and send alerts or reminders.</p></article>
-      <article id="service-2"><h3>CRM and REST API integrations</h3><p>Connect your CRM to email, Google Sheets, Slack or a custom application. I design for data mapping, duplicates and failed requests.</p></article>
-      <article id="service-3"><h3>AI chatbots and voice assistants</h3><p>Build an assistant to qualify incoming leads, answer routine questions or handle bookings, with handoff to a person when needed.</p></article>
-      <article id="service-4"><h3>Internal apps and dashboards</h3><p>Build tools for managing clients, appointments and workflow data with React, Node.js, TypeScript and PostgreSQL or Supabase.</p></article>
-    </div>
-  </section>
-  <section id="projects" aria-labelledby="projects-heading">
-    <h2 id="projects-heading">Selected projects</h2>
-    <div class="grid">
-      <article><h3>RealityPraha</h3><p>An email workflow for a Prague real estate office that classifies incoming messages, assigns responsibility and alerts the team when deadlines pass.</p><a href="/17.html">View the case study – RealityPraha</a></article>
-      <article><h3>AI CRM</h3><p>A client and appointment management app with a React dashboard, REST API and a Telegram interface.</p><a href="/13.html">View the case study – AI CRM</a></article>
-    </div>
-  </section>
-  <section id="contact" aria-labelledby="contact-heading">
-    <h2 id="contact-heading">Which process would you like to simplify?</h2>
-    <p>Tell me what you do manually today, which tools you use and what a good outcome would look like. We can then discuss the scope and the first step.</p>
-    <div class="actions">
-      <a class="primary" href="mailto:kotolup24@gmail.com?subject=AI%20automation%20project%20inquiry%20%7C%20Tetiana%20Kotolup&amp;body=Hi%20Tetiana%2C%0A%0AWe%27d%20like%20to%20discuss%20an%20automation%20project.%0A%0AWhat%20we%20do%20manually%20today%3A%0ATools%20we%20use%3A%0AOutcome%20we%20need%3A%0AIndicative%20timeline%3A%0A">Send an email</a>
-      <a href="https://wa.me/420608317700?text=Hi%20Tetiana%2C%20we%27d%20like%20to%20discuss%20an%20AI%20automation%20project.">WhatsApp</a>
-    </div>
-  </section>
-</main>
-<footer>Tetiana Kotolup · Brno</footer>
+  </footer>
 </body>
 </html>

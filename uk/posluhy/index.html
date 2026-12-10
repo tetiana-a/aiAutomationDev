@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -131,52 +131,127 @@
 </script>
 </head>
 <body>
-<header>
-  <nav aria-label="Головна навігація">
-    <a class="brand" href="/?lang=uk">Tetiana Kotolup</a>
-    <div class="language-links" role="group" aria-label="Мова сторінки">
-      <a href="/cs/sluzby/" hreflang="cs" lang="cs">Čeština</a>
-      <a href="/services/" hreflang="en" lang="en">English</a>
-      <a href="/uk/posluhy/" hreflang="uk" lang="uk" aria-current="page">Українська</a>
-      <a href="/ru/uslugi/" hreflang="ru" lang="ru">Русский</a>
+  <header class="site-header">
+    <nav class="wrap site-nav" aria-label="Головна навігація">
+      <a class="brand" href="/?lang=uk" aria-label="До портфоліо">T. Kotolup</a>
+      <div class="section-links">
+        <a href="#offers">Послуги</a>
+        <a href="#projects">Проєкти</a>
+        <a href="#contact">Контакт</a>
+      </div>
+      <div class="nav-tools">
+        <div class="language-links" role="group" aria-label="Мова сторінки">
+          <a href="/cs/sluzby/" hreflang="cs" lang="cs" aria-label="Čeština" title="Čeština">CZ</a>
+          <a href="/services/" hreflang="en" lang="en" aria-label="English" title="English">EN</a>
+          <a href="/uk/posluhy/" hreflang="uk" lang="uk" aria-label="Українська" title="Українська" aria-current="page">UA</a>
+          <a href="/ru/uslugi/" hreflang="ru" lang="ru" aria-label="Русский" title="Русский">RU</a>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Світла тема" hidden>◐</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heading">
+      <div class="wrap hero-layout">
+        <div>
+          <p class="eyebrow">n8n · CRM · Web Apps</p>
+          <h1 id="heading">Автоматизація бізнесу з AI</h1>
+          <p class="lead">Автоматизую обробку заявок, листів і даних у системах, якими вже користується ваша команда.</p>
+          <p class="location">Брно, Чехія. Працюю з компаніями у Празі та дистанційно по всьому світу.</p>
+          <div class="actions">
+            <a class="button primary" href="#contact">Обговорити проєкт</a>
+            <a class="button" href="#projects">Приклади проєктів</a>
+          </div>
+        </div>
+        <figure class="hero-portrait">
+          <img src="/foto.jpeg" alt="Tetiana Kotolup" width="1385" height="1136" fetchpriority="high">
+          <figcaption><strong>Tetiana Kotolup</strong><span>AI Automation Developer</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="offers" aria-labelledby="services">
+      <div class="wrap">
+        <h2 id="services">З чим я допомагаю</h2>
+        <div class="grid">
+        <article class="card" id="service-1">
+          <p class="stack">n8n · Gmail · Slack</p>
+          <h3>Автоматизація процесів у n8n</h3>
+          <p>Автоматично розподіляйте листи й заявки, призначайте відповідальних і надсилайте нагадування або сповіщення.</p>
+          <p class="example"><strong>Приклад.</strong> Заявка з сайту створює запис у CRM і надсилає сповіщення відповідальній людині в Slack.</p>
+        </article>
+        <article class="card" id="service-2">
+          <p class="stack">REST API · Webhooks · CRM</p>
+          <h3>Інтеграція CRM і REST API</h3>
+          <p>Поєдную CRM із поштою, Google Sheets, Slack або вашим застосунком. Враховую відповідність полів, дублікати й обробку помилок.</p>
+          <p class="example"><strong>Приклад.</strong> Новий контакт із CRM потрапляє в спільну таблицю. Помилки передачі фіксуються в журналі.</p>
+        </article>
+        <article class="card" id="service-3">
+          <p class="stack">OpenAI API · Telegram · Voice AI</p>
+          <h3>AI-чатботи та голосові асистенти</h3>
+          <p>Створюю асистентів для кваліфікації заявок, типових запитань і бронювання. Складні звернення можна передавати людині.</p>
+          <p class="example"><strong>Приклад.</strong> Голосовий асистент збирає дані для бронювання й передає нестандартні запити команді.</p>
+        </article>
+        <article class="card" id="service-4">
+          <p class="stack">React · TypeScript · PostgreSQL</p>
+          <h3>Внутрішні застосунки й дашборди</h3>
+          <p>Створюю інструменти для роботи з клієнтами, записами й даними автоматизацій на React, Node.js, TypeScript і PostgreSQL або Supabase.</p>
+          <p class="example"><strong>Приклад.</strong> Дашборд показує відкриті заявки, їхній статус і відповідальних.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="wrap">
+        <h2 id="projects-heading">Приклади проєктів</h2>
+        <p>Подивіться, як автоматизація заявок, інтеграції та внутрішні застосунки працюють на практиці.</p>
+        <div class="grid">
+        <article class="card case">
+          <p class="stack">n8n · Email · Slack</p>
+          <h3>RealityPraha</h3>
+          <p>Автоматизація для празького агентства нерухомості: сортує вхідні листи, призначає відповідальних і сповіщає команду про прострочені звернення.</p>
+          <a class="button" href="/17.html">Переглянути кейс – RealityPraha</a>
+        </article>
+        <article class="card case">
+          <p class="stack">React · REST API · Telegram</p>
+          <h3>AI CRM</h3>
+          <p>Застосунок для керування клієнтами та записами з інтерфейсом React, REST API й керуванням через Telegram.</p>
+          <a class="button" href="/13.html">Переглянути кейс – AI CRM</a>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="process">
+      <div class="wrap">
+        <h2 id="process">Як відбувається співпраця</h2>
+        <ol class="steps">
+        <li><strong>Уточнюємо задачу</strong><p>Розбираємо поточний процес, інструменти команди й результат, якого ви очікуєте.</p></li>
+        <li><strong>Розробляю й тестую</strong><p>Збираю рішення та перевіряю його на типових даних і сценаріях помилок.</p></li>
+        <li><strong>Запускаємо й передаємо</strong><p>Разом перевіряємо результат. Показую, як користуватися рішенням і опрацьовувати винятки.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap contact-panel">
+        <h2 id="contact-heading">Який процес ви хочете спростити?</h2>
+        <p>Опишіть, що ви зараз робите вручну, якими інструментами користуєтесь і якого результату очікуєте. Обговоримо обсяг роботи та визначимо перший крок.</p>
+        <div class="actions">
+          <a class="button primary" href="mailto:kotolup24@gmail.com?subject=%D0%97%D0%B0%D0%BF%D0%B8%D1%82%20%D1%89%D0%BE%D0%B4%D0%BE%20AI-%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D1%96%D1%97%20%7C%20Tetiana%20Kotolup&amp;body=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%20%D0%A2%D0%B5%D1%82%D1%8F%D0%BD%D0%BE%21%0A%0A%D0%A5%D0%BE%D1%87%D0%B5%D0%BC%D0%BE%20%D0%BE%D0%B1%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B8%20%D0%BF%D1%80%D0%BE%D1%94%D0%BA%D1%82%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D1%96%D1%97.%0A%0A%D0%A9%D0%BE%20%D0%B7%D0%B0%D1%80%D0%B0%D0%B7%20%D1%80%D0%BE%D0%B1%D0%B8%D0%BC%D0%BE%20%D0%B2%D1%80%D1%83%D1%87%D0%BD%D1%83%3A%0A%D0%AF%D0%BA%D1%96%20%D1%96%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B8%20%D0%B2%D0%B8%D0%BA%D0%BE%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2%D1%83%D1%94%D0%BC%D0%BE%3A%0A%D0%AF%D0%BA%D0%B8%D0%B9%20%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%20%D0%BF%D0%BE%D1%82%D1%80%D1%96%D0%B1%D0%B5%D0%BD%3A%0A%D0%91%D0%B0%D0%B6%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%82%D0%B5%D1%80%D0%BC%D1%96%D0%BD%3A%0A">Написати на пошту</a>
+          <a class="button" href="https://wa.me/420608317700?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%20%D0%A2%D0%B5%D1%82%D1%8F%D0%BD%D0%BE%21%20%D0%A5%D0%BE%D1%87%D0%B5%D0%BC%D0%BE%20%D0%BE%D0%B1%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B8%20%D0%BF%D1%80%D0%BE%D1%94%D0%BA%D1%82%20AI-%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D1%96%D1%97.">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Tetiana Kotolup · Brno</span>
+      <a href="/?lang=uk">До портфоліо</a>
     </div>
-  </nav>
-</header>
-<main>
-  <section aria-labelledby="heading">
-    <h1 id="heading">AI-автоматизація та інтеграції для бізнесу</h1>
-    <p class="lead">Поєдную CRM, пошту, форми та внутрішні інструменти через n8n і REST API. Допомагаю командам автоматизувати повторювану роботу й обмін даними між системами.</p>
-    <p>Моя база — Брно, Чехія. Співпрацюю з компаніями в Брно й Празі, а також дистанційно з клієнтами з Європи та інших регіонів світу.</p>
-    <div class="actions">
-      <a class="primary" href="#contact">Обговорити проєкт</a>
-      <a href="#projects">Приклади проєктів</a>
-    </div>
-  </section>
-  <section aria-labelledby="services">
-    <h2 id="services">З чим я допомагаю</h2>
-    <div class="grid">
-      <article id="service-1"><h3>Автоматизація процесів у n8n</h3><p>Автоматично розподіляйте листи й заявки, призначайте відповідальних і надсилайте нагадування або сповіщення.</p></article>
-      <article id="service-2"><h3>Інтеграція CRM і REST API</h3><p>Поєдную CRM із поштою, Google Sheets, Slack або вашим застосунком. Враховую відповідність полів, дублікати й обробку помилок.</p></article>
-      <article id="service-3"><h3>AI-чатботи та голосові асистенти</h3><p>Створюю асистентів для кваліфікації заявок, типових запитань і бронювання. Складні звернення можна передавати людині.</p></article>
-      <article id="service-4"><h3>Внутрішні застосунки й дашборди</h3><p>Створюю інструменти для роботи з клієнтами, записами й даними автоматизацій на React, Node.js, TypeScript і PostgreSQL або Supabase.</p></article>
-    </div>
-  </section>
-  <section id="projects" aria-labelledby="projects-heading">
-    <h2 id="projects-heading">Приклади проєктів</h2>
-    <div class="grid">
-      <article><h3>RealityPraha</h3><p>Автоматизація для празького агентства нерухомості: сортує вхідні листи, призначає відповідальних і сповіщає команду про прострочені звернення.</p><a href="/17.html">Переглянути кейс – RealityPraha</a></article>
-      <article><h3>AI CRM</h3><p>Застосунок для керування клієнтами та записами з інтерфейсом React, REST API й керуванням через Telegram.</p><a href="/13.html">Переглянути кейс – AI CRM</a></article>
-    </div>
-  </section>
-  <section id="contact" aria-labelledby="contact-heading">
-    <h2 id="contact-heading">Який процес ви хочете спростити?</h2>
-    <p>Опишіть, що ви зараз робите вручну, якими інструментами користуєтесь і якого результату очікуєте. Обговоримо обсяг роботи та визначимо перший крок.</p>
-    <div class="actions">
-      <a class="primary" href="mailto:kotolup24@gmail.com?subject=%D0%97%D0%B0%D0%BF%D0%B8%D1%82%20%D1%89%D0%BE%D0%B4%D0%BE%20AI-%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D1%96%D1%97%20%7C%20Tetiana%20Kotolup&amp;body=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%20%D0%A2%D0%B5%D1%82%D1%8F%D0%BD%D0%BE%21%0A%0A%D0%A5%D0%BE%D1%87%D0%B5%D0%BC%D0%BE%20%D0%BE%D0%B1%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B8%20%D0%BF%D1%80%D0%BE%D1%94%D0%BA%D1%82%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D1%96%D1%97.%0A%0A%D0%A9%D0%BE%20%D0%B7%D0%B0%D1%80%D0%B0%D0%B7%20%D1%80%D0%BE%D0%B1%D0%B8%D0%BC%D0%BE%20%D0%B2%D1%80%D1%83%D1%87%D0%BD%D1%83%3A%0A%D0%AF%D0%BA%D1%96%20%D1%96%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B8%20%D0%B2%D0%B8%D0%BA%D0%BE%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2%D1%83%D1%94%D0%BC%D0%BE%3A%0A%D0%AF%D0%BA%D0%B8%D0%B9%20%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%20%D0%BF%D0%BE%D1%82%D1%80%D1%96%D0%B1%D0%B5%D0%BD%3A%0A%D0%91%D0%B0%D0%B6%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%82%D0%B5%D1%80%D0%BC%D1%96%D0%BD%3A%0A">Написати на пошту</a>
-      <a href="https://wa.me/420608317700?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%20%D0%A2%D0%B5%D1%82%D1%8F%D0%BD%D0%BE%21%20%D0%A5%D0%BE%D1%87%D0%B5%D0%BC%D0%BE%20%D0%BE%D0%B1%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B8%20%D0%BF%D1%80%D0%BE%D1%94%D0%BA%D1%82%20AI-%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D1%96%D1%97.">WhatsApp</a>
-    </div>
-  </section>
-</main>
-<footer>Tetiana Kotolup · Brno</footer>
+  </footer>
 </body>
 </html>
