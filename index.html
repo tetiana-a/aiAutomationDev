@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="128x128" href="icon128.png">
 
 <!-- === Основне SEO === -->
-<meta name="description" content="Tetiana Kotolup is a Brno-based AI automation developer open to roles in Prague and Brno. Explore n8n workflows, REST API and CRM integrations, and full-stack projects.">
+<meta name="description" content="Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations, and full-stack applications for businesses in Brno, Prague and remotely.">
 <meta name="keywords" content="AI automation developer, n8n developer, AI voice agent developer, Telegram bot developer, OpenAI integration, Anthropic Claude developer, full-stack AI developer, AI SaaS developer">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -29,7 +29,7 @@
 <!-- === Open Graph === -->
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Tetiana Kotolup | AI Automation Developer – Brno &amp; Prague">
-<meta property="og:description" content="Tetiana Kotolup is a Brno-based AI automation developer open to roles in Prague and Brno. Explore n8n workflows, REST API and CRM integrations, and full-stack projects.">
+<meta property="og:description" content="Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations, and full-stack applications for businesses in Brno, Prague and remotely.">
 <meta property="og:image" content="https://tetianakotolup.com/foto.jpeg">
 <meta property="og:url" content="https://tetianakotolup.com/">
 <meta property="og:locale" content="en_US">
@@ -38,7 +38,7 @@
 <!-- === Twitter/X Card === -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tetiana Kotolup | AI Automation Developer – Brno &amp; Prague">
-<meta name="twitter:description" content="n8n · AI Voice Agents · Telegram AI bots · OpenAI · Anthropic Claude · Full-Stack AI SaaS">
+<meta name="twitter:description" content="Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations, and full-stack applications for businesses in Brno, Prague and remotely.">
 <meta name="twitter:image" content="https://tetianakotolup.com/foto.jpeg">
 
 <!-- === Structured Data (JSON-LD): Person / ProfessionalService ===
@@ -245,6 +245,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;o
 .hero-avatar{width:200px;height:200px;border-radius:50%;object-fit:cover;border:2px solid var(--line2);opacity:0;animation:fadeUp .7s .42s both;flex-shrink:0;margin-bottom:8px;filter:grayscale(20%)}
 @media(max-width:480px){.hero-avatar{width:68px;height:68px}}
 .hero-role{margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--txt3);opacity:0;animation:fadeUp .7s .55s both;line-height:2}
+.hero-service-link{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:var(--txt);text-decoration:underline;text-underline-offset:.25em}
 .hero-desc{margin-top:24px;max-width:560px;font-size:18px;color:var(--txt2);line-height:1.8;opacity:0;animation:fadeUp .7s .65s both}
 .hero-stats{display:flex;flex-wrap:wrap;gap:40px;margin-top:60px;padding-top:40px;border-top:1px solid var(--line);opacity:0;animation:fadeUp .7s .75s both}
 .stat-n{font-family:'Playfair Display',serif;font-size:48px;line-height:1;color:var(--txt);font-weight:600}
@@ -569,6 +570,7 @@ body{font-size:16px;letter-spacing:.005em}
       <a href="#skills" data-i18n="nav_skills">Skills</a>
       <a href="#certs" data-i18n="nav_certs">Certs</a>
       <a href="#projects" data-i18n="nav_projects">Projects</a>
+      <a href="/services/" data-i18n="nav_services">Services</a>
       <a href="#otherwork" class="minor" data-i18n="nav_otherwork">Other Experience</a>
       <a href="#faq" class="minor">FAQ</a>
     </nav>
@@ -595,6 +597,7 @@ body{font-size:16px;letter-spacing:.005em}
   <a href="#skills" data-i18n="nav_skills" onclick="closeMob()">Skills</a>
   <a href="#certs" data-i18n="nav_certs" onclick="closeMob()">Certs</a>
   <a href="#projects" data-i18n="nav_projects" onclick="closeMob()">Projects</a>
+  <a href="/services/" data-i18n="nav_services">Services</a>
   <a href="#otherwork" class="minor" data-i18n="nav_otherwork" onclick="closeMob()">Other Experience</a>
   <a href="#faq" class="minor" onclick="closeMob()">FAQ</a>
   <div class="mobile-lang-row">
@@ -633,7 +636,8 @@ body{font-size:16px;letter-spacing:.005em}
       <h1 class="hero-name">Tetiana<br><em>Kotolup</em></h1>
     </div>
     <div class="hero-role">n8n · OpenAI GPT-4o · Anthropic Claude · Telegram Bot API · AI Voice Agents · Node.js · TypeScript · PostgreSQL · React</div>
-    <p class="hero-desc" data-i18n="hero_desc">Tetiana Kotolup is a Brno-based AI automation developer open to roles in Prague and Brno. Explore n8n workflows, REST API and CRM integrations, and full-stack projects.</p>
+    <p class="hero-desc" data-i18n="hero_desc">Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations, and full-stack applications for businesses in Brno, Prague and remotely.</p>
+    <a class="hero-service-link" href="/services/" data-i18n="hero_services">Discuss a project</a>
     <div class="hero-stats">
       <div><div class="stat-n">20</div><div class="stat-l" data-i18n="stat_projects">Projects</div></div>
       <div><div class="stat-n">9</div><div class="stat-l" data-i18n="stat_certs">Certificates</div></div>
@@ -1272,11 +1276,12 @@ body{font-size:16px;letter-spacing:.005em}
 <script>
 const i18n={
 en:{
+  nav_services:"Services",hero_services:"Discuss a project",
   nav_about:"About",nav_exp:"Experience",nav_skills:"Skills",nav_certs:"Certs",nav_case:"Case",nav_projects:"Projects",nav_otherwork:"Other Experience",
   btn_details:"Details",btn_site:"Website ↗",btn_bot:"Telegram Bot ↗",btn_github:"GitHub ↗",
   hero_eyebrow:"AI Automation Developer · Automation and Full-Stack · AI Voice Agents · Full-Stack AI Products",
   hero_hint:"Move your mouse to reveal",
-  hero_desc:"I build n8n workflows, REST API and CRM integrations, and full-stack applications. Based in Brno, open to AI automation roles in Prague and Brno.",
+  hero_desc:"Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations, and full-stack applications for businesses in Brno, Prague and remotely.",
   stat_projects:"Projects",stat_certs:"Certificates",stat_saas:"Live SaaS",stat_first:"AI-first approach",
   about_title:"About me",about_who_lbl:"Who I am",
   about_who_p1:"<strong>Tetiana Kotolup</strong> — AI Automation Developer · Automation and Full-Stack. I build n8n automations, AI voice agents, Telegram AI bots, and full-stack AI SaaS products with Node.js, TypeScript, PostgreSQL, OpenAI, Anthropic Claude and React.",
@@ -1526,6 +1531,7 @@ en:{
   ]
 },
 uk:{
+  nav_services:"Послуги",hero_services:"Обговорити проєкт",
   nav_about:"Про мене",nav_exp:"Досвід",nav_skills:"Навички",nav_certs:"Сертифікати",nav_case:"Кейс",nav_projects:"Проекти",nav_otherwork:"Досвід поза IT",
   btn_details:"Деталі",btn_site:"Сайт ↗",btn_bot:"Telegram Бот ↗",btn_github:"GitHub ↗",
   hero_eyebrow:"IT-спеціаліст · автоматизація та full-stack · AI Голосові Агенти · Full-Stack AI продукти",
@@ -1780,6 +1786,7 @@ uk:{
   ]
 },
 cs:{
+  nav_services:"Služby",hero_services:"Poptat projekt",
   nav_about:"O mně",nav_exp:"Zkušenosti",nav_skills:"Dovednosti",nav_certs:"Certifikáty",nav_case:"Případ",nav_projects:"Projekty",nav_otherwork:"Zkušenosti mimo IT",
   btn_details:"Detaily",btn_site:"Web ↗",btn_bot:"Telegram Bot ↗",btn_github:"GitHub ↗",
   hero_eyebrow:"IT specialista · automatizace a full-stack · AI Hlasoví Agenti · Full-Stack AI produkty",
@@ -2034,6 +2041,7 @@ cs:{
   ]
 },
 it:{
+  nav_services:"Servizi",hero_services:"Parliamo del progetto",
   nav_about:"Chi sono",nav_exp:"Esperienza",nav_skills:"Competenze",nav_certs:"Certificati",nav_case:"Caso studio",nav_projects:"Progetti",nav_otherwork:"Altra esperienza",
   btn_details:"Dettagli",btn_site:"Sito web ↗",btn_bot:"Bot Telegram ↗",btn_github:"GitHub ↗",
   hero_eyebrow:"IT Specialist · Automazione e Full-Stack · Agenti Vocali AI · Prodotti AI Full-Stack",
@@ -2289,6 +2297,7 @@ it:{
 }};
 i18n.ru={
   ...i18n.en,
+  nav_services:"Услуги",hero_services:"Обсудить проект",
   nav_about:"Обо мне",nav_exp:"Опыт",nav_skills:"Навыки",nav_certs:"Сертификаты",nav_case:"Кейс",nav_projects:"Проекты",nav_otherwork:"Опыт вне IT",
   btn_details:"Подробнее",btn_site:"Сайт ↗",btn_bot:"Telegram-бот ↗",btn_github:"GitHub ↗",
   hero_eyebrow:"IT-специалист · автоматизация и full-stack · Голосовые AI-агенты · Full-Stack AI-продукты",
