@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="cs">
+<html lang="cs" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,11 @@
 <link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/uslugi/">
 <link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/services/">
 <link rel="icon" href="/infinity.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/services.css">
+<script src="/assets/services-theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/services.css?v=2">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="AI automatizace, n8n a integrace CRM | Praha a Brno">
@@ -131,52 +135,127 @@
 </script>
 </head>
 <body>
-<header>
-  <nav aria-label="Hlavní navigace">
-    <a class="brand" href="/cs/">Tetiana Kotolup</a>
-    <div class="language-links" role="group" aria-label="Jazyk stránky">
-      <a href="/cs/sluzby/" hreflang="cs" lang="cs" aria-current="page">Čeština</a>
-      <a href="/services/" hreflang="en" lang="en">English</a>
-      <a href="/uk/posluhy/" hreflang="uk" lang="uk">Українська</a>
-      <a href="/ru/uslugi/" hreflang="ru" lang="ru">Русский</a>
+  <header class="site-header">
+    <nav class="wrap site-nav" aria-label="Hlavní navigace">
+      <a class="brand" href="/cs/" aria-label="Zpět na portfolio">T. Kotolup</a>
+      <div class="section-links">
+        <a href="#offers">Služby</a>
+        <a href="#projects">Projekty</a>
+        <a href="#contact">Kontakt</a>
+      </div>
+      <div class="nav-tools">
+        <div class="language-links" role="group" aria-label="Jazyk stránky">
+          <a href="/cs/sluzby/" hreflang="cs" lang="cs" aria-label="Čeština" title="Čeština" aria-current="page">CZ</a>
+          <a href="/services/" hreflang="en" lang="en" aria-label="English" title="English">EN</a>
+          <a href="/uk/posluhy/" hreflang="uk" lang="uk" aria-label="Українська" title="Українська">UA</a>
+          <a href="/ru/uslugi/" hreflang="ru" lang="ru" aria-label="Русский" title="Русский">RU</a>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Světlý motiv" hidden>◐</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heading">
+      <div class="wrap hero-layout">
+        <div>
+          <p class="eyebrow">n8n · CRM · Web Apps</p>
+          <h1 id="heading">AI automatizace pro firmy</h1>
+          <p class="lead">Automatizuji předávání poptávek, e-mailů a dat mezi nástroji, které už váš tým používá. Popište, kde se práce zdržuje, a společně navrhneme funkční postup.</p>
+          <p class="location">Působím v Brně. Spolupracuji s firmami v Brně a Praze a na dálku s týmy v Evropě i dalších částech světa.</p>
+          <div class="actions">
+            <a class="button primary" href="#contact">Poptat projekt</a>
+            <a class="button" href="#projects">Příklady projektů</a>
+          </div>
+        </div>
+        <figure class="hero-portrait">
+          <img src="/foto.jpeg" alt="Tetiana Kotolup" width="1385" height="1136" fetchpriority="high">
+          <figcaption><strong>Tetiana Kotolup</strong><span>AI Automation Developer</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="offers" aria-labelledby="services">
+      <div class="wrap">
+        <h2 id="services">S čím vám pomohu</h2>
+        <div class="grid">
+        <article class="card" id="service-1">
+          <p class="stack">n8n · Gmail · Slack</p>
+          <h3>n8n automatizace procesů</h3>
+          <p>Zprávy, poptávky nebo údaje z formulářů se mohou automaticky roztřídit, předat odpovědné osobě a spustit upozornění či připomínku.</p>
+          <p class="example"><strong>Příklad.</strong> Poptávka z webu založí záznam v CRM a upozorní správného člověka ve Slacku.</p>
+        </article>
+        <article class="card" id="service-2">
+          <p class="stack">REST API · Webhooks · CRM</p>
+          <h3>Integrace CRM a REST API</h3>
+          <p>Propojím CRM s e-mailem, Google Sheets, Slackem nebo vlastní aplikací. Při návrhu řeším mapování dat, duplicity a postup při chybě.</p>
+          <p class="example"><strong>Příklad.</strong> Nový kontakt z CRM se propíše do sdílené tabulky. Případná chyba zůstane zaznamenaná.</p>
+        </article>
+        <article class="card" id="service-3">
+          <p class="stack">OpenAI API · Telegram · Voice AI</p>
+          <h3>AI chatboty a hlasoví asistenti</h3>
+          <p>Navrhnu asistenta pro sběr poptávek, odpovědi na běžné dotazy nebo rezervace. Součástí návrhu je předání složitějšího případu člověku.</p>
+          <p class="example"><strong>Příklad.</strong> Hlasový asistent získá údaje k rezervaci a složitější požadavek předá vašemu týmu.</p>
+        </article>
+        <article class="card" id="service-4">
+          <p class="stack">React · TypeScript · PostgreSQL</p>
+          <h3>Interní aplikace a dashboardy</h3>
+          <p>Vytvořím přehled pro práci s klienty, termíny a daty z automatizací. Používám React, Node.js, TypeScript a PostgreSQL nebo Supabase.</p>
+          <p class="example"><strong>Příklad.</strong> Přehled ukáže otevřené požadavky, jejich stav a odpovědné osoby.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="wrap">
+        <h2 id="projects-heading">Příklady projektů</h2>
+        <p>Podívejte se, jak automatizace, integrace a interní aplikace fungují v praxi.</p>
+        <div class="grid">
+        <article class="card case">
+          <p class="stack">n8n · Email · Slack</p>
+          <h3>RealityPraha</h3>
+          <p>Automatizace třídění příchozích e-mailů, přiřazení odpovědné osoby a upozornění při překročení termínu pro pražskou realitní kancelář.</p>
+          <a class="button" href="/17.html">Zobrazit případovou studii – RealityPraha</a>
+        </article>
+        <article class="card case">
+          <p class="stack">React · REST API · Telegram</p>
+          <h3>AI CRM</h3>
+          <p>Webová aplikace pro správu klientů a termínů s rozhraním v Reactu, REST API a ovládáním přes Telegram.</p>
+          <a class="button" href="/13.html">Zobrazit případovou studii – AI CRM</a>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="process">
+      <div class="wrap">
+        <h2 id="process">Jak probíhá spolupráce</h2>
+        <ol class="steps">
+        <li><strong>Ujasníme si zadání</strong><p>Projdeme váš současný postup, používané nástroje a očekávaný výsledek.</p></li>
+        <li><strong>Vytvořím a otestuji řešení</strong><p>Automatizaci ověřím na reprezentativních datech a chybových scénářích.</p></li>
+        <li><strong>Spustíme a předáme řešení</strong><p>Společně zkontrolujeme výsledek. Ukážu vám, jak postup používat a řešit výjimky.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap contact-panel">
+        <h2 id="contact-heading">Jaký proces chcete zjednodušit?</h2>
+        <p>Napište, co dnes děláte ručně, jaké nástroje používáte a jak má výsledek vypadat. Podle toho s vámi proberu rozsah a navrhnu první krok.</p>
+        <div class="actions">
+          <a class="button primary" href="mailto:kotolup24@gmail.com?subject=Popt%C3%A1vka%20%E2%80%93%20AI%20automatizace%20%7C%20Tetiana%20Kotolup&amp;body=Dobr%C3%BD%20den%2C%0A%0Acht%C4%9Bli%20bychom%20probrat%20automatizaci.%0A%0ACo%20dnes%20d%C4%9Bl%C3%A1me%20ru%C4%8Dn%C4%9B%3A%0AJak%C3%A9%20n%C3%A1stroje%20pou%C5%BE%C3%ADv%C3%A1me%3A%0AJak%C3%BD%20v%C3%BDsledek%20pot%C5%99ebujeme%3A%0AOrienta%C4%8Dn%C3%AD%20term%C3%ADn%3A%0A">Napsat e-mail</a>
+          <a class="button" href="https://wa.me/420608317700?text=Dobr%C3%BD%20den%2C%20cht%C4%9Bli%20bychom%20probrat%20projekt%20AI%20automatizace.">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Tetiana Kotolup · Brno</span>
+      <a href="/cs/">Zpět na portfolio</a>
     </div>
-  </nav>
-</header>
-<main>
-  <section aria-labelledby="heading">
-    <h1 id="heading">AI automatizace a integrace pro firmy</h1>
-    <p class="lead">Propojuji CRM, e-mail, formuláře a interní nástroje pomocí n8n a REST API. Pomáhám týmům automatizovat opakující se práci a předávat údaje mezi systémy.</p>
-    <p>Působím v Brně. Spolupracuji s firmami v Brně a Praze a na dálku s týmy v Evropě i dalších částech světa.</p>
-    <div class="actions">
-      <a class="primary" href="#contact">Poptat projekt</a>
-      <a href="#projects">Příklady projektů</a>
-    </div>
-  </section>
-  <section aria-labelledby="services">
-    <h2 id="services">S čím vám pomohu</h2>
-    <div class="grid">
-      <article id="service-1"><h3>n8n automatizace procesů</h3><p>Zprávy, poptávky nebo údaje z formulářů se mohou automaticky roztřídit, předat odpovědné osobě a spustit upozornění či připomínku.</p></article>
-      <article id="service-2"><h3>Integrace CRM a REST API</h3><p>Propojím CRM s e-mailem, Google Sheets, Slackem nebo vlastní aplikací. Při návrhu řeším mapování dat, duplicity a postup při chybě.</p></article>
-      <article id="service-3"><h3>AI chatboty a hlasoví asistenti</h3><p>Navrhnu asistenta pro sběr poptávek, odpovědi na běžné dotazy nebo rezervace. Součástí návrhu je předání složitějšího případu člověku.</p></article>
-      <article id="service-4"><h3>Interní aplikace a dashboardy</h3><p>Vytvořím přehled pro práci s klienty, termíny a daty z automatizací. Používám React, Node.js, TypeScript a PostgreSQL nebo Supabase.</p></article>
-    </div>
-  </section>
-  <section id="projects" aria-labelledby="projects-heading">
-    <h2 id="projects-heading">Příklady projektů</h2>
-    <div class="grid">
-      <article><h3>RealityPraha</h3><p>Automatizace třídění příchozích e-mailů, přiřazení odpovědné osoby a upozornění při překročení termínu pro pražskou realitní kancelář.</p><a href="/17.html">Zobrazit případovou studii – RealityPraha</a></article>
-      <article><h3>AI CRM</h3><p>Webová aplikace pro správu klientů a termínů s rozhraním v Reactu, REST API a ovládáním přes Telegram.</p><a href="/13.html">Zobrazit případovou studii – AI CRM</a></article>
-    </div>
-  </section>
-  <section id="contact" aria-labelledby="contact-heading">
-    <h2 id="contact-heading">Jaký proces chcete zjednodušit?</h2>
-    <p>Napište, co dnes děláte ručně, jaké nástroje používáte a jak má výsledek vypadat. Podle toho s vámi proberu rozsah a navrhnu první krok.</p>
-    <div class="actions">
-      <a class="primary" href="mailto:kotolup24@gmail.com?subject=Popt%C3%A1vka%20%E2%80%93%20AI%20automatizace%20%7C%20Tetiana%20Kotolup&amp;body=Dobr%C3%BD%20den%2C%0A%0Acht%C4%9Bli%20bychom%20probrat%20automatizaci.%0A%0ACo%20dnes%20d%C4%9Bl%C3%A1me%20ru%C4%8Dn%C4%9B%3A%0AJak%C3%A9%20n%C3%A1stroje%20pou%C5%BE%C3%ADv%C3%A1me%3A%0AJak%C3%BD%20v%C3%BDsledek%20pot%C5%99ebujeme%3A%0AOrienta%C4%8Dn%C3%AD%20term%C3%ADn%3A%0A">Napsat e-mail</a>
-      <a href="https://wa.me/420608317700?text=Dobr%C3%BD%20den%2C%20cht%C4%9Bli%20bychom%20probrat%20projekt%20AI%20automatizace.">WhatsApp</a>
-    </div>
-  </section>
-</main>
-<footer>Tetiana Kotolup · Brno</footer>
+  </footer>
 </body>
 </html>
