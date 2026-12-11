@@ -1,0 +1,57 @@
+@page { size: A4; margin: 14mm 13mm 15mm; }
+
+html[data-theme] {
+  --bg: #fff;
+  --bg2: #fff;
+  --bg3: #f3f3f3;
+  --panel: #fff;
+  --raised: #f3f3f3;
+  --line: #d3d3d3;
+  --line2: #c4c4c4;
+  --txt: #161616;
+  --txt2: #393939;
+  --txt3: #575757;
+  --text: #161616;
+  --muted: #393939;
+  --action: #161616;
+  --action-text: #fff;
+  --accent: #393939;
+  color-scheme: light;
+}
+body { background: #fff !important; color: #161616 !important; font-size: 10.5pt !important; }
+body::after, .site-header, #nav, .mobile-menu, .scroll-bar, #cursor-dot, #cursor-ring,
+.hero-bg, .hero-overlay-v, #matrixCanvas, .music-fab, .pdf-btn, audio { display: none !important; }
+body *, body *::before, body *::after {
+  animation: none !important;
+  transition: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.rv, .tx, .sec .sec-title, .sec .sec-head, .hero-name, .hero-avatar,
+.hero-eyebrow, .hero-role, .hero-desc, .hero-stats, .p-card, .a-cell,
+.job-item, .c-card, .value-card, .faq-item, .mini-item, .folder-hdr,
+.license-box, .sk-table tr { opacity: 1 !important; transform: none !important; }
+.hero, .portfolio-services .hero {
+  display: block !important;
+  min-height: 0 !important;
+  padding: 0 0 8mm !important;
+  background: white !important;
+  break-inside: avoid;
+}
+.hero-content, .wrap, .ft-in { width: 100% !important; max-width: 100% !important; padding-inline: 0 !important; }
+.portfolio-home .hero-name, .portfolio-services h1 { font-size: 32pt !important; }
+.portfolio-home .hero-avatar { width: 22mm; height: 22mm; }
+.portfolio-home .hero-role, .portfolio-home .hero-desc { margin-top: 3mm; }
+.portfolio-home .hero-stats { margin-top: 5mm; padding-top: 3mm; }
+.sec, .section { padding-block: 6mm !important; }
+footer, .footer-inner { padding-block: 4mm !important; }
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+.card, .p-card, .a-cell, .job-item, .c-card, .value-card, .faq-item, .contact-panel { break-inside: avoid; }
+.portfolio-services .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; margin-top: 3mm; }
+.portfolio-services .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.portfolio-services .card, .portfolio-services .contact-panel { padding: 3mm; }
+.portfolio-services .actions { margin-top: 3mm; }
+.portfolio-services .button,
+.portfolio-services .button.primary { min-height: 0; padding: 1.5mm 2mm; color: #161616; background: #fff; border-color: #b8b8b8; }
