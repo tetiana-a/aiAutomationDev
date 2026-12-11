@@ -17,15 +17,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@400;600&amp;display=swap">
-<link rel="stylesheet" href="/assets/services.css?v=3">
+<link rel="stylesheet" href="/assets/services.css?v=4">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="AI-автоматизація, n8n та інтеграція CRM для бізнесу | Tetiana Kotolup">
 <meta property="og:description" content="Тетяна Котолуп розробляє n8n-автоматизації, інтеграції CRM і REST API, AI-асистентів та внутрішні застосунки для команд у Європі й дистанційно по світу.">
 <meta property="og:url" content="https://tetianakotolup.com/uk/posluhy/">
-<meta property="og:image" content="https://tetianakotolup.com/foto.jpeg">
-<meta property="og:image:alt" content="Tetiana Kotolup">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -133,8 +131,11 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/portfolio-media.css">
+<link rel="stylesheet" href="/assets/portfolio-print.css" media="print">
+<script src="/assets/portfolio-media.js" defer></script>
 </head>
-<body>
+<body class="portfolio-services">
   <header class="site-header">
     <nav class="wrap site-nav" aria-label="Головна навігація">
       <a class="brand" href="/?lang=uk" aria-label="До портфоліо">T. Kotolup</a>
@@ -157,8 +158,14 @@
 
   <main>
     <section class="hero" aria-labelledby="heading">
+      <div class="hero-bg" aria-hidden="true" data-video="https://videos.pexels.com/video-files/3571264/3571264-uhd_2560_1440_30fps.mp4">
+        <video class="hero-video-base" muted loop playsinline preload="none"></video>
+        <video class="hero-video-reveal" muted loop playsinline preload="none"></video>
+        <canvas class="hero-rings"></canvas>
+      </div>
+      <div class="hero-overlay-v" aria-hidden="true"></div>
       <div class="wrap hero-layout">
-        <div>
+        <div class="hero-copy">
           <p class="eyebrow">n8n · CRM · Web Apps</p>
           <h1 id="heading">Автоматизація бізнесу з AI</h1>
           <p class="lead">Автоматизую обробку заявок, листів і даних у системах, якими вже користується ваша команда.</p>
@@ -168,10 +175,6 @@
             <a class="button" href="#projects">Приклади проєктів</a>
           </div>
         </div>
-        <figure class="hero-portrait">
-          <img src="/foto.jpeg" alt="Tetiana Kotolup" width="1385" height="1136" fetchpriority="high">
-          <figcaption><strong>Tetiana Kotolup</strong><span>AI Automation Developer</span></figcaption>
-        </figure>
       </div>
     </section>
 
@@ -286,5 +289,10 @@
       <a href="/?lang=uk">До портфоліо</a>
     </div>
   </footer>
+  <button class="music-fab" type="button" aria-pressed="false" hidden>
+    <span class="eq" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
+    <span class="music-lbl">Музика</span>
+  </button>
+  <audio id="bgAudio" src="/01.mp3" preload="none" loop></audio>
 </body>
 </html>

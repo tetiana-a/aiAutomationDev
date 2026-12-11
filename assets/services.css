@@ -203,3 +203,36 @@ p { margin: .8rem 0 0; color: var(--muted); }
 .case-collection summary { padding: .4rem 0; cursor: pointer; font-weight: 650; }
 .case-collection summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .case-collection .grid { margin-top: .75rem; }
+
+.portfolio-services .hero {
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: min(41rem, 76svh);
+  background: var(--bg);
+}
+.portfolio-services .hero-layout {
+  position: relative;
+  z-index: 2;
+  grid-template-columns: minmax(0, 1fr);
+}
+.portfolio-services .hero-copy { max-width: 46rem; }
+.portfolio-services .hero .lead { color: var(--text); }
+.portfolio-services .hero .button:not(.primary) {
+  background: var(--panel);
+}
+.portfolio-services .hero .eyebrow {
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  padding: .45rem .8rem;
+  border-radius: 999px;
+  background: var(--panel);
+}
+.portfolio-services .hero .location { max-width: 62ch; }
+@media (max-width: 720px) {
+  .portfolio-services .hero {
+    min-height: min(35rem, 72svh);
+    padding-block: 3rem;
+  }
+}

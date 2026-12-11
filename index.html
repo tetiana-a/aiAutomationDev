@@ -409,6 +409,7 @@ footer{border-top:1px solid var(--line);padding:52px 0}
 @media(max-width:700px){.ft-in{padding:0 28px;flex-direction:column;align-items:flex-start}.ft-info{text-align:left}}
 @media print{nav,.pdf-btn,.theme-tog,.lang-sw,.hamburger,.mobile-menu,#cursor-dot,#cursor-ring,.music-fab{display:none!important}body{background:#fff!important;color:#000!important}.hero{min-height:auto;padding-top:40px}.sec{padding:28px 0}}
 .music-fab{position:fixed;right:22px;bottom:22px;z-index:1200;display:flex;align-items:center;gap:10px;padding:0 16px 0 12px;height:46px;border-radius:999px;background:var(--bg2);color:var(--txt);border:1px solid var(--line2);box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer;transition:transform .2s,opacity .2s,background .2s}
+.music-fab[hidden]{display:none}
 .music-fab:hover{transform:translateY(-2px);background:var(--bg3)}
 .music-fab[data-on="true"]{background:var(--txt);color:var(--bg)}
 .eq{display:flex;align-items:flex-end;gap:2px;height:16px;width:16px}
@@ -558,8 +559,9 @@ body{font-size:16px;letter-spacing:.005em}
 @media(max-width:380px){#contact .contact-list{grid-template-columns:1fr}}
 </style>
 <script data-goatcounter="https://tetianakotolup.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="/assets/portfolio-print.css" media="print">
 </head>
-<body>
+<body class="portfolio-home">
 <div class="scroll-bar"></div>
 <div id="cursor-dot"></div>
 <div id="cursor-ring"></div>
@@ -1273,7 +1275,7 @@ body{font-size:16px;letter-spacing:.005em}
     <div class="ft-info">AI Automation Developer · Automation and Full-Stack · AI Voice Agents · Full-Stack AI Products<br>kotolup24@gmail.com · WhatsApp +420 608 317 700 · @tetiana_K888 · 2026</div>
   </div>
 </footer>
-<button class="music-fab" id="musicBtn" data-on="false" aria-label="Toggle music">
+<button class="music-fab" id="musicBtn" type="button" data-on="false" aria-pressed="false" hidden>
   <div class="eq">
     <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
   </div>
@@ -2806,25 +2808,7 @@ function dlPDF(){
 })();
 applyLang(window.__tkInitialLang||'en');
 </script>
-<script>
-const musicBtn=document.getElementById('musicBtn');
-const bgAudio=document.getElementById('bgAudio');
-const musicLbl=document.getElementById('musicLbl');
-(function(){
-  const on=localStorage.getItem('tk_music')==='on';
-  if(on){musicBtn.dataset.on='true';musicLbl.textContent='On';bgAudio.volume=0.4;bgAudio.play().catch(()=>{});}
-})();
-musicBtn.addEventListener('click',async()=>{
-  const isOn=musicBtn.dataset.on==='true';
-  if(isOn){
-    bgAudio.pause();musicBtn.dataset.on='false';musicLbl.textContent='Music';localStorage.setItem('tk_music','off');
-  }else{
-    bgAudio.volume=0.4;
-    try{await bgAudio.play();}catch(e){}
-    musicBtn.dataset.on='true';musicLbl.textContent='On';localStorage.setItem('tk_music','on');
-  }
-});
-</script>
+<script src="/assets/portfolio-media.js" defer></script>
 <script>
 (function(){
   if(!('IntersectionObserver' in window))return;
