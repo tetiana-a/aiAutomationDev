@@ -142,7 +142,7 @@
       "name": "What are Tetiana's interests outside of work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Self-development is a big part of her life — she reads widely across many fields and puts what she learns into practice. She also dances, runs, trains with kettlebells, and enjoys extreme driving to stay disciplined and energized outside the screen."
+        "text": "Self-development is a big part of her life — she reads widely across many fields and puts what she learns into practice. She also dances, runs, trains with kettlebells, and enjoys off-road driving to stay disciplined and energized outside the screen."
       }
     }
   ]
@@ -251,6 +251,10 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;o
 .hero-service-languages{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .hero-service-languages a{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border-radius:100px;background:color-mix(in srgb,var(--txt) 7%,transparent);color:var(--txt2,var(--txt));font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-decoration:none;transition:background .25s}
 .hero-service-languages a:hover{background:color-mix(in srgb,var(--txt) 15%,transparent)}
+.hero-avail{display:inline-flex;align-items:center;gap:9px;margin-bottom:14px;padding:6px 14px;border-radius:100px;background:rgba(52,211,153,.12);color:#6ee7b7;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;opacity:0;animation:fadeUp .7s .2s both}
+[data-theme="light"] .hero-avail{color:#047857;background:rgba(16,185,129,.12)}
+.avail-dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:availPing 2s ease-out infinite}
+@keyframes availPing{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}80%,100%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
 /* call-to-action: rotating colour ring, glow pulse, shimmer and arrow */
 @property --cta-ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes ctaSpin{to{--cta-ang:360deg}}
@@ -638,6 +642,7 @@ body{font-size:16px;letter-spacing:.005em}
   <canvas id="matrixCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;opacity:.5;z-index:0"></canvas>
   <div class="hero-overlay-v"></div>
   <div class="hero-content">
+    <div class="hero-avail"><span class="avail-dot"></span><span data-i18n="hero_avail">Open to projects · Available for work</span></div>
     <div class="hero-eyebrow">
       <div class="eye-line"></div>
       <div class="eye-txt" data-i18n="hero_eyebrow">AI Automation Developer · Automation and Full-Stack · AI Voice Agents · Full-Stack AI Products</div>
@@ -834,7 +839,7 @@ body{font-size:16px;letter-spacing:.005em}
         <tr>
           <td class="sk-num">03</td>
           <td class="sk-name" data-i18n="sk3_name">AI Integration & Prompting</td>
-          <td class="sk-desc" data-i18n="sk3_desc">OpenAI GPT-4o / GPT-4o-mini, Anthropic Claude, structured JSON output, multi-model ensemble evaluation, chunking for large documents, Financial DNA modeling, BANT qualification systems.</td>
+          <td class="sk-desc" data-i18n="sk3_desc">OpenAI GPT-4o / GPT-4o-mini, Anthropic Claude, structured JSON output, multi-model ensemble evaluation, chunking for large documents, user decision-profile modeling, BANT qualification systems.</td>
           <td class="sk-bar-td"><div class="sk-bar-w"><div class="sk-bar-f" style="--w:93%"></div></div></td>
         </tr>
         <tr>
@@ -852,7 +857,7 @@ body{font-size:16px;letter-spacing:.005em}
         <tr>
           <td class="sk-num">06</td>
           <td class="sk-name" data-i18n="sk6_name">Database & ORM</td>
-          <td class="sk-desc" data-i18n="sk6_desc">PostgreSQL with Prisma ORM, Supabase managed instances. Designed schemas for CRM (clients + appointments), financial user data, sales pipelines, usage quotas and SaaS monetization logic.</td>
+          <td class="sk-desc" data-i18n="sk6_desc">PostgreSQL with Prisma ORM, Supabase managed instances. Designed schemas for CRM (clients + appointments), user profile data, sales pipelines, usage quotas and SaaS monetization logic.</td>
           <td class="sk-bar-td"><div class="sk-bar-w"><div class="sk-bar-f" style="--w:83%"></div></div></td>
         </tr>
         <tr>
@@ -1268,7 +1273,7 @@ body{font-size:16px;letter-spacing:.005em}
       </div>
       <div class="faq-item">
         <div class="faq-q" data-i18n="faq6_q">What are Tetiana's interests outside of work?</div>
-        <div class="faq-a" data-i18n="faq6_a">Self-development is a big part of her life — she reads widely across many fields and puts what she learns into practice. She also dances, runs, trains with kettlebells, and enjoys extreme driving to stay disciplined and energized outside the screen.</div>
+        <div class="faq-a" data-i18n="faq6_a">Self-development is a big part of her life — she reads widely across many fields and puts what she learns into practice. She also dances, runs, trains with kettlebells, and enjoys off-road driving to stay disciplined and energized outside the screen.</div>
       </div>
     </div>
 
@@ -1294,7 +1299,7 @@ body{font-size:16px;letter-spacing:.005em}
 <script>
 const i18n={
 en:{
-  nav_services:"Services",hero_services:"Discuss a project",
+  nav_services:"Services",hero_services:"Discuss a project",hero_avail:"Open to projects · Available for work",
   nav_about:"About",nav_exp:"Experience",nav_skills:"Skills",nav_certs:"Certs",nav_case:"Case",nav_projects:"Projects",nav_otherwork:"Other Experience",
   btn_details:"Details",btn_site:"Website ↗",btn_bot:"Telegram Bot ↗",btn_github:"GitHub ↗",
   hero_eyebrow:"AI Automation Developer · Automation and Full-Stack · AI Voice Agents · Full-Stack AI Products",
@@ -1330,10 +1335,10 @@ en:{
   skills_title:"Key Expertise",
   sk1_name:"Workflow Automation",sk1_desc:"n8n pipelines with complex branching, error handling, scheduled jobs, retry logic and webhook triggers. Used across all 12 n8n projects including LegisFlow, GrowthLab AI and AI call analytics.",
   sk2_name:"AI Voice Agents",sk2_desc:"Building AI voice agents with Vapi, Retell AI, Bland AI — natural conversation flow, function calling, CRM integration, appointment booking. Voice-first AI systems for sales and support automation.",
-  sk3_name:"AI Integration & Prompting",sk3_desc:"OpenAI GPT-4o / GPT-4o-mini, Anthropic Claude, structured JSON output, multi-model ensemble evaluation, chunking for large documents, Financial DNA modeling, BANT qualification systems.",
+  sk3_name:"AI Integration & Prompting",sk3_desc:"OpenAI GPT-4o / GPT-4o-mini, Anthropic Claude, structured JSON output, multi-model ensemble evaluation, chunking for large documents, user decision-profile modeling, BANT qualification systems.",
   sk4_name:"Telegram Bot Development",sk4_desc:"Production Telegram bots via Telegraf (Node.js) and n8n: command routing, real-time alerts, voice processing, DALL-E image generation, usage-based SaaS limits. 6+ bots live in production.",
   sk5_name:"Backend & API Development",sk5_desc:"Node.js / TypeScript, Express.js REST APIs, JWT authentication, webhook-based event pipelines. Applied in WealthMirror AI, GrowthLab AI and AI CRM — deployed on Render and Vercel.",
-  sk6_name:"Database & ORM",sk6_desc:"PostgreSQL with Prisma ORM, Supabase managed instances. Designed schemas for CRM (clients + appointments), financial user data, sales pipelines, usage quotas and SaaS monetization logic.",
+  sk6_name:"Database & ORM",sk6_desc:"PostgreSQL with Prisma ORM, Supabase managed instances. Designed schemas for CRM (clients + appointments), user profile data, sales pipelines, usage quotas and SaaS monetization logic.",
   sk7_name:"API & Service Integrations",sk7_desc:"Google Suite APIs (Sheets, Calendar, Drive, Gmail), Zoho CRM, AssemblyAI, CoinGecko, OpenWeatherMap, PrivatBank, NocoDB DataTable. 12+ third-party integrations across projects.",
   sk8_name:"Voice & Image AI",sk8_desc:"AssemblyAI transcription pipeline with 30-sec polling, DALL-E 3 image generation from voice messages, PDF text extraction with chunking, voice-to-structured-data pipelines.",
   sk9_name:"Frontend & React",sk9_desc:"React.js dashboard for AI CRM — client management, appointment views, real-time webhook sync. HTML/CSS responsive interfaces, Vercel deployments. LegisFlow and GrowthLab web interfaces.",
@@ -1400,7 +1405,7 @@ en:{
   faq5_q:"How can I contact Tetiana Kotolup?",
   faq5_a:'You can reach her on <a href="https://wa.me/420608317700" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp</a>, by email at <a href="mailto:tetiana.kotolup.global@gmail.com" style="text-decoration:underline;">tetiana.kotolup.global@gmail.com</a>, via Telegram at <a href="https://t.me/tetiana_kotolup" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">@tetiana_kotolup</a>, or through this portfolio.',
   faq6_q:"What are Tetiana's interests outside of work?",
-  faq6_a:"Self-development is a big part of her life — she reads widely across many fields and puts what she learns into practice. She also dances, runs, trains with kettlebells, and enjoys extreme driving to stay disciplined and energized outside the screen.",
+  faq6_a:"Self-development is a big part of her life — she reads widely across many fields and puts what she learns into practice. She also dances, runs, trains with kettlebells, and enjoys off-road driving to stay disciplined and energized outside the screen.",
   job1_title:"Driver — Medical Supplies Distribution",
   job1_date:"Jul 2025 – Mar 2026 · Permanent position",
   job1_b1:"Safe and timely distribution of medicines and medical supplies across the entire Czech Republic",
@@ -1471,7 +1476,7 @@ en:{
       tags:["n8n","Anthropic Claude","Zoho CRM","Google Sheets","Telegram Bot","Postgres Memory","AI Agents","Webhooks"],
       site:"https://tetiana-a.github.io/AI-Sales-Automation/",bot:null,github:"https://github.com/tetiana-a/AI-Sales-Automation"},
     {idx:"14/20",id:"wealthmirror",cat:"product",title:"WealthMirror AI",year:"2026",featured:true,
-      desc:"Production AI SaaS delivering real-time financial decision analysis via Telegram. Webhook backend: user input → OpenAI analysis → structured insight → PostgreSQL. Financial DNA user modeling, usage-based monetization, deployed on Render.",
+      desc:"Production AI SaaS delivering real-time financial decision analysis via Telegram. Webhook backend: user input → OpenAI analysis → structured insight → PostgreSQL. user decision-profile modeling, usage-based monetization, deployed on Render.",
       tags:["Node.js","TypeScript","OpenAI API","Telegraf","PostgreSQL","Prisma","Supabase","Render"],
       site:null,bot:"https://t.me/sass88888888_bot",github:"https://github.com/tetiana-a/wealthmirror-ai"},
     {idx:"13/20",id:"aicrm",cat:"flagship",title:"AI CRM System",year:"2026",featured:true,
@@ -1549,7 +1554,7 @@ en:{
   ]
 },
 uk:{
-  nav_services:"Послуги",hero_services:"Обговорити проєкт",
+  nav_services:"Послуги",hero_services:"Обговорити проєкт",hero_avail:"Відкрита до проєктів · Доступна для роботи",
   nav_about:"Про мене",nav_exp:"Досвід",nav_skills:"Навички",nav_certs:"Сертифікати",nav_case:"Кейс",nav_projects:"Проекти",nav_otherwork:"Досвід поза IT",
   btn_details:"Деталі",btn_site:"Сайт ↗",btn_bot:"Telegram Бот ↗",btn_github:"GitHub ↗",
   hero_eyebrow:"IT-спеціаліст · автоматизація та full-stack · AI Голосові Агенти · Full-Stack AI продукти",
@@ -1585,10 +1590,10 @@ uk:{
   skills_title:"Ключові навички",
   sk1_name:"Автоматизація процесів",sk1_desc:"n8n пайплайни зі складним розгалуженням, error handling, scheduled jobs, retry-логікою та webhook тригерами. Застосовано у всіх 12 n8n проектах включно з LegisFlow, GrowthLab AI та AI call analytics.",
   sk2_name:"AI Голосові Агенти",sk2_desc:"Створення AI голосових агентів з Vapi, Retell AI, Bland AI — природний діалог, function calling, CRM інтеграція, запис на зустрічі. Voice-first AI системи для автоматизації продажів та підтримки.",
-  sk3_name:"AI Інтеграція та Prompting",sk3_desc:"OpenAI GPT-4o / GPT-4o-mini, Anthropic Claude, structured JSON output, ensemble evaluation кількох моделей, chunking для великих документів, Financial DNA моделювання, BANT кваліфікація.",
+  sk3_name:"AI Інтеграція та Prompting",sk3_desc:"OpenAI GPT-4o / GPT-4o-mini, Anthropic Claude, structured JSON output, ensemble evaluation кількох моделей, chunking для великих документів, моделювання профілю рішень користувача, BANT кваліфікація.",
   sk4_name:"Telegram Бот Розробка",sk4_desc:"Production Telegram боти через Telegraf (Node.js) та n8n: command routing, real-time alerts, обробка голосу, DALL-E зображення, usage-based SaaS ліміти. 6+ ботів у production.",
   sk5_name:"Backend та API Розробка",sk5_desc:"Node.js / TypeScript, Express.js REST API, JWT аутентифікація, webhook event pipelines. Застосовано у WealthMirror AI, GrowthLab AI та AI CRM — задеплоєно на Render та Vercel.",
-  sk6_name:"База даних та ORM",sk6_desc:"PostgreSQL з Prisma ORM, Supabase. Схеми для CRM (клієнти + записи), фінансові дані, sales pipelines, квоти використання та логіка монетизації SaaS.",
+  sk6_name:"База даних та ORM",sk6_desc:"PostgreSQL з Prisma ORM, Supabase. Схеми для CRM (клієнти + записи), дані профілю користувача, sales pipelines, квоти використання та логіка монетизації SaaS.",
   sk7_name:"API та Сервісні інтеграції",sk7_desc:"Google Suite APIs (Sheets, Calendar, Drive, Gmail), Zoho CRM, AssemblyAI, CoinGecko, OpenWeatherMap, PrivatBank, NocoDB DataTable. 12+ сторонніх інтеграцій.",
   sk8_name:"Голос та Зображення AI",sk8_desc:"AssemblyAI транскрипція з polling кожні 30 сек, DALL-E 3 генерація з голосових повідомлень, PDF витяг тексту з chunking, voice-to-structured-data пайплайни.",
   sk9_name:"Frontend та React",sk9_desc:"React.js дашборд для AI CRM — управління клієнтами, записами, real-time webhook синхронізація. HTML/CSS адаптивні інтерфейси, Vercel. Веб-інтерфейси LegisFlow та GrowthLab.",
@@ -1726,7 +1731,7 @@ uk:{
       tags:["n8n","Anthropic Claude","Zoho CRM","Google Sheets","Telegram Bot","Postgres Memory","AI Agents","Webhooks"],
       site:"https://tetiana-a.github.io/AI-Sales-Automation/",bot:null,github:"https://github.com/tetiana-a/AI-Sales-Automation"},
     {idx:"14/20",id:"wealthmirror",cat:"product",title:"WealthMirror AI",year:"2026",featured:true,
-      desc:"Production AI SaaS для аналізу фінансових рішень у реальному часі через Telegram. Webhook backend: запит → OpenAI → структурований інсайт → PostgreSQL. Financial DNA моделювання, usage-based монетизація, Render.",
+      desc:"Production AI SaaS для аналізу фінансових рішень у реальному часі через Telegram. Webhook backend: запит → OpenAI → структурований інсайт → PostgreSQL. моделювання профілю рішень користувача, usage-based монетизація, Render.",
       tags:["Node.js","TypeScript","OpenAI API","Telegraf","PostgreSQL","Prisma","Supabase","Render"],
       site:null,bot:"https://t.me/sass88888888_bot",github:"https://github.com/tetiana-a/wealthmirror-ai"},
     {idx:"13/20",id:"aicrm",cat:"flagship",title:"AI CRM Система",year:"2026",featured:true,
@@ -1804,7 +1809,7 @@ uk:{
   ]
 },
 cs:{
-  nav_services:"Služby",hero_services:"Poptat projekt",
+  nav_services:"Služby",hero_services:"Poptat projekt",hero_avail:"Volná pro projekty · K dispozici pro práci",
   nav_about:"O mně",nav_exp:"Zkušenosti",nav_skills:"Dovednosti",nav_certs:"Certifikáty",nav_case:"Případ",nav_projects:"Projekty",nav_otherwork:"Zkušenosti mimo IT",
   btn_details:"Detaily",btn_site:"Web ↗",btn_bot:"Telegram Bot ↗",btn_github:"GitHub ↗",
   hero_eyebrow:"IT specialista · automatizace a full-stack · AI Hlasoví Agenti · Full-Stack AI produkty",
@@ -1840,7 +1845,7 @@ cs:{
   skills_title:"Klíčové dovednosti",
   sk1_name:"Automatizace procesů",sk1_desc:"n8n pipelines s komplexním větvením, zpracováním chyb, plánovanými úlohami, retry logikou a webhook triggery. Použito ve všech 12 n8n projektech včetně LegisFlow, GrowthLab AI.",
   sk2_name:"AI Hlasoví Agenti",sk2_desc:"Tvorba AI hlasových agentů s Vapi, Retell AI, Bland AI — přirozený rozhovor, function calling, CRM integrace, objednávání schůzek. Voice-first AI systémy pro automatizaci prodeje a podpory.",
-  sk3_name:"AI integrace & Prompting",sk3_desc:"OpenAI GPT-4o / GPT-4o-mini, Anthropic Claude, strukturovaný JSON výstup, ensemble evaluace více modelů, chunkování pro velké dokumenty, Financial DNA modelování, BANT kvalifikace.",
+  sk3_name:"AI integrace & Prompting",sk3_desc:"OpenAI GPT-4o / GPT-4o-mini, Anthropic Claude, strukturovaný JSON výstup, ensemble evaluace více modelů, chunkování pro velké dokumenty, modelování rozhodovacího profilu uživatele, BANT kvalifikace.",
   sk4_name:"Vývoj Telegram botů",sk4_desc:"Produkční Telegram boti přes Telegraf (Node.js) a n8n: routování příkazů, upozornění, zpracování hlasu, DALL-E obrázky, usage-based SaaS limity. 6+ botů v produkci.",
   sk5_name:"Backend & API vývoj",sk5_desc:"Node.js / TypeScript, Express.js REST API, JWT autentizace, webhook event pipelines. Použito ve WealthMirror AI, GrowthLab AI a AI CRM — nasazeno na Render a Vercel.",
   sk6_name:"Databáze & ORM",sk6_desc:"PostgreSQL s Prisma ORM, Supabase. Schémata pro CRM (klienti + schůzky), finanční data, sales pipelines, kvóty a monetizační logika SaaS.",
@@ -1910,7 +1915,7 @@ cs:{
   faq5_q:"Jak kontaktovat Tetianu Kotolup?",
   faq5_a:'Můžete ji kontaktovat na <a href="https://wa.me/420608317700" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp</a>, e-mailem na <a href="mailto:tetiana.kotolup.global@gmail.com" style="text-decoration:underline;">tetiana.kotolup.global@gmail.com</a>, přes Telegram <a href="https://t.me/tetiana_kotolup" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">@tetiana_kotolup</a>, nebo přes toto portfolio.',
   faq6_q:"Jaké má Tetiana zájmy mimo práci?",
-  faq6_a:"Sebezdokonalování je důležitou součástí jejího života — hodně čte napříč různými obory a získané znalosti uplatňuje v praxi. Také tančí, běhá, cvičí s kettlebell a má ráda extrémní jízdu, aby zůstala disciplinovaná a energická i mimo obrazovku.",
+  faq6_a:"Sebezdokonalování je důležitou součástí jejího života — hodně čte napříč různými obory a získané znalosti uplatňuje v praxi. Také tančí, běhá, cvičí s kettlebell a má ráda off-road jízdu, aby zůstala disciplinovaná a energická i mimo obrazovku.",
   job1_title:"Řidič — rozvoz zdravotnického materiálu",
   job1_date:"Čvc 2025 – Bře 2026 · Pracovní poměr na dobu neurčitou",
   job1_b1:"Zajištění bezpečné a včasné distribuce léčiv a zdravotnického materiálu po celé ČR",
@@ -1981,7 +1986,7 @@ cs:{
       tags:["n8n","Anthropic Claude","Zoho CRM","Google Sheets","Telegram Bot","Postgres Memory","AI Agents","Webhooks"],
       site:"https://tetiana-a.github.io/AI-Sales-Automation/",bot:null,github:"https://github.com/tetiana-a/AI-Sales-Automation"},
     {idx:"14/20",id:"wealthmirror",cat:"product",title:"WealthMirror AI",year:"2026",featured:true,
-      desc:"Production AI SaaS pro analýzu finančních rozhodnutí v reálném čase přes Telegram. Webhook backend: dotaz → OpenAI → strukturovaný výsledek → PostgreSQL. Financial DNA modelování, usage-based monetizace, Render.",
+      desc:"Production AI SaaS pro analýzu finančních rozhodnutí v reálném čase přes Telegram. Webhook backend: dotaz → OpenAI → strukturovaný výsledek → PostgreSQL. modelování rozhodovacího profilu uživatele, usage-based monetizace, Render.",
       tags:["Node.js","TypeScript","OpenAI API","Telegraf","PostgreSQL","Prisma","Supabase","Render"],
       site:null,bot:"https://t.me/sass88888888_bot",github:"https://github.com/tetiana-a/wealthmirror-ai"},
     {idx:"13/20",id:"aicrm",cat:"flagship",title:"AI CRM systém",year:"2026",featured:true,
@@ -2059,7 +2064,7 @@ cs:{
   ]
 },
 it:{
-  nav_services:"Servizi",hero_services:"Parliamo del progetto",
+  nav_services:"Servizi",hero_services:"Parliamo del progetto",hero_avail:"Disponibile per progetti e lavoro",
   nav_about:"Chi sono",nav_exp:"Esperienza",nav_skills:"Competenze",nav_certs:"Certificati",nav_case:"Caso studio",nav_projects:"Progetti",nav_otherwork:"Altra esperienza",
   btn_details:"Dettagli",btn_site:"Sito web ↗",btn_bot:"Bot Telegram ↗",btn_github:"GitHub ↗",
   hero_eyebrow:"IT Specialist · Automazione e Full-Stack · Agenti Vocali AI · Prodotti AI Full-Stack",
@@ -2095,7 +2100,7 @@ it:{
   skills_title:"Competenze chiave",
   sk1_name:"Automazione dei workflow",sk1_desc:"Pipeline n8n con ramificazioni complesse, gestione errori, job pianificati, logica di retry e trigger webhook. Utilizzato in tutti i 12 progetti n8n inclusi LegisFlow, GrowthLab AI e l'analisi delle chiamate AI.",
   sk2_name:"Agenti Vocali AI",sk2_desc:"Sviluppo di agenti vocali AI con Vapi, Retell AI, Bland AI — flusso di conversazione naturale, function calling, integrazione CRM, prenotazione appuntamenti. Sistemi AI voice-first per l'automazione di vendite e supporto.",
-  sk3_name:"Integrazione e Prompting AI",sk3_desc:"OpenAI GPT-4o / GPT-4o-mini, Anthropic Claude, output JSON strutturato, valutazione ensemble multi-modello, chunking per documenti di grandi dimensioni, modellazione Financial DNA, sistemi di qualificazione BANT.",
+  sk3_name:"Integrazione e Prompting AI",sk3_desc:"OpenAI GPT-4o / GPT-4o-mini, Anthropic Claude, output JSON strutturato, valutazione ensemble multi-modello, chunking per documenti di grandi dimensioni, modellazione del profilo decisionale, sistemi di qualificazione BANT.",
   sk4_name:"Sviluppo Bot Telegram",sk4_desc:"Bot Telegram di produzione tramite Telegraf (Node.js) e n8n: routing dei comandi, avvisi in tempo reale, elaborazione vocale, generazione immagini DALL-E, limiti SaaS basati sull'utilizzo. 6+ bot live in produzione.",
   sk5_name:"Sviluppo Backend e API",sk5_desc:"Node.js / TypeScript, REST API Express.js, autenticazione JWT, pipeline di eventi basate su webhook. Applicato in WealthMirror AI, GrowthLab AI e AI CRM — distribuito su Render e Vercel.",
   sk6_name:"Database e ORM",sk6_desc:"PostgreSQL con Prisma ORM, istanze gestite Supabase. Schemi progettati per CRM (clienti + appuntamenti), dati finanziari degli utenti, pipeline di vendita, quote di utilizzo e logica di monetizzazione SaaS.",
@@ -2165,7 +2170,7 @@ it:{
   faq5_q:"Come posso contattare Tetiana Kotolup?",
   faq5_a:'Puoi contattarla su <a href="https://wa.me/420608317700" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp</a>, via email a <a href="mailto:tetiana.kotolup.global@gmail.com" style="text-decoration:underline;">tetiana.kotolup.global@gmail.com</a>, su Telegram <a href="https://t.me/tetiana_kotolup" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">@tetiana_kotolup</a>, oppure tramite questo portfolio.',
   faq6_q:"Quali sono gli interessi di Tetiana al di fuori del lavoro?",
-  faq6_a:"L'auto-miglioramento è una parte importante della sua vita — legge molto in diversi ambiti e mette in pratica ciò che apprende. Balla, corre, si allena con i kettlebell e ama la guida estrema, per rimanere disciplinata ed energica anche fuori dallo schermo.",
+  faq6_a:"L'auto-miglioramento è una parte importante della sua vita — legge molto in diversi ambiti e mette in pratica ciò che apprende. Balla, corre, si allena con i kettlebell e ama la guida off-road, per rimanere disciplinata ed energica anche fuori dallo schermo.",
   job1_title:"Autista — Distribuzione di Materiale Medico",
   job1_date:"Lug 2025 – Mar 2026 · Posizione permanente",
   job1_b1:"Distribuzione sicura e puntuale di farmaci e materiale medico in tutta la Repubblica Ceca",
@@ -2236,7 +2241,7 @@ it:{
       tags:["n8n","Anthropic Claude","Zoho CRM","Google Sheets","Telegram Bot","Postgres Memory","AI Agents","Webhooks"],
       site:"https://tetiana-a.github.io/AI-Sales-Automation/",bot:null,github:"https://github.com/tetiana-a/AI-Sales-Automation"},
     {idx:"14/20",id:"wealthmirror",cat:"product",title:"WealthMirror AI",year:"2026",featured:true,
-      desc:"AI SaaS di produzione che fornisce analisi delle decisioni finanziarie in tempo reale via Telegram. Backend webhook: input utente → analisi OpenAI → insight strutturato → PostgreSQL. Modellazione utente Financial DNA, monetizzazione basata sull'utilizzo, distribuito su Render.",
+      desc:"AI SaaS di produzione che fornisce analisi delle decisioni finanziarie in tempo reale via Telegram. Backend webhook: input utente → analisi OpenAI → insight strutturato → PostgreSQL. Modellazione del profilo decisionale dell'utente, monetizzazione basata sull'utilizzo, distribuito su Render.",
       tags:["Node.js","TypeScript","OpenAI API","Telegraf","PostgreSQL","Prisma","Supabase","Render"],
       site:null,bot:"https://t.me/sass88888888_bot",github:"https://github.com/tetiana-a/wealthmirror-ai"},
     {idx:"13/20",id:"aicrm",cat:"flagship",title:"AI CRM System",year:"2026",featured:true,
@@ -2315,7 +2320,7 @@ it:{
 }};
 i18n.ru={
   ...i18n.en,
-  nav_services:"Услуги",hero_services:"Обсудить проект",
+  nav_services:"Услуги",hero_services:"Обсудить проект",hero_avail:"Открыта к проектам · Доступна для работы",
   nav_about:"Обо мне",nav_exp:"Опыт",nav_skills:"Навыки",nav_certs:"Сертификаты",nav_case:"Кейс",nav_projects:"Проекты",nav_otherwork:"Опыт вне IT",
   btn_details:"Подробнее",btn_site:"Сайт ↗",btn_bot:"Telegram-бот ↗",btn_github:"GitHub ↗",
   hero_eyebrow:"IT-специалист · автоматизация и full-stack · Голосовые AI-агенты · Full-Stack AI-продукты",
@@ -2352,10 +2357,10 @@ i18n.ru={
   skills_title:"Ключевые навыки",
   sk1_name:"Автоматизация процессов",sk1_desc:"n8n-процессы со сложным ветвлением, обработкой ошибок, запланированными задачами, retry-логикой и webhook-триггерами. Использованы во всех 12 проектах n8n, включая LegisFlow, GrowthLab AI и аналитику AI-звонков.",
   sk2_name:"Голосовые AI-агенты",sk2_desc:"Создание голосовых AI-агентов с Vapi, Retell AI и Bland AI: естественный диалог, вызов функций, интеграция с CRM и запись на встречи. Voice-first AI-системы для автоматизации продаж и поддержки.",
-  sk3_name:"AI-интеграция и промптинг",sk3_desc:"OpenAI GPT-4o / GPT-4o-mini, Anthropic Claude, структурированный JSON-вывод, ансамблевая оценка моделей, разбиение больших документов, моделирование Financial DNA и BANT-квалификация.",
+  sk3_name:"AI-интеграция и промптинг",sk3_desc:"OpenAI GPT-4o / GPT-4o-mini, Anthropic Claude, структурированный JSON-вывод, ансамблевая оценка моделей, разбиение больших документов, моделирование профиля решений и BANT-квалификация.",
   sk4_name:"Разработка Telegram-ботов",sk4_desc:"Production Telegram-боты на Telegraf (Node.js) и n8n: маршрутизация команд, уведомления в реальном времени, обработка голоса, генерация изображений DALL-E и лимиты SaaS по использованию. Более 6 работающих ботов.",
   sk5_name:"Backend и API-разработка",sk5_desc:"Node.js / TypeScript, REST API на Express.js, JWT-аутентификация и событийные процессы на вебхуках. Использовано в WealthMirror AI, GrowthLab AI и AI CRM; развёрнуто на Render и Vercel.",
-  sk6_name:"Базы данных и ORM",sk6_desc:"PostgreSQL с Prisma ORM и Supabase. Проектирование схем для CRM, финансовых данных пользователей, воронок продаж, квот использования и логики монетизации SaaS.",
+  sk6_name:"Базы данных и ORM",sk6_desc:"PostgreSQL с Prisma ORM и Supabase. Проектирование схем для CRM, данных профиля пользователей, воронок продаж, квот использования и логики монетизации SaaS.",
   sk7_name:"Интеграции API и сервисов",sk7_desc:"Google Suite API (Sheets, Calendar, Drive, Gmail), Zoho CRM, AssemblyAI, CoinGecko, OpenWeatherMap, PrivatBank и NocoDB DataTable. Более 12 сторонних интеграций.",
   sk8_name:"Голосовой и визуальный AI",sk8_desc:"Транскрибация AssemblyAI с опросом каждые 30 секунд, генерация изображений DALL-E 3 из голосовых сообщений, извлечение текста из PDF с разбиением и преобразование голоса в структурированные данные.",
   sk9_name:"Frontend и React",sk9_desc:"React.js-панель для AI CRM: управление клиентами и встречами, синхронизация через вебхуки в реальном времени. Адаптивные HTML/CSS-интерфейсы и развёртывание на Vercel.",
@@ -2490,7 +2495,7 @@ i18n.ru={
   projects:i18n.en.projects.map(p=>{
     const ru={
       growthlab:["Экосистема AI-продаж GrowthLab","AI-экосистема продаж из 3 процессов n8n: чатбот для BANT-квалификации, анализ диалогов и отчёты руководителю в Telegram. Интеграция с Zoho CRM, Postgres Chat Memory и сегментация лидов HOT/WARM/COLD."],
-      wealthmirror:["WealthMirror AI","Рабочий AI SaaS для анализа финансовых решений в реальном времени через Telegram. Webhook-бэкенд: запрос пользователя → анализ OpenAI → структурированный результат → PostgreSQL. Financial DNA, монетизация по использованию, развёртывание на Render."],
+      wealthmirror:["WealthMirror AI","Рабочий AI SaaS для анализа финансовых решений в реальном времени через Telegram. Webhook-бэкенд: запрос пользователя → анализ OpenAI → структурированный результат → PostgreSQL. Моделирование профиля решений пользователя, монетизация по использованию, развёртывание на Render."],
       aicrm:["AI CRM-система","AI-CRM автоматизирует управление клиентами и встречами. Telegram-бот служит интерфейсом на естественном языке, React-панель и AI-слой синхронизируются через вебхуки. JWT-аутентификация и REST API."],
       legisflow:["LegisFlow — юридический AI-агент","Telegram-бот и веб-интерфейс для автоматического анализа юридических документов. Принимает PDF, извлекает текст и выявляет риски. n8n: PDF → разбиение → GPT-4o → структурированный отчёт."],
       "voice-image":["Голос → изображение","Голосовое сообщение в Telegram → транскрибация AssemblyAI → создание промпта → изображение DALL-E 3 → отправка в чат."],

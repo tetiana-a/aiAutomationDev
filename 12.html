@@ -381,7 +381,7 @@ a,button{cursor:pointer}
 
       <div class="results-grid">
         <div class="res-box">
-          <div class="res-box-title" data-i18n="feat_1_title">Financial DNA</div>
+          <div class="res-box-title" data-i18n="feat_1_title">Decision Profile</div>
           <ul class="res-list">
             <li data-i18n="f_1_1">User behavior modeling</li>
             <li data-i18n="f_1_2">Risk profile analysis</li>
@@ -419,7 +419,7 @@ bot.on('text', async (ctx) => {
   const userId = ctx.from.id;
   const message = ctx.message.text;
 
-  // 1. Get or create user profile (Financial DNA)
+  // 1. Get or create user profile (Decision Profile)
   const user = await prisma.user.upsert({
     where: { telegramId: userId },
     update: { lastActive: new Date() },
@@ -525,7 +525,7 @@ const i18n = {
     arch_desc: 'The system is built as a webhook-based backend that orchestrates the entire pipeline: receiving user input from Telegram, processing it through OpenAI, storing structured data in PostgreSQL, and returning personalized responses.',
     impl_title: 'Key Features',
     impl_sub: 'Implementation Details',
-    feat_1_title: 'Financial DNA',
+    feat_1_title: 'Decision Profile',
     f_1_1: 'User behavior modeling',
     f_1_2: 'Risk profile analysis',
     f_1_3: 'Personalized insights',
@@ -576,7 +576,7 @@ const i18n = {
     arch_desc: 'Система побудована на основі webhook-бэкенду, який оркеструє весь пайплайн: отримання вводу від Telegram, обробка через OpenAI, зберігання структурованих даних в PostgreSQL та повернення персоналізованих відповідей.',
     impl_title: 'Ключові Функції',
     impl_sub: 'Деталі Реалізації',
-    feat_1_title: 'Financial DNA',
+    feat_1_title: 'Decision Profile',
     f_1_1: 'Моделювання поведінки',
     f_1_2: 'Аналіз ризик-профілю',
     f_1_3: 'Персоналізовані інсайти',
@@ -627,7 +627,7 @@ const i18n = {
     arch_desc: 'Systém je postaven jako backend založený na webhooku, který orchestruje celý pipeline: příjem vstupu z Telegramu, zpracování přes OpenAI, ukládání strukturovaných dat v PostgreSQL a vracení personalizovaných odpovědí.',
     impl_title: 'Klíčové Funkce',
     impl_sub: 'Detaily Implementace',
-    feat_1_title: 'Financial DNA',
+    feat_1_title: 'Decision Profile',
     f_1_1: 'Modelování chování',
     f_1_2: 'Analýza rizikového profilu',
     f_1_3: 'Personalizované vhledy',
