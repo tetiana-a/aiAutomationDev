@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@400;600&amp;display=swap">
-<link rel="stylesheet" href="/assets/services.css?v=2">
+<link rel="stylesheet" href="/assets/services.css?v=5">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="AI CRM · Управление клиентами и встречами через Telegram | Tetiana Kotolup">
@@ -45,8 +45,11 @@
   "isBasedOn": "https://tetianakotolup.com/13.html"
 }
 </script>
+<link rel="stylesheet" href="/assets/portfolio-media.css?v=2">
+<link rel="stylesheet" href="/assets/portfolio-print.css" media="print">
+<script src="/assets/portfolio-media.js?v=2" defer></script>
 </head>
-<body>
+<body class="portfolio-services">
   <header class="site-header">
     <nav class="wrap site-nav" aria-label="Проекты">
       <a class="brand" href="/">T. Kotolup</a>
@@ -65,6 +68,12 @@
   <main>
     <article>
       <header class="hero">
+        <div class="hero-bg" aria-hidden="true" data-video="https://videos.pexels.com/video-files/3571264/3571264-uhd_2560_1440_30fps.mp4">
+          <video class="hero-video-base" muted loop playsinline preload="none"></video>
+          <video class="hero-video-reveal" muted loop playsinline preload="none"></video>
+          <canvas class="hero-rings"></canvas>
+        </div>
+        <div class="hero-overlay-v" aria-hidden="true"></div>
         <div class="wrap hero-layout">
           <div>
             <p class="eyebrow">Кейс · AI CRM</p>
@@ -100,5 +109,10 @@
       <a href="/ru/uslugi/">Услуги</a>
     </div>
   </footer>
+  <button class="music-fab" type="button" aria-pressed="false" hidden>
+    <span class="eq" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
+    <span class="music-lbl">Music</span>
+  </button>
+  <audio id="bgAudio" src="/01.mp3" preload="none" loop></audio>
 </body>
 </html>

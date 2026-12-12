@@ -53,6 +53,23 @@
     } catch { /* Playback starts on click when storage is unavailable. */ }
   }
 
+  // Staged text reveal on scroll, as on the main page; text stays visible without JS or with reduced motion.
+  const sections = document.querySelectorAll('main .section');
+  if (sections.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    sections.forEach(section => {
+      let i = 0;
+      section.querySelectorAll('h2, .wrap > p, .card, .steps li, .actions, details').forEach(el => {
+        el.classList.add('tx');
+        el.style.setProperty('--i', Math.min(i++, 12));
+      });
+    });
+    const revealer = new IntersectionObserver(entries => entries.forEach(({target, isIntersecting, boundingClientRect}) => {
+      if (isIntersecting) target.classList.add('tx-in');
+      else { target.classList.toggle('tx-up', boundingClientRect.top < 0); target.classList.remove('tx-in'); }
+    }), {threshold: .08});
+    sections.forEach(section => revealer.observe(section));
+  }
+
   const background = document.querySelector('.hero-bg[data-video]');
   if (!background) return;
 

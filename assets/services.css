@@ -211,11 +211,8 @@ p { margin: .8rem 0 0; color: var(--muted); }
   min-height: min(41rem, 76svh);
   background: var(--bg);
 }
-.portfolio-services .hero-layout {
-  position: relative;
-  z-index: 2;
-  grid-template-columns: minmax(0, 1fr);
-}
+.portfolio-services .hero-layout { position: relative; z-index: 2; }
+.portfolio-services .hero-layout:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
 .portfolio-services .hero-copy { max-width: 46rem; }
 .portfolio-services .hero .lead { color: var(--text); }
 .portfolio-services .hero .button:not(.primary) {
@@ -236,3 +233,38 @@ p { margin: .8rem 0 0; color: var(--muted); }
     padding-block: 3rem;
   }
 }
+
+/* Same look as the main portfolio: portrait, glass panels, colour-drifting eyebrow */
+.hero-top { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); flex-wrap: wrap; }
+.hero-photo {
+  width: clamp(96px, 13vw, 168px);
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--line);
+  box-shadow: 0 12px 40px rgba(0,0,0,.45);
+  filter: grayscale(20%);
+  flex-shrink: 0;
+}
+.card, .contact-panel, .case-collection {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.button:not(.primary) { border-color: transparent; background: color-mix(in srgb, var(--text) 8%, transparent); }
+.button:not(.primary):hover { background: color-mix(in srgb, var(--text) 15%, transparent); }
+@keyframes eyeShift { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
+.hero .eyebrow, .portfolio-services .hero .eyebrow {
+  width: fit-content;
+  max-width: 100%;
+  padding: .45rem .9rem;
+  border: 0;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--text) 78%, transparent);
+  background: linear-gradient(90deg, rgba(52,211,153,.15), rgba(96,165,250,.15), rgba(167,139,250,.15), rgba(244,114,182,.15), rgba(251,191,36,.15), rgba(52,211,153,.15));
+  background-size: 300% 100%;
+  animation: eyeShift 14s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .hero .eyebrow { animation: none; } }

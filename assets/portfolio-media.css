@@ -78,3 +78,9 @@
   .portfolio-home .hero *, .portfolio-services .hero * { animation: none !important; transition: none !important; }
   .portfolio-home .hero-content * { opacity: 1 !important; transform: none !important; }
 }
+/* Staged text reveal on scroll (classes added by portfolio-media.js) */
+.tx { opacity: 0; transform: translateY(16px); filter: blur(5px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1), filter .6s; }
+.tx-in .tx { opacity: 1; transform: none; filter: none; transition-delay: calc(var(--i, 0) * 70ms); }
+.tx-up .tx { transform: translateY(-16px); }
+.tx-in.tx-up .tx { transform: none; }
+@media print { .tx { opacity: 1 !important; transform: none !important; filter: none !important; } }
