@@ -20,7 +20,7 @@
   transition: opacity .4s ease;
 }
 .hero-bg.is-active .hero-video-reveal { opacity: .8; }
-.hero-rings { opacity: .58; }
+.hero-rings { z-index: 1; opacity: .85; }
 .hero-overlay-v {
   position: absolute;
   inset: 0;

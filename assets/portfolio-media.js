@@ -1,5 +1,14 @@
 (() => {
   const page = document.documentElement;
+  // Equilateral triangle outline used for the background animation.
+  function triangle(ctx, x, y, r, a) {
+    ctx.beginPath();
+    for (let k = 0; k < 3; k++) {
+      const t = a + k * 2 * Math.PI / 3;
+      if (k) ctx.lineTo(x + r * Math.cos(t), y + r * Math.sin(t)); else ctx.moveTo(x + r * Math.cos(t), y + r * Math.sin(t));
+    }
+    ctx.closePath();
+  }
   const button = document.querySelector('.music-fab');
   const audio = document.querySelector('#bgAudio');
   const musicText = {
@@ -96,6 +105,8 @@
       speed: .25 + Math.random() * .65,
       opacity: .14 + Math.random() * .23,
       color: palette[Math.floor(Math.random() * palette.length)],
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - .5) * .012,
     };
   }
 
@@ -119,8 +130,8 @@
       const rgb = musicPlaying ? ring.color : light ? [55,50,68] : [239,239,239];
       context.strokeStyle = `rgba(${rgb.join(',')}, ${alpha * (musicPlaying ? 2 : 1)})`;
       context.lineWidth = musicPlaying ? 1.8 : 1;
-      context.beginPath();
-      context.arc(ring.x, ring.y, ring.radius, 0, 2 * Math.PI);
+      ring.angle += ring.spin * (musicPlaying ? 2 : 1);
+      triangle(context, ring.x, ring.y, ring.radius, ring.angle);
       context.stroke();
     }
 
