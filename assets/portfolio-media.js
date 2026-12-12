@@ -124,6 +124,13 @@
     const musicPlaying = audio && !audio.paused;
     const light = page.dataset.theme === 'light';
     context.clearRect(0, 0, width, height);
+    // No triangles over the hero video: clip it out of the drawing area.
+    const box = hero.getBoundingClientRect();
+    context.save();
+    context.beginPath();
+    context.rect(0, 0, width, height);
+    if (box.bottom > 0) context.rect(box.left, box.top, box.width, box.height);
+    context.clip('evenodd');
 
     for (const ring of rings) {
       ring.radius += ring.speed * (musicPlaying ? 1.8 : 1);
@@ -137,6 +144,7 @@
       context.stroke();
     }
 
+    context.restore();
     frame = requestAnimationFrame(draw);
   }
 
