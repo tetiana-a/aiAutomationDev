@@ -2769,8 +2769,7 @@ function dlPDF(){
       r:10+Math.random()*50,maxR:80+Math.random()*280,
       speed:0.3+Math.random()*0.85,alpha:0.12+Math.random()*0.2,
       phase:Math.random()*Math.PI*2,hue:Math.random()>0.7,
-      colorIdx:Math.floor(Math.random()*4),
-      angle:Math.random()*Math.PI*2,spin:(Math.random()-.5)*.012
+      colorIdx:Math.floor(Math.random()*4)
     };
   }
   function init(){
@@ -2805,8 +2804,7 @@ function dlPDF(){
                      :(rg.hue?`rgba(80,60,180,${(a*0.5).toFixed(3)})`:`rgba(12,12,12,${a.toFixed(3)})`);
         lineW=1.1;glow=null;
       }
-      rg.angle+=rg.spin*musicPulse;
-      ctx.beginPath();for(let k=0;k<3;k++){const a=rg.angle+k*2*Math.PI/3,px=rg.x+rg.r*Math.cos(a),py=rg.y+rg.r*Math.sin(a);k?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.closePath();
+      ctx.beginPath();ctx.arc(rg.x,rg.y,rg.r,0,Math.PI*2);
       if(glow){ctx.shadowColor=glow;ctx.shadowBlur=14*musicPulse;}else{ctx.shadowBlur=0;}
       ctx.strokeStyle=stroke;ctx.lineWidth=lineW;ctx.stroke();
     });
