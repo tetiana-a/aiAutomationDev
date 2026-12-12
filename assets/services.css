@@ -329,3 +329,5 @@ h3 { font-weight: 400; letter-spacing: -.01em; }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-services .hero *, .button.primary { animation: none !important; }
 }
+.contact-direct { margin-top: 1.1rem; font: 400 .8rem/1.6 var(--mono); }
+.contact-direct a { color: var(--text); text-decoration: underline; text-underline-offset: .2em; }
