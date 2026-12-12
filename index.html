@@ -251,8 +251,20 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;o
 .hero-service-languages{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .hero-service-languages a{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border-radius:100px;background:color-mix(in srgb,var(--txt) 7%,transparent);color:var(--txt2,var(--txt));font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-decoration:none;transition:background .25s}
 .hero-service-languages a:hover{background:color-mix(in srgb,var(--txt) 15%,transparent)}
-.hero-service-link{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;padding:10px 22px;border-radius:100px;background:var(--txt);color:var(--bg);font-weight:600;text-decoration:none;transition:opacity .25s}
-.hero-service-link:hover{opacity:.85}
+/* call-to-action: rotating colour ring, glow pulse, shimmer and arrow */
+@property --cta-ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes ctaSpin{to{--cta-ang:360deg}}
+@keyframes ctaPulse{0%{box-shadow:0 0 0 0 rgba(167,139,250,.45),0 10px 30px rgba(96,165,250,.18)}70%{box-shadow:0 0 0 16px rgba(167,139,250,0),0 10px 30px rgba(96,165,250,.18)}100%{box-shadow:0 0 0 0 rgba(167,139,250,0),0 10px 30px rgba(96,165,250,.18)}}
+@keyframes ctaShine{0%{background-position:160% 0,0 0,0 0}60%,100%{background-position:-60% 0,0 0,0 0}}
+.hero-service-link{display:inline-flex;align-items:center;gap:12px;min-height:52px;margin-top:26px;padding:13px 30px;border:2px solid transparent;border-radius:100px;color:var(--bg);font-size:16px;font-weight:700;letter-spacing:.01em;text-decoration:none;
+  background:linear-gradient(110deg,transparent 40%,rgba(167,139,250,.45) 50%,transparent 60%) padding-box,linear-gradient(var(--txt),var(--txt)) padding-box,conic-gradient(from var(--cta-ang),#34d399,#60a5fa,#a78bfa,#f472b6,#fbbf24,#34d399) border-box;
+  background-size:250% 100%,100% 100%,100% 100%;background-repeat:no-repeat;background-position:160% 0,0 0,0 0;
+  animation:ctaSpin 4s linear infinite,ctaPulse 2.6s ease-out infinite,ctaShine 4.5s ease-in-out infinite;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.hero-service-link::after{content:"→";font-size:18px;line-height:1;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.hero-service-link:hover{transform:translateY(-2px) scale(1.03)}
+.hero-service-link:hover::after{transform:translateX(5px)}
+.hero-service-link:focus-visible{outline:2px solid #a78bfa;outline-offset:5px}
+@media(prefers-reduced-motion:reduce){.hero-service-link{animation:none}}
 .hero-desc{margin-top:24px;max-width:560px;font-size:18px;color:var(--txt2);line-height:1.8;opacity:0;animation:fadeUp .7s .65s both}
 .hero-stats{display:flex;flex-wrap:wrap;gap:40px;margin-top:60px;padding-top:40px;border-top:1px solid var(--line);opacity:0;animation:fadeUp .7s .75s both}
 .stat-n{font-family:'Playfair Display',serif;font-size:48px;line-height:1;color:var(--txt);font-weight:600}
@@ -640,6 +652,7 @@ body{font-size:16px;letter-spacing:.005em}
     <p class="hero-desc" data-i18n="hero_desc">Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations for businesses in Europe and worldwide. Based in Brno, Czechia.</p>
     <a class="hero-service-link" href="/services/" data-i18n="hero_services" data-services-link>Discuss a project</a>
     <div class="hero-service-languages" aria-label="Service languages">
+      <a href="/services/" hreflang="en" lang="en">English</a>
       <a href="/cs/sluzby/" hreflang="cs" lang="cs">Čeština</a>
       <a href="/uk/posluhy/" hreflang="uk" lang="uk">Українська</a>
       <a href="/ru/uslugi/" hreflang="ru" lang="ru">Русский</a>
