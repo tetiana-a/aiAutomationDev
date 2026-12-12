@@ -331,3 +331,17 @@ h3 { font-weight: 400; letter-spacing: -.01em; }
 }
 .contact-direct { margin-top: 1.1rem; font: 400 .8rem/1.6 var(--mono); }
 .contact-direct a { color: var(--text); text-decoration: underline; text-underline-offset: .2em; }
+/* Footer: contact chips and a back button in the same style as the page buttons */
+.footer-inner { gap: 1rem 1.4rem; padding-block: 1.6rem; }
+.footer-social { display: flex; flex-wrap: wrap; gap: .45rem; }
+.footer-social a, .footer-back {
+  display: inline-flex; align-items: center; min-height: 2.4rem; padding: .35rem 1rem;
+  border-radius: 999px; text-decoration: none;
+  color: var(--text); background: color-mix(in srgb, var(--text) 7%, transparent);
+  font: 500 .74rem/1 var(--mono); letter-spacing: .06em;
+  transition: background .25s, transform .25s;
+}
+.footer-social a:hover, .footer-back:hover { background: color-mix(in srgb, var(--text) 15%, transparent); transform: translateY(-2px); }
+.footer-inner a.footer-back { text-decoration: none; gap: .5rem; border: 1px solid color-mix(in srgb, var(--text) 14%, transparent); }
+.footer-back::before { content: "←"; transition: transform .25s; }
+.footer-back:hover::before { transform: translateX(-4px); }

@@ -86,6 +86,8 @@
   const base = background.querySelector('.hero-video-base');
   const reveal = background.querySelector('.hero-video-reveal');
   const canvas = background.querySelector('.hero-rings');
+  document.body.prepend(canvas);
+  canvas.classList.add('page-rings');
   const context = canvas.getContext('2d');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
@@ -115,7 +117,7 @@
     height = canvas.clientHeight;
     canvas.width = width;
     canvas.height = height;
-    rings = Array.from({length: 8}, makeRing);
+    rings = Array.from({length: 12}, makeRing);
   }
 
   function draw() {
@@ -154,6 +156,9 @@
     if (!animate) {
       reveal.pause();
       background.classList.remove('is-active');
+    }
+    // The triangles cover the whole page, so they keep moving after the hero scrolls away.
+    if (document.hidden || reducedMotion.matches) {
       cancelAnimationFrame(frame);
       frame = 0;
     } else if (context && !frame) {

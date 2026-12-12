@@ -84,3 +84,5 @@
 .tx-up .tx { transform: translateY(-16px); }
 .tx-in.tx-up .tx { transform: none; }
 @media print { .tx { opacity: 1 !important; transform: none !important; filter: none !important; } }
+/* Triangles drawn across the whole page, behind nothing clickable */
+.hero-rings.page-rings { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: .55; }
