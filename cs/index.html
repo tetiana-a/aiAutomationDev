@@ -521,10 +521,10 @@ body{font-size:16px;letter-spacing:.005em}
     </nav>
     <div class="nav-right">
       <div class="lang-sw" id="langSw">
-        <button class="lang-btn active" data-lang-btn="en">EN</button>
-        <button class="lang-btn" data-lang-btn="uk">UA</button>
-        <button class="lang-btn" data-lang-btn="ru">RU</button>
-        <a class="lang-btn" href="/cs/" hreflang="cs" lang="cs">CZ</a>
+        <a class="lang-btn" href="/" hreflang="en" lang="en">EN</a>
+        <a class="lang-btn" href="/uk/" hreflang="uk" lang="uk">UA</a>
+        <a class="lang-btn" href="/ru/" hreflang="ru" lang="ru">RU</a>
+        <a class="lang-btn active" href="/cs/" hreflang="cs" lang="cs">CZ</a>
         <button class="lang-btn" data-lang-btn="it">IT</button>
       </div>
       <button class="theme-tog" id="themeBtn" aria-label="Toggle theme"></button>
@@ -542,10 +542,10 @@ body{font-size:16px;letter-spacing:.005em}
   <a href="#otherwork" class="minor" data-i18n="nav_otherwork" onclick="closeMob()">Zkušenosti mimo IT</a>
   <a href="#faq" class="minor" onclick="closeMob()">FAQ</a>
   <div class="mobile-lang-row">
-    <button class="lang-btn active" data-lang-btn="en">EN</button>
-    <button class="lang-btn" data-lang-btn="uk">UA</button>
-    <button class="lang-btn" data-lang-btn="ru">RU</button>
-    <a class="lang-btn" href="/cs/" hreflang="cs" lang="cs">CZ</a>
+    <a class="lang-btn" href="/" hreflang="en" lang="en">EN</a>
+    <a class="lang-btn" href="/uk/" hreflang="uk" lang="uk">UA</a>
+    <a class="lang-btn" href="/ru/" hreflang="ru" lang="ru">RU</a>
+    <a class="lang-btn active" href="/cs/" hreflang="cs" lang="cs">CZ</a>
     <button class="lang-btn" data-lang-btn="it">IT</button>
   </div>
 </div>
@@ -2618,7 +2618,7 @@ function applyLang(lang){
   const faqFolderBody=document.getElementById('faqFolderBody');
   if(faqFolder.classList.contains('open')){faqFolderBody.style.maxHeight=faqFolderBody.scrollHeight+'px';}
   document.querySelectorAll('.rv:not(.on)').forEach(el=>rvObserver.observe(el));
-  document.querySelectorAll('[data-lang-btn]').forEach(b=>b.classList.toggle('active',b.getAttribute('data-lang-btn')===lang));
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',(b.dataset.langBtn || b.hreflang)===lang));
 }
 document.addEventListener('click',e=>{
   const btn=e.target.closest('[data-lang-btn]');
