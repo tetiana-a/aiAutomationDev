@@ -40,3 +40,9 @@ Profiles: [LinkedIn](https://www.linkedin.com/in/tetiana-kotolup/) · [GitHub](h
 - HAPP — AI automation, freelance/contract, 04/2026–06/2026: n8n workflows, AI voice assistants, Telegram AI bots, API and CRM integrations
 - Earlier career outside IT: textile production, electrical assembly, sales, road freight transport
 - Education: Junior Specialist diploma in Computer Systems Technology (2017), nostrified in the Czech Republic
+
+## Profiles
+- [English](https://tetianakotolup.com/)
+- [Čeština](https://tetianakotolup.com/cs/)
+- [Українська](https://tetianakotolup.com/uk/)
+- [Русский](https://tetianakotolup.com/ru/)

@@ -5,8 +5,10 @@
     <loc>https://tetianakotolup.com/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/"/>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -14,8 +16,28 @@
     <loc>https://tetianakotolup.com/cs/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/"/>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/uk/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/"/>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/"/>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://tetianakotolup.com/15.html</loc>
