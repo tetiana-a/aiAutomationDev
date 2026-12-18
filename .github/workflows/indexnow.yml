@@ -1,0 +1,51 @@
+name: Notify IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**/*.html', '*.html', 'sitemap.xml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Notify only changed public pages after publication
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, time, urllib.request as web, xml.etree.ElementTree as ET
+          from pathlib import Path
+          host = 'tetianakotolup.com'
+          root = 'https://' + host + '/'
+          key = 'd0dddc3141b307de9e1a1d7acc1e1591'
+          files = set(subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD'],text=True).splitlines())
+          urls = []
+          for el in ET.parse('sitemap.xml').iterfind('.//{*}loc'):
+              u = el.text
+              if not u.startswith(root): continue
+              p = u[len(root):] + ('index.html' if u.endswith('/') else '')
+              if p in files: urls.append(u)
+          if not urls: raise SystemExit(0)
+          for attempt in range(20):
+              try:
+                  with web.urlopen(root+key+'.txt', timeout=10) as r:
+                      assert r.read().decode().strip()==key
+                  with web.urlopen(root+'sitemap.xml',timeout=10) as r:
+                      assert r.read().strip()==Path('sitemap.xml').read_bytes().strip()
+                  with web.urlopen(urls[0],timeout=10) as r:
+                      assert r.read().strip()==Path(urls[0][len(root):]+('index.html' if urls[0].endswith('/') else '')).read_bytes().strip()
+                  break
+              except (OSError,AssertionError):
+                  time.sleep(15)
+          else: raise SystemExit('Published pages not ready')
+          payload = json.dumps(dict(host=host,key=key,urlList=urls)).encode()
+          req = web.Request('https://api.indexnow.org/indexnow', data=payload, headers={'Content-Type':'application/json'})
+          with web.urlopen(req,timeout=25) as r:
+              print(r.status,len(urls),'URLs')
+              assert r.status in (200,202)
+          PY

@@ -46,3 +46,15 @@ Profiles: [LinkedIn](https://www.linkedin.com/in/tetiana-kotolup/) · [GitHub](h
 - [Čeština](https://tetianakotolup.com/cs/)
 - [Українська](https://tetianakotolup.com/uk/)
 - [Русский](https://tetianakotolup.com/ru/)
+
+## Additional project pages
+- [Website Availability Monitor](https://tetianakotolup.com/10.html): Check website availability and send downtime alerts to Telegram.
+- [Telegram → Google Calendar Event Creator](https://tetianakotolup.com/9.html): Create Google Calendar events from Telegram messages using n8n.
+- [Download Image to Google Drive](https://tetianakotolup.com/8.html): Save downloaded images to Google Drive through an automated workflow.
+- [Daily Weather Report](https://tetianakotolup.com/7.html): Deliver daily weather reports for Kyiv and Brno to Telegram.
+- [Daily Motivation → Telegram](https://tetianakotolup.com/6.html): Schedule a daily motivational message in Telegram using n8n.
+- [BTC Price Alert → Telegram](https://tetianakotolup.com/5.html): Send Bitcoin price alerts to Telegram using n8n and an external API.
+- [Multi-Model Joke Generation & AI Quality Selection](https://tetianakotolup.com/4.html): Compare jokes from several AI models and select a result in an n8n workflow.
+- [Monthly Sales Analytics](https://tetianakotolup.com/3.html): Turn sales data into a recurring monthly sales report with n8n.
+- [Dynamic Ukrainian Month Generator](https://tetianakotolup.com/1.html): Generate Ukrainian month names dynamically in n8n for date-based reports.
+- [Voice to Image Generator](https://tetianakotolup.com/v.html): Convert voice prompts into images using AI services.
