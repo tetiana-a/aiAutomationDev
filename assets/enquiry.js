@@ -24,10 +24,10 @@
   let ready=false,busy=false,id=null;
   button.textContent=draft;
   status.textContent=offline;
-  form.addEventListener('input',()=>{id=null;status.textContent=ready?'':offline});
+  form.addEventListener('input',()=>{id=null;if(checking)return;status.textContent=ready?'':offline});
   form.addEventListener('submit',async e=>{
     e.preventDefault();
-    if(busy)return;
+    if(busy || checking)return;
     const value=Object.fromEntries(new FormData(form));
     if(value.website)return;
     if(!form.checkValidity()||!value.name.trim()||value.message.trim().length<10||!value.email.includes('@')||!value.email.split('@')[1].includes('.')){
@@ -46,21 +46,43 @@
     fields.forEach(x=>x.disabled=true);
     status.textContent='…';
     try{
-      const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(20000),body:JSON.stringify({...value,lang,requestId,consent:true})});
+      const response=await fetch(api,{referrerPolicy:'no-referrer',method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(20000),body:JSON.stringify({...value,lang,requestId,consent:true})});
       const result=await response.json();
       if(!response.ok||result.saved!==true||result.requestId!==requestId)throw Error();
-      form.reset();id=null;
+      form.reset();id=null;ready=false;button.textContent=draft;
       status.textContent=done+' #'+requestId.slice(0,8);
       if(result.created)document.dispatchEvent(new Event('portfolio:saved'));
     }catch{status.textContent=error}
     finally{busy=false;button.disabled=false;fields.forEach(x=>x.disabled=false)}
   });
   panel.querySelector('.actions').before(form);
-  if(window.crypto?.randomUUID && window.AbortSignal?.timeout)
-    fetch(api,{signal:AbortSignal.timeout(12000),cache:'no-store',referrerPolicy:'no-referrer'})
-      .then(r=>r.ok?r.json():null).then(info=>{
-        if(info?.ready===true && !form.matches(':focus-within') && !form.elements.namedItem('message').value && !form.elements.namedItem('email').value && !form.elements.namedItem('name').value){
-          ready=true;button.textContent=send;status.textContent='';
-        }
-      }).catch(()=>{});
+  const checkingText={"ru":"Проверяю доступность прямой отправки…","uk":"Перевіряю доступність прямого надсилання…","en":"Checking direct submission…","cs":"Ověřuji možnost přímého odeslání…"}[lang];
+  const consent=form.elements.namedItem('consent');
+  let checking=false,epoch=0;
+  async function checkDelivery(){
+    const current=++epoch;
+    ready=false;
+    checking=false;
+    button.disabled=false;
+    button.textContent=draft;
+    status.textContent=offline;
+    if(!consent.checked || !window.crypto?.randomUUID || !window.AbortSignal?.timeout)return;
+    checking=true;
+    button.disabled=true;
+    status.textContent=checkingText;
+    try {
+      const r=await fetch(api,{signal:AbortSignal.timeout(4500),credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
+      const info=r.ok?await r.json():null;
+      if(current===epoch && consent.checked && info?.ready===true)ready=true;
+    } catch { /* The visitor can still send an email draft. */ }
+    finally {
+      if(current===epoch){
+        checking=false;
+        button.disabled=false;
+        button.textContent=ready?send:draft;
+        status.textContent=ready?'':offline;
+      }
+    }
+  }
+  consent.addEventListener('change',checkDelivery);
 })();
