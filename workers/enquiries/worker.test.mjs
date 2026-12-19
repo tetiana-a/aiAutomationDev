@@ -42,7 +42,7 @@ globalThis.fetch = async (url, opts) => {
   mail.push(JSON.parse(opts.body));
   return Response.json({id:'mock'});
 };
-for (const [lang, word] of Object.entries({uk:'Дякую', ru:'Спасибо', cs:'Děkuji', en:'Thank you'})) {
+for (const [lang, word] of Object.entries({uk:'Дякую', ru:'Спасибо', cs:'děkuji', en:'Thank you'})) {
   mail.length = 0;
   const data = {...ok, lang, requestId:crypto.randomUUID()};
   assert.equal((await (await post(data)).json()).saved,true);
@@ -50,7 +50,12 @@ for (const [lang, word] of Object.entries({uk:'Дякую', ru:'Спасибо',
   assert.equal(mail.length,2);
   assert.equal(mail[0].to[0],'tetiana.kotolup.global@gmail.com');
   assert.equal(mail[1].to[0],ok.email);
-  assert.ok(mail[1].text.includes(word));
+  for (const part of [mail[1].text, mail[1].html]) {
+    for (const token of [word, 'P.S.', 'Tetiana Kotolup', data.requestId.slice(0,8), 'Full-Stack Developer'])
+      assert.ok(part.includes(token));
+  }
+  assert.equal(mail[0].html,undefined);
+  assert.ok(mail[1].html.includes('lang="' + lang + '"'));
   assert.ok(!JSON.stringify(mail).includes(ok.message));
 }
 recipient = 3;

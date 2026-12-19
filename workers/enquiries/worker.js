@@ -49,13 +49,37 @@ async function notify(env, e) {
 
 const mailbox = 'tetiana.kotolup.global@gmail.com';
 const receipt = {
-  uk: ['Заявку отримано', 'Дякую за звернення! Я отримала вашу заявку й відповім на цю адресу. Якщо ви не надсилали заявку, проігноруйте цей лист.'],
-  ru: ['Заявка получена', 'Спасибо за обращение! Я получила вашу заявку и отвечу на этот адрес. Если вы не отправляли заявку, проигнорируйте это письмо.'],
-  cs: ['Potvrzení přijetí poptávky', 'Děkuji za zprávu! Poptávku jsem obdržela a odpovím na tuto adresu. Pokud jste poptávku neposlali, tento e-mail prosím ignorujte.'],
-  en: ['Enquiry received', 'Thank you for getting in touch! I received your enquiry and will reply to this address. If you did not submit an enquiry, please ignore this email.'],
+  uk: ['Заявку отримано', 'Добрий день!', 'Дякую, що написали мені. Я отримала вашу заявку. Ознайомлюся з деталями й відповім особисто на цю адресу.', 'Бажаю вам гарного дня!', 'З повагою,', 'Кожен день — подарунок. Час, який ми звільняємо завдяки технологіям, можна подарувати тим, хто нам дорогий.', 'Якщо ви не надсилали заявку, просто проігноруйте цей лист.'],
+  ru: ['Заявка получена', 'Здравствуйте!', 'Спасибо, что написали мне. Я получила вашу заявку. Ознакомлюсь с деталями и лично отвечу на этот адрес.', 'Желаю вам хорошего дня!', 'С уважением,', 'Каждый день — подарок. Время, которое мы экономим благодаря технологиям, можно подарить тем, кто нам дорог.', 'Если вы не отправляли заявку, просто проигнорируйте это письмо.'],
+  cs: ['Potvrzení přijetí poptávky', 'Dobrý den,', 'děkuji, že jste mi napsali. Vaši poptávku jsem obdržela. Projdu si podrobnosti a osobně vám odpovím na tuto e-mailovou adresu.', 'Přeji vám krásný den!', 'S pozdravem', 'Každý den je dar. Čas, který díky technologiím ušetříme, můžeme věnovat těm, na kterých nám záleží.', 'Pokud jste poptávku neposlali, tento e-mail prosím ignorujte.'],
+  en: ['Enquiry received', 'Hello,', 'Thank you for getting in touch. I’ve received your enquiry. I’ll review the details and reply personally to this email address.', 'Wishing you a lovely day!', 'Warm regards,', 'Every day is a gift. The time we save with technology is time we can give to the people we love.', 'If you didn’t submit an enquiry, please ignore this email.'],
 };
 
-async function sendMail(env, e, kind, to, subject, text) {
+// Only trusted translations and a validated reference enter the HTML.
+function clientLetter(e, ref) {
+  const lang = Object.hasOwn(receipt, e.lang) ? e.lang : 'en';
+  const [title, hello, body, wish, signoff, ps, notice] = receipt[lang];
+  const site = 'https://tetianakotolup.com/' + (lang === 'en' ? '' : lang + '/');
+  const role = 'AI Automation & Full-Stack Developer';
+  const subject = title + ' ' + ref;
+  const text = [hello, body, wish, [signoff, 'Tetiana Kotolup', role, site].join('\n'),
+    'P.S. ' + ps, subject, notice].join('\n\n');
+  const html = `<div lang="${lang}" style="max-width:560px;margin:0 auto;padding:24px 12px;font:16px/1.6 Arial,sans-serif;color:#252525">
+    <div style="font-size:13px;color:#656565;border-bottom:1px solid #ddd;padding-bottom:14px">${subject}</div>
+    <p style="margin:24px 0 12px">${hello}</p>
+    <p style="margin:0 0 16px">${body}</p>
+    <p style="margin:0 0 24px">${wish}</p>
+    <div style="font-size:15px">${signoff}</div>
+    <div style="font:italic 28px/1.45 'Segoe Script','Snell Roundhand','Brush Script MT',Georgia,serif">Tetiana Kotolup</div>
+    <div style="font-size:14px;color:#595959">AI Automation &amp; Full-Stack Developer</div>
+    <a style="color:#17665f;font-size:14px" href="${site}">tetianakotolup.com</a>
+    <p style="margin:26px 0;padding-left:16px;border-left:2px solid #b49663;font:italic 17px/1.55 Georgia,serif">P.S. ${ps}</p>
+    <div style="border-top:1px solid #ddd;padding-top:14px;color:#696969;font-size:12px">${notice}</div>
+  </div>`;
+  return {subject, text, html};
+}
+
+async function sendMail(env, e, kind, to, subject, text, html) {
   const key = 'portfolio/' + kind + '/' + e.requestId;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
@@ -64,7 +88,7 @@ async function sendMail(env, e, kind, to, subject, text) {
         headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY,
           'Content-Type': 'application/json', 'Idempotency-Key': key },
         body: JSON.stringify({ from: 'Tetiana Kotolup <hello@tetianakotolup.com>',
-          to: [to], reply_to: mailbox, subject, text }),
+          to: [to], reply_to: mailbox, subject, text, html }),
       });
       if (result.ok && (await result.json()).id) return;
       if (result.status < 500 && result.status !== 429) break;
@@ -87,9 +111,8 @@ async function emailNotifications(env, e) {
     'Мова: ' + e.lang.toUpperCase() + '\nНомер: ' + ref +
     '\nВідкрийте Cloudflare → D1 → portfolio-enquiries → enquiries.\nhttps://dash.cloudflare.com/')];
   if (counts.recipient <= 2 && /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(e.email)) {
-    const [title, body] = receipt[e.lang] || receipt.en;
-    jobs.push(sendMail(env, e, 'receipt', e.email, title + ' ' + ref,
-      body + '\n\nTetiana Kotolup\nhttps://tetianakotolup.com/'));
+    const letter = clientLetter(e, ref);
+    jobs.push(sendMail(env, e, 'receipt', e.email, letter.subject, letter.text, letter.html));
   }
   await Promise.all(jobs);
 }
