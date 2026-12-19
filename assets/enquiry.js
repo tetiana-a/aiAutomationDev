@@ -20,7 +20,7 @@
     <label class="wide permission"><input name="consent" type="checkbox" required><span>${permission}</span></label>
     <div class="wide"><button class="button primary" type="submit"></button><p role="status" aria-live="polite"></p></div>`;
   const button=form.querySelector('button'),status=form.querySelector('[role=status]');
-  const api='https://ai-crm-3nsa.onrender.com/api/portfolio';
+  const api='https://portfolio-enquiries.kotolup24.workers.dev/';
   let ready=false,busy=false,id=null;
   button.textContent=draft;
   status.textContent=offline;
