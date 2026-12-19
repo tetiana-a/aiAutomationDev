@@ -30,3 +30,33 @@ assert.ok(!sent[0].includes(ok.email) && !sent[0].includes(ok.name) && !sent[0].
 assert.equal((await post(ok, 'https://evil.example')).status, 403);
 assert.equal((await post({ ...ok, email: 'x' })).status, 400);
 console.log('ok');
+
+env.RESEND_API_KEY = 'mock';
+let recipient = 1;
+const prepare = env.DB.prepare;
+env.DB.prepare = sql => sql.startsWith('SELECT')
+  ? { bind: () => ({ first: async () => ({total: 4, recipient}) }) } : prepare();
+const mail = [];
+globalThis.fetch = async (url, opts) => {
+  if (!url.includes('resend.com')) return new Response('{}');
+  mail.push(JSON.parse(opts.body));
+  return Response.json({id:'mock'});
+};
+for (const [lang, word] of Object.entries({uk:'Дякую', ru:'Спасибо', cs:'Děkuji', en:'Thank you'})) {
+  mail.length = 0;
+  const data = {...ok, lang, requestId:crypto.randomUUID()};
+  assert.equal((await (await post(data)).json()).saved,true);
+  await post(data);
+  assert.equal(mail.length,2);
+  assert.equal(mail[0].to[0],'tetiana.kotolup.global@gmail.com');
+  assert.equal(mail[1].to[0],ok.email);
+  assert.ok(mail[1].text.includes(word));
+  assert.ok(!JSON.stringify(mail).includes(ok.message));
+}
+recipient = 3;
+mail.length = 0;
+await post({...ok, requestId:crypto.randomUUID()});
+assert.equal(mail.length,1);
+globalThis.fetch = async () => new Response('', {status:403});
+assert.equal((await (await post({...ok,requestId:crypto.randomUUID()})).json()).saved,true);
+console.log('mail tests passed');
