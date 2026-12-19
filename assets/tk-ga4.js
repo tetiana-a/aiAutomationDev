@@ -1,12 +1,12 @@
 (() => {
   'use strict';
-  const id = 'G-KY1MXCHP4R', key = 'tk.ga4.v1';
+  const id = 'G-KY1MXCHP4R', key = 'tk.ga4.v2';
   const copy = {
-    en: ['Analytics settings','May Google Analytics use cookies to measure visits and page views? Optional. Change your choice here anytime.','Allow','Decline','Privacy'],
-    cs: ['Nastavení analytiky','Může Google Analytics používat cookies k měření návštěv a zobrazení stránek? Volbu můžete kdykoli změnit.','Povolit','Odmítnout','Soukromí'],
-    uk: ['Налаштування аналітики','Дозволити Google Analytics використовувати файли cookie для підрахунку відвідувань і переглядів сторінок? Вибір можна змінити будь-коли.','Дозволити','Відхилити','Конфіденційність'],
-    ru: ['Настройки аналитики','Разрешить Google Analytics использовать cookie для подсчёта посещений и просмотров страниц? Выбор можно изменить в любое время.','Разрешить','Отклонить','Конфиденциальность'],
-    it: ['Preferenze analisi','Consentire a Google Analytics di usare cookie per misurare visite e visualizzazioni? Puoi modificare la scelta in qualsiasi momento.','Consenti','Rifiuta','Privacy']
+    en: ['Analytics settings','May Google Analytics use cookies to measure visits, page views and clicks on services, projects and contact links? Optional. Change your choice here anytime.','Allow','Decline','Privacy'],
+    cs: ['Nastavení analytiky','Může Google Analytics používat cookies k měření návštěv, zobrazení stránek a kliknutí na služby, projekty a kontakty? Volbu můžete kdykoli změnit.','Povolit','Odmítnout','Soukromí'],
+    uk: ['Налаштування аналітики','Дозволити Google Analytics використовувати файли cookie для підрахунку відвідувань, переглядів і кліків на послуги, проєкти та контакти? Вибір можна змінити будь-коли.','Дозволити','Відхилити','Конфіденційність'],
+    ru: ['Настройки аналитики','Разрешить Google Analytics использовать cookie для подсчёта посещений, просмотров и кликов по услугам, проектам и контактам? Выбор можно изменить в любое время.','Разрешить','Отклонить','Конфиденциальность'],
+    it: ['Preferenze analisi','Consentire a Google Analytics di usare cookie per misurare visite, visualizzazioni e clic su servizi, progetti e contatti? Puoi modificare la scelta in qualsiasi momento.','Consenti','Rifiuta','Privacy']
   };
   if (document.getElementById('tk-analytics')) return;
   const host = document.createElement('div');
@@ -34,6 +34,10 @@
   settings.onclick=()=>{display(panel.hidden);if(!panel.hidden)yes.focus()};
   let active=false, choice;
   try {const x=JSON.parse(localStorage.getItem(key));if(x?.until>Date.now())choice=x.choice}catch{}
+  if(!choice)try {
+    const prior=JSON.parse(localStorage.getItem('tk.ga4.v1'));
+    if(prior?.choice==='no' && prior.until>Date.now())choice='no';
+  }catch{}
   function start(){
     if(active || location.hostname!=='tetianakotolup.com')return;
     active=true;
@@ -42,6 +46,35 @@
     gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     gtag('js',new Date());
     gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:document.referrer.split(/[?#]/)[0]});
+    // Send only named actions, never contact URLs, query strings or message bodies.
+    document.addEventListener('click', e => {
+      if (e.defaultPrevented || window['ga-disable-'+id]) return;
+      const link = e.target.closest?.('a[href]');
+      if (!link) return;
+      const u = new URL(link.href, location.href);
+      const lang = document.documentElement.lang;
+      const same = u.origin === location.origin;
+      const service = /^\/(services|cs\/sluzby|uk\/posluhy|ru\/uslugi)\/$/;
+      const project = /^\/(cases|cs\/pripadove-studie|uk\/keisy|ru\/keisy)\/[a-z0-9-]+\/$/;
+      const channel = u.protocol === 'mailto:' ? 'email' :
+        u.hostname === 'mail.google.com' ? 'gmail' :
+        u.hostname === 'wa.me' && u.pathname === '/420608317700' ? 'whatsapp' :
+        u.hostname === 't.me' && u.pathname === '/tetiana_kotolup' ? 'telegram' : '';
+      let action;
+      if (channel) action = 'contact_click';
+      else if (!same || link.hasAttribute('hreflang')) return;
+      else if (u.hash === '#contact') action = 'contact_open';
+      else if (u.pathname === location.pathname) return;
+      else if (service.test(u.pathname)) action = 'services_click';
+      else if (project.test(u.pathname)) action = 'case_click';
+      else return;
+      gtag('event', action, {
+        page_language: lang,
+        source_section: project.test(location.pathname) ? 'case' : service.test(location.pathname) ? 'services' : 'portfolio',
+        ...(channel ? {contact_method: channel} : {}),
+        ...(action === 'case_click' ? {case_name: u.pathname.split('/').at(-2)} : {})
+      });
+    });
     const tag=document.createElement('script');
     tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(tag);
   }
