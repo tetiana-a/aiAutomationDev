@@ -297,6 +297,23 @@ h2{background:linear-gradient(90deg,var(--txt) 0 60%,color-mix(in srgb,var(--c2)
     <div class="glass feat"><svg class="i fi"><use href="#g-globe"/></svg><h3 data-i18n="f7t">Dashboard a AI hodnocení</h3><p data-i18n="f7d">PnL, drawdown a filtry období podle účtu na interaktivních grafech; AI hodnocení obchodu, historie a týdne přes Edge Function s archivem reportů.</p></div>
     <div class="glass feat"><svg class="i fi"><use href="#g-lock"/></svg><h3 data-i18n="f8t">Cloud, MT5 a Prop Risk Guard</h3><p data-i18n="f8d">Obchody a soukromé fotky se ukládají přímo do Supabase, import MT5 CSV pouze pro čtení s ověřením, denní stop a STOP DAY, který po dosažení limitu ztráty blokuje nové vstupy.</p></div>
     <div class="glass feat"><svg class="i fi"><use href="#g-mic"/></svg><h3 data-i18n="f9t">Prostředí, výuka a hudba</h3><p data-i18n="f9d">Responzivní seskupený panel, mobilní rozložení terminálu, téma black glass, výukové centrum v UA, CZ, EN a RU a hudba se světelnou animací, která reaguje na rytmus.</p></div>
+    <div class="glass feat"><svg class="i fi"><use href="#g-bot"/></svg><h3 data-i18n="f10t">Autobot (jen demo)</h3><p data-i18n="f10d">Serverový bot běží každých 5 minut přes pg_cron na Bybit Demo, Capital.com Demo a IC Markets cTrader Demo. Skener testuje asi 190 aktiv na historii a strategii vybírá metodou walk-forward, každý vstup posoudí AI výbor (býk, medvěd, risk manažer) a semafor zpráv. Obchodování se skutečnými penězi je zablokované na úrovni databáze.</p></div>
+    <div class="glass feat"><svg class="i fi"><use href="#g-shield"/></svg><h3 data-i18n="f11t">Řízení rizika a sebekontrola</h3><p data-i18n="f11d">Riziko 0,5 % na obchod, stop po dvou ztrátách za den, brzda celého bota podle posledních 20 obchodů a 24hodinová pauza pro aktivum po sérii ztrát. Každý obchod ukládá typ uzavření, výsledek v R a MFE/MAE. Automatický test hlídá, že žádná strategie nenahlíží do budoucnosti.</p></div>
+    <div class="glass feat"><svg class="i fi"><use href="#g-layers"/></svg><h3 data-i18n="f12t">Výzkumná laboratoř</h3><p data-i18n="f12d">Aréna strategií (9 strategií na virtuálních účtech po 10 000 $), Liga 12, Learning Lab s ansámblem ML modelů, stínovými obchody a rozborem ztrát, radar trhu, simulátor Praxe a Strategy Factory pro stavbu vlastního robota.</p></div>
+    <div class="glass feat"><svg class="i fi"><use href="#g-search"/></svg><h3 data-i18n="f13t">„Ludka“: test Polymarketu</h3><p data-i18n="f13d">Papírový test virální myšlenky „tisíce drobných sázek na vzácné události“: každou hodinu virtuální sázky na výsledky za 1–10 ¢, kontrolní strategie na opačný výsledek, test na již rozhodnutých trzích a denní report v Telegramu. Bez peněz a bez pokynů.</p></div>
+    <div class="glass feat"><svg class="i fi"><use href="#g-tg"/></svg><h3 data-i18n="f14t">Telegram bot a kanál</h3><p data-i18n="f14d">Oznámení o obchodech, denní reporty bota, arény a laboratoře, příkazy s potvrzením před uzavřením pozice a kanál TK Trading OS.</p></div>
+    <div class="glass feat"><svg class="i fi"><use href="#g-globe"/></svg><h3 data-i18n="f15t">Čtyři jazyky a bezpečné nasazení</h3><p data-i18n="f15d">Všechny pracovní stránky v ukrajinštině, ruštině, angličtině a češtině s jedním přepínačem. Serverové funkce nasazuje GitHub Actions až po úspěšných testech; API klíče jsou jen v serverových tajemstvích.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap rv">
+  <div class="eyebrow" data-i18n="sec_road">Plán</div>
+  <h2 data-i18n="road_title">Co bude dál</h2>
+  <div class="feats">
+    <div class="glass feat"><svg class="i fi"><use href="#g-arrow"/></svg><h3 data-i18n="road1t">Chytřejší výstupy · 2–3 týdny</h3><p data-i18n="road1d">Po 30–50 obchodech s daty MFE otestovat pravidlo, například posun stopu na nulovou ztrátu při +1R. Právě stopy jsou dnes největší ztrátou na demu.</p></div>
+    <div class="glass feat"><svg class="i fi"><use href="#g-arrow"/></svg><h3 data-i18n="road2t">Verdikt „Ludky“ · asi týden</h3><p data-i18n="road2d">Dost uzavřených papírových sázek, aby bylo vidět, zda vzácné výsledky vyhrávají častěji, než slibují jejich ceny.</p></div>
+    <div class="glass feat"><svg class="i fi"><use href="#g-arrow"/></svg><h3 data-i18n="road3t">Náklady podle burzy a klíče podle funkce</h3><p data-i18n="road3d">Realistické náklady forexu a CFD místo kryptoměnových poplatků a samostatný tajný klíč pro každou serverovou funkci.</p></div>
+    <div class="glass feat"><svg class="i fi"><use href="#g-arrow"/></svg><h3 data-i18n="road4t">Nezávislá kontrola před čímkoli mimo demo</h3><p data-i18n="road4d">200 uzavřených obchodů, 90 dní, PF nad 1,3 a propad do 8 %. Do té doby zůstává obchodování se skutečnými penězi zablokované.</p></div>
   </div>
 </div></section>
 
@@ -305,7 +322,7 @@ h2{background:linear-gradient(90deg,var(--txt) 0 60%,color-mix(in srgb,var(--c2)
   <h2 data-i18n="arch_title">Architektura a inženýrství</h2>
   <p class="arch-desc" data-i18n="arch_desc">Frontend bez frameworku, backend Supabase (Postgres, Auth, soukromé úložiště, Edge Functions), veřejná tržní data z Binance REST/WebSocket a automatické testy. API klíče se nikdy nedostanou do prohlížeče: volání AI a proxy pro Polymarket běží na serveru.</p>
   <div class="pills">
-    <div class="pill" style="--c:var(--c3)">Vanilla JavaScript</div><div class="pill" style="--c:var(--c4)">HTML5 · CSS3</div><div class="pill" style="--c:var(--c5)">Canvas · Web Audio API</div><div class="pill" style="--c:var(--c6)">Supabase Postgres</div><div class="pill" style="--c:var(--c7)">Supabase Auth</div><div class="pill" style="--c:var(--c8)">Private Storage</div><div class="pill" style="--c:var(--c1)">Edge Functions</div><div class="pill" style="--c:var(--c2)">Claude API · OpenAI (server-side)</div><div class="pill" style="--c:var(--c3)">TradingView Lightweight Charts</div><div class="pill" style="--c:var(--c4)">Binance REST · WebSocket</div><div class="pill" style="--c:var(--c5)">Binance USDⓈ-M futures data</div><div class="pill" style="--c:var(--c6)">Polymarket Gamma API</div><div class="pill" style="--c:var(--c7)">Bybit · OKX · Kraken</div><div class="pill" style="--c:var(--c8)">MT5 CSV import</div><div class="pill" style="--c:var(--c1)">Jest · jsdom · Playwright</div><div class="pill" style="--c:var(--c2)">GitHub Pages</div>
+    <div class="pill" style="--c:var(--c3)">Vanilla JavaScript</div><div class="pill" style="--c:var(--c4)">HTML5 · CSS3</div><div class="pill" style="--c:var(--c5)">Canvas · Web Audio API</div><div class="pill" style="--c:var(--c6)">Supabase Postgres</div><div class="pill" style="--c:var(--c7)">Supabase Auth</div><div class="pill" style="--c:var(--c8)">Private Storage</div><div class="pill" style="--c:var(--c1)">Edge Functions</div><div class="pill" style="--c:var(--c2)">Claude API · OpenAI (server-side)</div><div class="pill" style="--c:var(--c3)">TradingView Lightweight Charts</div><div class="pill" style="--c:var(--c4)">Binance REST · WebSocket</div><div class="pill" style="--c:var(--c5)">Binance USDⓈ-M futures data</div><div class="pill" style="--c:var(--c6)">Polymarket Gamma API</div><div class="pill" style="--c:var(--c7)">Bybit · OKX · Kraken</div><div class="pill" style="--c:var(--c8)">MT5 CSV import</div><div class="pill" style="--c:var(--c1)">Jest · jsdom · Playwright</div><div class="pill" style="--c:var(--c2)">GitHub Pages</div><div class="pill" style="--c:var(--c3)">pg_cron · pg_net</div><div class="pill" style="--c:var(--c4)">GitHub Actions CI/CD</div><div class="pill" style="--c:var(--c5)">Bybit Demo · Capital.com · cTrader Open API</div><div class="pill" style="--c:var(--c6)">Polymarket Data API</div>
   </div>
 </div></section>
 
@@ -314,7 +331,7 @@ h2{background:linear-gradient(90deg,var(--txt) 0 60%,color-mix(in srgb,var(--c2)
   <h2 data-i18n="res_title">V kostce</h2>
   <div class="stats">
     <div class="glass stat"><div class="v" data-i18n="r1n">38</div><div class="l" data-i18n="r1l">indikátorů v Pro Terminalu</div></div>
-    <div class="glass stat"><div class="v" data-i18n="r2n">205</div><div class="l" data-i18n="r2l">automatických testů (Jest + Node)</div></div>
+    <div class="glass stat"><div class="v" data-i18n="r2n">370+</div><div class="l" data-i18n="r2l">automatických testů (Jest + Node)</div></div>
     <div class="glass stat"><div class="v" data-i18n="r3n">8</div><div class="l" data-i18n="r3l">timeframů v technické předpovědi</div></div>
     <div class="glass stat"><div class="v" data-i18n="r4n">MIT</div><div class="l" data-i18n="r4l">open-source licence</div></div>
   </div>
@@ -393,7 +410,7 @@ const i18n = {
   "res_title": "At a glance",
   "r1n": "38",
   "r1l": "indicators in the Pro Terminal",
-  "r2n": "205",
+  "r2n": "370+",
   "r2l": "automated tests (Jest + Node)",
   "r3n": "8",
   "r3l": "timeframes in the technical forecast",
@@ -404,7 +421,29 @@ const i18n = {
   "sec_author": "Author",
   "author_p": "Designed and built by <strong>Tetiana Kotolup</strong> — AI Automation Developer.",
   "f9t": "Workspace, learning &amp; music",
-  "f9d": "Responsive grouped sidebar, mobile terminal layout, black glass theme, learning hub in UA, CZ, EN and RU, and music with a light animation that reacts to the beat."
+  "f9d": "Responsive grouped sidebar, mobile terminal layout, black glass theme, learning hub in UA, CZ, EN and RU, and music with a light animation that reacts to the beat.",
+  "f10t": "Autobot (demo only)",
+  "f10d": "A server bot runs every 5 minutes via pg_cron on Bybit Demo, Capital.com Demo and IC Markets cTrader Demo. A scanner back-tests about 190 assets and picks strategies walk-forward; an AI committee (bull, bear, risk manager) and a news traffic light review every entry. Live trading is blocked at database level.",
+  "f11t": "Risk control and self-checks",
+  "f11d": "0.5% risk per trade, a stop after two losses a day, a brake on the whole bot from its last 20 trades and a 24-hour pause for an asset after a series of losses. Every trade records its exit type, result in R and MFE/MAE. An automated test checks that no strategy looks ahead.",
+  "f12t": "Research lab",
+  "f12d": "Strategy Arena (9 strategies on virtual $10,000 accounts), League 12, a Learning Lab with an ML ensemble, shadow trades and loss reviews, a market radar, the Practice simulator and a Strategy Factory for building your own robot.",
+  "f13t": "“Ludka”: a Polymarket test",
+  "f13d": "A paper test of the viral “thousands of tiny bets on rare events” idea: hourly virtual bets on outcomes priced 1–10 ¢, a control strategy that bets the opposite, a history test on resolved markets and a daily Telegram report. No money, no orders.",
+  "f14t": "Telegram bot and channel",
+  "f14d": "Trade notifications, daily reports from the bot, arena and lab, commands with a confirmation before a position is closed, and the TK Trading OS channel.",
+  "f15t": "Four languages and safe deploys",
+  "f15d": "All working pages in Ukrainian, Russian, English and Czech with one switcher. GitHub Actions deploys server functions only after their tests pass; API keys live only in server secrets.",
+  "sec_road": "Roadmap",
+  "road_title": "What comes next",
+  "road1t": "Smarter exits · 2–3 weeks",
+  "road1d": "After 30–50 trades with MFE data, test a rule such as moving the stop to break-even at +1R. Stops are the largest loss on demo today.",
+  "road2t": "“Ludka” verdict · about a week",
+  "road2d": "Enough settled paper bets to see whether rare outcomes win more often than their prices promise.",
+  "road3t": "Per-venue costs and per-function keys",
+  "road3d": "Realistic FX and CFD costs instead of crypto fees, and a separate secret for each server function.",
+  "road4t": "An independent check before anything beyond demo",
+  "road4d": "200 closed trades, 90 days, PF above 1.3 and drawdown under 8%. Until then live trading stays blocked."
  },
  "cs": {
   "nav_back": "Zpět na portfolio",
@@ -462,7 +501,7 @@ const i18n = {
   "res_title": "V kostce",
   "r1n": "38",
   "r1l": "indikátorů v Pro Terminalu",
-  "r2n": "205",
+  "r2n": "370+",
   "r2l": "automatických testů (Jest + Node)",
   "r3n": "8",
   "r3l": "timeframů v technické předpovědi",
@@ -473,7 +512,29 @@ const i18n = {
   "sec_author": "Autor",
   "author_p": "Navrhla a postavila <strong>Tetiana Kotolup</strong> — AI Automation Developer.",
   "f9t": "Prostředí, výuka a hudba",
-  "f9d": "Responzivní seskupený panel, mobilní rozložení terminálu, téma black glass, výukové centrum v UA, CZ, EN a RU a hudba se světelnou animací, která reaguje na rytmus."
+  "f9d": "Responzivní seskupený panel, mobilní rozložení terminálu, téma black glass, výukové centrum v UA, CZ, EN a RU a hudba se světelnou animací, která reaguje na rytmus.",
+  "f10t": "Autobot (jen demo)",
+  "f10d": "Serverový bot běží každých 5 minut přes pg_cron na Bybit Demo, Capital.com Demo a IC Markets cTrader Demo. Skener testuje asi 190 aktiv na historii a strategii vybírá metodou walk-forward, každý vstup posoudí AI výbor (býk, medvěd, risk manažer) a semafor zpráv. Obchodování se skutečnými penězi je zablokované na úrovni databáze.",
+  "f11t": "Řízení rizika a sebekontrola",
+  "f11d": "Riziko 0,5 % na obchod, stop po dvou ztrátách za den, brzda celého bota podle posledních 20 obchodů a 24hodinová pauza pro aktivum po sérii ztrát. Každý obchod ukládá typ uzavření, výsledek v R a MFE/MAE. Automatický test hlídá, že žádná strategie nenahlíží do budoucnosti.",
+  "f12t": "Výzkumná laboratoř",
+  "f12d": "Aréna strategií (9 strategií na virtuálních účtech po 10 000 $), Liga 12, Learning Lab s ansámblem ML modelů, stínovými obchody a rozborem ztrát, radar trhu, simulátor Praxe a Strategy Factory pro stavbu vlastního robota.",
+  "f13t": "„Ludka“: test Polymarketu",
+  "f13d": "Papírový test virální myšlenky „tisíce drobných sázek na vzácné události“: každou hodinu virtuální sázky na výsledky za 1–10 ¢, kontrolní strategie na opačný výsledek, test na již rozhodnutých trzích a denní report v Telegramu. Bez peněz a bez pokynů.",
+  "f14t": "Telegram bot a kanál",
+  "f14d": "Oznámení o obchodech, denní reporty bota, arény a laboratoře, příkazy s potvrzením před uzavřením pozice a kanál TK Trading OS.",
+  "f15t": "Čtyři jazyky a bezpečné nasazení",
+  "f15d": "Všechny pracovní stránky v ukrajinštině, ruštině, angličtině a češtině s jedním přepínačem. Serverové funkce nasazuje GitHub Actions až po úspěšných testech; API klíče jsou jen v serverových tajemstvích.",
+  "sec_road": "Plán",
+  "road_title": "Co bude dál",
+  "road1t": "Chytřejší výstupy · 2–3 týdny",
+  "road1d": "Po 30–50 obchodech s daty MFE otestovat pravidlo, například posun stopu na nulovou ztrátu při +1R. Právě stopy jsou dnes největší ztrátou na demu.",
+  "road2t": "Verdikt „Ludky“ · asi týden",
+  "road2d": "Dost uzavřených papírových sázek, aby bylo vidět, zda vzácné výsledky vyhrávají častěji, než slibují jejich ceny.",
+  "road3t": "Náklady podle burzy a klíče podle funkce",
+  "road3d": "Realistické náklady forexu a CFD místo kryptoměnových poplatků a samostatný tajný klíč pro každou serverovou funkci.",
+  "road4t": "Nezávislá kontrola před čímkoli mimo demo",
+  "road4d": "200 uzavřených obchodů, 90 dní, PF nad 1,3 a propad do 8 %. Do té doby zůstává obchodování se skutečnými penězi zablokované."
  },
  "uk": {
   "nav_back": "Назад до портфоліо",
@@ -531,7 +592,7 @@ const i18n = {
   "res_title": "Коротко",
   "r1n": "38",
   "r1l": "індикаторів у Pro Terminal",
-  "r2n": "205",
+  "r2n": "370+",
   "r2l": "автоматичних тестів (Jest + Node)",
   "r3n": "8",
   "r3l": "таймфреймів у технічному прогнозі",
@@ -542,7 +603,29 @@ const i18n = {
   "sec_author": "Автор",
   "author_p": "Розробила і побудувала <strong>Тетяна Котолуп</strong> — AI Automation Developer.",
   "f9t": "Простір, навчання й музика",
-  "f9d": "Адаптивна згрупована панель, мобільний вигляд термінала, тема black glass, навчальний хаб UA, CZ, EN і RU та музика зі світловою анімацією, що реагує на ритм."
+  "f9d": "Адаптивна згрупована панель, мобільний вигляд термінала, тема black glass, навчальний хаб UA, CZ, EN і RU та музика зі світловою анімацією, що реагує на ритм.",
+  "f10t": "Автобот (тільки демо)",
+  "f10d": "Серверний бот працює кожні 5 хвилин через pg_cron на Bybit Demo, Capital.com Demo та IC Markets cTrader Demo. Сканер перевіряє близько 190 активів на історії й обирає стратегію методом walk-forward, кожен вхід розглядають ШІ-комітет (бик, ведмідь, ризик-менеджер) і світлофор новин. Торгівля реальними грошима заблокована на рівні бази даних.",
+  "f11t": "Контроль ризику та самоперевірка",
+  "f11d": "Ризик 0,5 % на угоду, зупинка після двох збитків за день, гальмо всього бота за останніми 20 угодами і 24-годинна пауза для активу після серії збитків. Кожна угода зберігає тип закриття, результат у R і MFE/MAE. Автоматичний тест перевіряє, що жодна стратегія не заглядає в майбутнє.",
+  "f12t": "Дослідницька лабораторія",
+  "f12d": "Арена стратегій (9 стратегій на віртуальних рахунках по $10 000), Ліга 12, Learning Lab з ансамблем ML-моделей, тіньовими угодами й розбором збитків, радар ринку, тренажер «Практика» і Strategy Factory для створення власного робота.",
+  "f13t": "«Лудка»: перевірка Polymarket",
+  "f13d": "Паперова перевірка вірусної ідеї «тисячі дрібних ставок на рідкісні події»: щогодини віртуальні ставки на результати за 1–10 ¢, контрольна стратегія на протилежний результат, тест на вже закритих ринках і щоденний звіт у Telegram. Без грошей і без ордерів.",
+  "f14t": "Telegram-бот і канал",
+  "f14d": "Сповіщення про угоди, щоденні звіти бота, арени й лабораторії, команди з підтвердженням перед закриттям позиції та канал TK Trading OS.",
+  "f15t": "Чотири мови та безпечне розгортання",
+  "f15d": "Усі робочі сторінки українською, російською, англійською та чеською з одним перемикачем. Серверні функції розгортає GitHub Actions лише після успішних тестів; ключі API зберігаються тільки в серверних секретах.",
+  "sec_road": "План",
+  "road_title": "Що буде далі",
+  "road1t": "Розумніші виходи · 2–3 тижні",
+  "road1d": "Після 30–50 угод з даними MFE перевірити правило, наприклад перенесення стопа в беззбиток при +1R. Саме стопи зараз найбільша втрата на демо.",
+  "road2t": "Вердикт «Лудки» · близько тижня",
+  "road2d": "Достатньо закритих паперових ставок, щоб побачити, чи рідкісні результати виграють частіше, ніж обіцяють їхні ціни.",
+  "road3t": "Витрати за майданчиком і ключі за функцією",
+  "road3d": "Реалістичні витрати на валюти й CFD замість криптовалютних комісій та окремий секрет для кожної серверної функції.",
+  "road4t": "Незалежна перевірка перед будь-чим поза демо",
+  "road4d": "200 закритих угод, 90 днів, PF вище 1,3 і просідання до 8 %. До того часу торгівля реальними грошима лишається заблокованою."
  },
  "ru": {
   "nav_back": "Назад в портфолио",
@@ -600,7 +683,7 @@ const i18n = {
   "res_title": "Кратко",
   "r1n": "38",
   "r1l": "индикаторов в Pro Terminal",
-  "r2n": "205",
+  "r2n": "370+",
   "r2l": "автоматических тестов (Jest + Node)",
   "r3n": "8",
   "r3l": "таймфреймов в техническом прогнозе",
@@ -611,7 +694,29 @@ const i18n = {
   "sec_author": "Автор",
   "author_p": "Разработала и построила <strong>Татьяна Котолуп</strong> — AI Automation Developer.",
   "f9t": "Пространство, обучение и музыка",
-  "f9d": "Адаптивная сгруппированная панель, мобильный вид терминала, тема black glass, учебный хаб на UA, CZ, EN и RU и музыка со световой анимацией, которая реагирует на ритм."
+  "f9d": "Адаптивная сгруппированная панель, мобильный вид терминала, тема black glass, учебный хаб на UA, CZ, EN и RU и музыка со световой анимацией, которая реагирует на ритм.",
+  "f10t": "Автобот (только демо)",
+  "f10d": "Серверный бот работает каждые 5 минут через pg_cron на Bybit Demo, Capital.com Demo и IC Markets cTrader Demo. Сканер проверяет около 190 активов на истории и выбирает стратегию методом walk-forward, каждый вход рассматривают ИИ-комитет (бык, медведь, риск-менеджер) и светофор новостей. Торговля реальными деньгами заблокирована на уровне базы данных.",
+  "f11t": "Контроль риска и самопроверка",
+  "f11d": "Риск 0,5 % на сделку, остановка после двух убытков за день, тормоз всего бота по последним 20 сделкам и 24-часовая пауза для актива после серии убытков. Каждая сделка сохраняет тип закрытия, результат в R и MFE/MAE. Автоматический тест проверяет, что ни одна стратегия не заглядывает в будущее.",
+  "f12t": "Исследовательская лаборатория",
+  "f12d": "Арена стратегий (9 стратегий на виртуальных счетах по $10 000), Лига 12, Learning Lab с ансамблем ML-моделей, теневыми сделками и разбором убытков, радар рынка, тренажёр «Практика» и Strategy Factory для создания своего робота.",
+  "f13t": "«Лудка»: проверка Polymarket",
+  "f13d": "Бумажная проверка вирусной идеи «тысячи мелких ставок на редкие события»: каждый час виртуальные ставки на исходы за 1–10 ¢, контрольная стратегия на противоположный исход, тест на уже закрытых рынках и ежедневный отчёт в Telegram. Без денег и без ордеров.",
+  "f14t": "Telegram-бот и канал",
+  "f14d": "Уведомления о сделках, ежедневные отчёты бота, арены и лаборатории, команды с подтверждением перед закрытием позиции и канал TK Trading OS.",
+  "f15t": "Четыре языка и безопасное развёртывание",
+  "f15d": "Все рабочие страницы на украинском, русском, английском и чешском с одним переключателем. Серверные функции развёртывает GitHub Actions только после успешных тестов; ключи API хранятся только в серверных секретах.",
+  "sec_road": "План",
+  "road_title": "Что будет дальше",
+  "road1t": "Умнее выходы · 2–3 недели",
+  "road1d": "После 30–50 сделок с данными MFE проверить правило, например перенос стопа в безубыток при +1R. Именно стопы сейчас главная потеря на демо.",
+  "road2t": "Вердикт «Лудки» · около недели",
+  "road2d": "Достаточно закрытых бумажных ставок, чтобы увидеть, выигрывают ли редкие исходы чаще, чем обещают их цены.",
+  "road3t": "Издержки по площадке и ключи по функции",
+  "road3d": "Реалистичные издержки на валюты и CFD вместо криптовалютных комиссий и отдельный секрет для каждой серверной функции.",
+  "road4t": "Независимая проверка перед чем-либо вне демо",
+  "road4d": "200 закрытых сделок, 90 дней, PF выше 1,3 и просадка до 8 %. До тех пор торговля реальными деньгами остаётся заблокированной."
  },
  "it": {
   "nav_back": "Torna al portfolio",
@@ -669,7 +774,7 @@ const i18n = {
   "res_title": "In sintesi",
   "r1n": "38",
   "r1l": "indicatori nel Pro Terminal",
-  "r2n": "205",
+  "r2n": "370+",
   "r2l": "test automatici (Jest + Node)",
   "r3n": "8",
   "r3l": "timeframe nella previsione tecnica",
@@ -680,7 +785,29 @@ const i18n = {
   "sec_author": "Autore",
   "author_p": "Progettato e realizzato da <strong>Tetiana Kotolup</strong> — AI Automation Developer.",
   "f9t": "Spazio di lavoro, formazione e musica",
-  "f9d": "Barra laterale responsive a gruppi, layout mobile del terminale, tema black glass, hub formativo in UA, CZ, EN e RU e musica con un'animazione di luce che reagisce al ritmo."
+  "f9d": "Barra laterale responsive a gruppi, layout mobile del terminale, tema black glass, hub formativo in UA, CZ, EN e RU e musica con un'animazione di luce che reagisce al ritmo.",
+  "f10t": "Autobot (solo demo)",
+  "f10d": "Un bot sul server gira ogni 5 minuti tramite pg_cron su Bybit Demo, Capital.com Demo e IC Markets cTrader Demo. Uno scanner testa circa 190 asset sullo storico e sceglie la strategia in walk-forward; un comitato AI (toro, orso, risk manager) e un semaforo delle notizie valutano ogni ingresso. Il trading con denaro reale è bloccato a livello di database.",
+  "f11t": "Controllo del rischio e autoverifiche",
+  "f11d": "Rischio dello 0,5% per operazione, stop dopo due perdite al giorno, freno sull'intero bot in base alle ultime 20 operazioni e pausa di 24 ore per un asset dopo una serie di perdite. Ogni operazione registra il tipo di chiusura, il risultato in R e MFE/MAE. Un test automatico verifica che nessuna strategia guardi al futuro.",
+  "f12t": "Laboratorio di ricerca",
+  "f12d": "Arena delle strategie (9 strategie su conti virtuali da 10.000 $), Lega 12, un Learning Lab con un ensemble di modelli ML, operazioni ombra e analisi delle perdite, un radar di mercato, il simulatore Pratica e una Strategy Factory per costruire il proprio robot.",
+  "f13t": "«Ludka»: un test su Polymarket",
+  "f13d": "Un test su carta dell'idea virale «migliaia di piccole scommesse su eventi rari»: ogni ora scommesse virtuali su esiti a 1–10 ¢, una strategia di controllo sull'esito opposto, un test sui mercati già risolti e un report giornaliero su Telegram. Niente denaro, nessun ordine.",
+  "f14t": "Bot e canale Telegram",
+  "f14d": "Notifiche delle operazioni, report giornalieri del bot, dell'arena e del laboratorio, comandi con conferma prima di chiudere una posizione e il canale TK Trading OS.",
+  "f15t": "Quattro lingue e rilasci sicuri",
+  "f15d": "Tutte le pagine operative in ucraino, russo, inglese e ceco con un unico selettore. GitHub Actions rilascia le funzioni server solo dopo che i test sono passati; le chiavi API restano solo nei segreti del server.",
+  "sec_road": "Roadmap",
+  "road_title": "Cosa viene dopo",
+  "road1t": "Uscite più intelligenti · 2–3 settimane",
+  "road1d": "Dopo 30–50 operazioni con dati MFE, testare una regola come lo spostamento dello stop a pareggio a +1R. Oggi gli stop sono la perdita maggiore sul demo.",
+  "road2t": "Verdetto di «Ludka» · circa una settimana",
+  "road2d": "Abbastanza scommesse su carta chiuse per vedere se gli esiti rari vincono più spesso di quanto promettano i loro prezzi.",
+  "road3t": "Costi per piattaforma e chiavi per funzione",
+  "road3d": "Costi realistici per forex e CFD al posto delle commissioni crypto e un segreto separato per ogni funzione server.",
+  "road4t": "Un controllo indipendente prima di qualsiasi cosa oltre il demo",
+  "road4d": "200 operazioni chiuse, 90 giorni, PF sopra 1,3 e drawdown sotto l'8%. Fino ad allora il trading reale resta bloccato."
  }
 };
 
