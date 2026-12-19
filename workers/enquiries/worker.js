@@ -15,6 +15,29 @@ const json = (body, status, origin) => new Response(JSON.stringify(body), {
   headers: { ...cors(origin), 'Content-Type': 'application/json' },
 });
 
+// Classify locally: do not send private enquiries to a translation service.
+const vocabulary = {
+  uk: 'добрий доброго день вітаю привіт дякую ласка мені хочу потрібно потрібна потрібен треба можете скільки коштує сайт зробити створити налаштувати допоможіть щодо запит автоматизації цікавить ми хочемо для нашого звязатися замовити розробка коли вартість надішліть пропозицію допомога вашим послуги бізнесу',
+  ru: 'добрый день здравствуйте привет спасибо пожалуйста мне хочу нужно нужен нужна надо можете сколько стоит сайт сделать создать настроить помогите запрос автоматизации интересует мы хотим для нашего заказать разработка когда можно доброго стоимость пришлите предложение помощь ваши услуги бизнеса нужна заявка консультация разработку',
+  cs: 'dobrý dobry den ahoj zdravím zdravim děkuji dekuji prosím prosim mám mam zájem zajem potřebuji potrebuji potřebujeme potrebujeme potřeboval chtěla chtěl chci chceme kolik stojí stoji můžete muzete vytvořit vytvorit propojit napojení automatizace automatizaci webu nabídku poptávka poptávku pro naše naši pomoc hledám hledam poradit mi s jak se vám',
+  en: 'hello hi dear good morning afternoon thanks thank please can could would you your help how much does cost need want like we our for a my the to me looking for build create website interested in an quote project automate business connect integrate with i is estimate pricing',
+};
+const vocab = Object.entries(vocabulary).map(([lang, words]) => [lang, new Set(words.split(' '))]);
+export function replyLanguage(message, fallback) {
+  const clean = message.normalize('NFC').toLowerCase().replace(/https?:\/\/\S+|\S+@\S+/gu, ' ');
+  const words = new Set(clean.match(/\p{L}+/gu) || []);
+  const scores = vocab.map(([lang, dict]) => {
+    let score = 0;
+    for (const word of words) if (dict.has(word)) score++;
+    if (lang === 'uk' && /[іїєґ]/u.test(clean)) score += 3;
+    if (lang === 'ru' && /[ыэёъ]/u.test(clean)) score += 3;
+    if (lang === 'cs' && /[čďěňřšťůž]/u.test(clean)) score += 3;
+    return {lang, score};
+  }).sort((a,b) => b.score - a.score);
+  if (scores[0].score > scores[1].score) return scores[0].lang;
+  return fallback;
+}
+
 export function validate(v) {
   if (!v || typeof v !== 'object') return null;
   const s = (x, max) => (typeof x === 'string' ? x.trim() : '').slice(0, max);
@@ -30,6 +53,7 @@ export function validate(v) {
   if (!out.name || out.message.length < 10) return null;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(out.email)) return null;
   if (!/^[0-9a-f-]{36}$/i.test(out.requestId)) return null;
+  out.lang = replyLanguage(out.message, out.lang);
   return out;
 }
 

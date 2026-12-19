@@ -1,9 +1,15 @@
 // node workers/enquiries/worker.test.mjs
 import assert from 'node:assert/strict';
-import worker, { validate } from './worker.js';
+import worker, { validate, replyLanguage } from './worker.js';
 
 const ok = { name: 'Jana', email: 'jana@firma.cz', message: 'Potřebuji CRM napojení', lang: 'cs', requestId: crypto.randomUUID(), consent: true };
 assert.ok(validate(ok));
+const samples = {uk:'Доброго дня, мене цікавить інтеграція CRM',ru:'Здравствуйте, мне нужен сайт',cs:'Dobrý den, potřebuji propojit CRM',en:'Hello, can you help me automate my business?'};
+for (const [expected, message] of Object.entries(samples)) {
+  for (const lang of Object.keys(samples)) assert.equal(validate({...ok,lang,message}).lang,expected);
+}
+assert.equal(replyLanguage('CRM API 123456','cs'),'cs');
+assert.equal(replyLanguage('Dobry den, potrebuji pomoc','ru'),'cs');
 assert.equal(validate({ ...ok, website: 'x' }), null);
 assert.equal(validate({ ...ok, consent: false }), null);
 assert.equal(validate({ ...ok, email: 'bad' }), null);
@@ -44,7 +50,7 @@ globalThis.fetch = async (url, opts) => {
 };
 for (const [lang, word] of Object.entries({uk:'Дякую', ru:'Спасибо', cs:'děkuji', en:'Thank you'})) {
   mail.length = 0;
-  const data = {...ok, lang, requestId:crypto.randomUUID()};
+  const data = {...ok, message:samples[lang], lang:lang==="cs"?"ru":"cs", requestId:crypto.randomUUID()};
   assert.equal((await (await post(data)).json()).saved,true);
   await post(data);
   assert.equal(mail.length,2);
