@@ -2,8 +2,10 @@
 <html lang="cs" data-theme="dark" data-lang="cs">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <title>AI Trading Journal — Project Details</title>
 <link rel="canonical" href="https://tetianakotolup.com/19.html">
@@ -183,8 +185,9 @@ h2{background:linear-gradient(90deg,var(--txt) 0 60%,color-mix(in srgb,var(--c2)
 @keyframes flow{0%,100%{transform:translateX(0);opacity:.5}50%{transform:translateX(5px);opacity:1}}
 @media(prefers-reduced-motion:reduce){.progress{display:none}.mesh{animation:none}.glass,.rv{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 </style>
-<script data-goatcounter="https://tetianakotolup.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script defer src="/assets/tk-ga4.js"></script>
+
+<script defer src="/assets/tk-ga4.js?v=3"></script>
+<link rel="stylesheet" href="/assets/site-rights.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -754,5 +757,6 @@ applyLang(store.get('aitrading-lang','cs'));
   addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);document.querySelectorAll('.blob-3,.blob-4').forEach((b,i)=>{b.style.translate=(x*(i?-60:60))+'px '+(y*(i?-60:60))+'px'})},{passive:true});
 })();
 </script>
+<div class="tk-rights"><span>© 2026 Tetiana Kotolup</span><a href="/legal/cs/#privacy">Soukromí</a><a href="/legal/cs/#cookies">Cookies</a><a href="/legal/cs/#terms">Podmínky použití</a></div>
 </body>
 </html>

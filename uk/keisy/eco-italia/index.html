@@ -2,6 +2,8 @@
 <html lang="uk" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eco Italia · Full-stack демо каталогу товарів | Tetiana Kotolup</title>
 <meta name="description" content="Створила навчальний каталог з інтерфейсом React та Express API для читання демонстраційних даних.">
@@ -48,7 +50,8 @@
 <link rel="stylesheet" href="/assets/portfolio-media.css?v=4">
 <link rel="stylesheet" href="/assets/portfolio-print.css" media="print">
 <script src="/assets/portfolio-media.js?v=5" defer></script>
-<script defer src="/assets/tk-ga4.js"></script>
+<script defer src="/assets/tk-ga4.js?v=3"></script>
+<link rel="stylesheet" href="/assets/site-rights.css">
 </head>
 <body class="portfolio-services">
   <header class="site-header">
@@ -121,5 +124,6 @@
     <span class="music-lbl">Music</span>
   </button>
   <audio id="bgAudio" src="/01.mp3" preload="none" loop></audio>
+<div class="tk-rights"><span>© 2026 Tetiana Kotolup</span><a href="/legal/uk/#privacy">Конфіденційність</a><a href="/legal/uk/#cookies">Файли cookie</a><a href="/legal/uk/#terms">Умови використання</a></div>
 </body>
 </html>

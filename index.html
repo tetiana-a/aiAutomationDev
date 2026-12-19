@@ -6,6 +6,8 @@
 <meta name="yandex-verification" content="fd9aeeff2bf61465" />
 <meta name="msvalidate.01" content="A98BC31F03F0E204AB59BB46893DB85E" />
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tetiana Kotolup | AI Automation Developer – Brno &amp; Prague</title>
 
@@ -20,7 +22,7 @@
 <meta name="description" content="Tetiana Kotolup builds n8n workflows, AI assistants, CRM and REST API integrations for businesses in Europe and worldwide. Based in Brno, Czechia.">
 <meta name="keywords" content="AI automation developer, n8n developer, AI voice agent developer, Telegram bot developer, OpenAI integration, Anthropic Claude developer, full-stack AI developer, AI SaaS developer">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="author" content="Tetiana Kotolup">
 <link rel="canonical" href="https://tetianakotolup.com/">
@@ -429,10 +431,10 @@ summary .folder-title,summary .folder-sub{display:block}
 .mini-btn:hover{background:var(--hov);border-color:var(--txt3)}
 @media(max-width:700px){.folder-header{padding:18px 20px}.mini-row{flex-direction:column;gap:10px;padding:16px 20px}.mini-idx{display:none}.mini-btn{align-self:flex-start}}
 footer{border-top:1px solid var(--line);padding:52px 0}
-.ft-in{max-width:1160px;margin:0 auto;padding:0 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.ft-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
 .ft-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:400}
 .ft-info{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--txt3);letter-spacing:.08em;text-align:right;line-height:1.9}
-@media(max-width:700px){.ft-in{padding:0 28px;flex-direction:column;align-items:flex-start}.ft-info{text-align:left}}
+@media(max-width:700px){.ft-in{flex-direction:column;align-items:flex-start}.ft-info{text-align:left}}
 @media print{nav,.pdf-btn,.theme-tog,.lang-sw,.hamburger,.mobile-menu,#cursor-dot,#cursor-ring,.music-fab{display:none!important}body{background:#fff!important;color:#000!important}.hero{min-height:auto;padding-top:40px}.sec{padding:28px 0}}
 .music-fab{position:fixed;right:22px;bottom:22px;z-index:1200;display:flex;align-items:center;gap:10px;padding:0 16px 0 12px;height:46px;border-radius:999px;background:var(--bg2);color:var(--txt);border:1px solid var(--line2);box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer;transition:transform .2s,opacity .2s,background .2s}
 .music-fab[hidden]{display:none}
@@ -584,9 +586,10 @@ body{font-size:16px;letter-spacing:.005em}
 #contact .c-item span,#contact .c-item{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:380px){#contact .contact-list{grid-template-columns:1fr}}
 </style>
-<script data-goatcounter="https://tetianakotolup.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
 <link rel="stylesheet" href="/assets/portfolio-print.css" media="print">
-<script defer src="/assets/tk-ga4.js"></script>
+<script defer src="/assets/tk-ga4.js?v=3"></script>
+<link rel="stylesheet" href="/assets/site-rights.css">
 </head>
 <body class="portfolio-home">
 <div class="scroll-bar"></div>
@@ -1233,7 +1236,7 @@ body{font-size:16px;letter-spacing:.005em}
   </div>
 </section>
 
-<section class="sec" id="faq" style="padding:56px 0 88px">
+<section class="sec" id="faq" style="padding:56px 0 24px">
   <div class="wrap">
     <div class="sec-head rv" style="margin-bottom:20px">
       <span class="sec-num" style="opacity:.6">08</span>
@@ -1289,7 +1292,7 @@ body{font-size:16px;letter-spacing:.005em}
     </div>
   </div>
 </section>
-<details style="margin:2rem auto;max-width:70rem;padding:1rem;line-height:1.75" lang="en"><summary style="cursor:pointer">Project directory · 20 projects</summary><ul style="padding:1rem 1.5rem"><li><a style="color:inherit;text-decoration:underline" href="/20.html">SERP Extractor (INIZIO test)</a></li>
+<details class="wrap profile-more" lang="en"><summary style="cursor:pointer">Project directory · 20 projects</summary><ul style="padding:1rem 1.5rem"><li><a style="color:inherit;text-decoration:underline" href="/20.html">SERP Extractor (INIZIO test)</a></li>
 <li><a style="color:inherit;text-decoration:underline" href="/19.html">AI Trading Journal</a></li>
 <li><a style="color:inherit;text-decoration:underline" href="/18.html">AURELIUS — Universal AI Search Agent</a></li>
 <li><a style="color:inherit;text-decoration:underline" href="/17.html">RealityPraha — AI Ticket Routing &amp; SLA Agent</a></li>
@@ -1310,11 +1313,11 @@ body{font-size:16px;letter-spacing:.005em}
 <li><a style="color:inherit;text-decoration:underline" href="/1.html">Dynamic Ukrainian Month Generator</a></li>
 <li><a style="color:inherit;text-decoration:underline" href="/v.html">Voice to Image Generator</a></li></ul></details>
 <footer>
-<nav aria-label="Profile languages" style="display:flex;flex-wrap:wrap;gap:1rem"><a href="/" lang="en">English</a> <a href="/cs/" lang="cs">Čeština</a> <a href="/uk/" lang="uk">Українська</a> <a href="/ru/" lang="ru">Русский</a></nav>
-  <div class="ft-in">
+<nav class="wrap ft-languages" aria-label="Profile languages"><a href="/" lang="en" aria-current="page">English</a> <a href="/cs/" lang="cs">Čeština</a> <a href="/uk/" lang="uk">Українська</a> <a href="/ru/" lang="ru">Русский</a></nav>
+  <div class="wrap ft-in">
     <div class="ft-name">Tetiana Kotolup</div>
     <div class="ft-soc"><a href="https://www.linkedin.com/in/tetiana-kotolup/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.5v.01M12 16v-3.2a2.3 2.3 0 0 1 4.5 0V16M12 10.5V16"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/tetiana.dev/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg><span>Instagram</span></a><a href="https://www.youtube.com/@TetianaKotolup" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.2 5 2.8-5 2.8Z"/></svg><span>YouTube</span></a><a href="https://www.facebook.com/profile.php?id=61584785812022" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 21v-7.5h2.6l.4-3H14V8.8c0-.9.3-1.5 1.6-1.5H17V4.6A20 20 0 0 0 14.8 4.5C12.6 4.5 11 5.8 11 8.3v2.2H8.5v3H11V21"/></svg><span>Facebook</span></a><a href="https://github.com/tetiana-a" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>GitHub</span></a></div>
-    <div class="ft-info">AI Automation Developer · Automation and Full-Stack · AI Voice Agents · Full-Stack AI Products<br>tetiana.kotolup.global@gmail.com · WhatsApp +420 608 317 700 · @tetiana_kotolup · 2026</div>
+    <div class="ft-info">AI Automation Developer · Automation and Full-Stack · AI Voice Agents · Full-Stack AI Products<br><a href="mailto:tetiana.kotolup.global@gmail.com">tetiana.kotolup.global@gmail.com</a> · <a href="https://wa.me/420608317700">WhatsApp +420 608 317 700</a> · <a href="https://t.me/tetiana_kotolup">@tetiana_kotolup</a> · 2026</div>
   </div>
 </footer>
 <button class="music-fab" id="musicBtn" type="button" data-on="false" aria-pressed="false" hidden>
@@ -2880,5 +2883,6 @@ applyLang(window.__tkInitialLang||'en');
   document.readyState==='loading'?addEventListener('DOMContentLoaded',boot):boot();
 })();
 </script>
+<div class="tk-rights"><span>© 2026 Tetiana Kotolup</span><a href="/legal/en/#privacy">Privacy</a><a href="/legal/en/#cookies">Cookies</a><a href="/legal/en/#terms">Terms of use</a></div>
 </body>
 </html>

@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const id = 'G-KY1MXCHP4R', key = 'tk.ga4.v2';
+  const id = 'G-KY1MXCHP4R', key = 'tk.ga4.v3';
   const copy = {
     en: ['Analytics settings','May Google Analytics use cookies to measure visits, page views and clicks on services, projects and contact links? Optional. Change your choice here anytime.','Allow','Decline','Privacy'],
     cs: ['Nastavení analytiky','Může Google Analytics používat cookies k měření návštěv, zobrazení stránek a kliknutí na služby, projekty a kontakty? Volbu můžete kdykoli změnit.','Povolit','Odmítnout','Soukromí'],
@@ -11,31 +11,34 @@
   if (document.getElementById('tk-analytics')) return;
   const host = document.createElement('div');
   host.id = 'tk-analytics';
-  document.body.append(host);
+  (document.querySelector('.tk-rights')||document.body).append(host);
   const root = host.attachShadow({mode:'open'});
   root.innerHTML = `<style>
-  :host{display:block;text-align:center;padding:12px;font:14px/1.5 system-ui;color:inherit}
+  :host{display:inline-flex;text-align:left;padding:0;font:14px/1.5 system-ui;color:inherit}
   button,a{font:inherit;cursor:pointer;color:inherit;text-decoration:underline}
-  button{background:none;border:0;padding:8px}
-  section{position:fixed;bottom:12px;left:12px;box-sizing:border-box;width:min(380px,100vw - 24px);z-index:2147483640;padding:16px;background:#17171b;color:white;border:1px solid #888;border-radius:12px;text-align:left;box-shadow:0 6px 24px #0004}
+  button{background:none;border:0;padding:8px 0;text-underline-offset:4px}
+  section{position:fixed;bottom:16px;left:16px;max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;width:min(380px,100vw - 32px);z-index:2147483640;padding:16px;background:#17171b;color:white;border:1px solid #888;border-radius:12px;text-align:left;box-shadow:0 6px 24px #0004}
   p{margin:0 0 8px}div{display:flex;gap:8px;margin-top:12px}
-  div button{flex:1;border:1px solid #ccc;border-radius:6px;text-decoration:none}
+  div button{flex:1;padding:10px;border:1px solid #ccc;border-radius:6px;text-decoration:none}
   button:hover,button:focus-visible{outline:2px solid currentColor}
-  </style><button aria-expanded="false"></button><section hidden><p></p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"></a><div><button></button><button></button></div></section>`;
+  </style><button aria-expanded="false"></button><section hidden><p></p><a href="/legal/en/#cookies" target="_blank" rel="noopener noreferrer"></a><div><button></button><button></button></div></section>`;
   const panel = root.querySelector('section'), [settings,yes,no] = root.querySelectorAll('button');
   function label(){
     const html=document.documentElement;
+    const lang=html.dataset.lang||html.lang.split('-')[0];
+    root.querySelector('a').href='/legal/'+(['cs','uk','ru'].includes(lang)?lang:'en')+'/#cookies';
     const c=copy[html.dataset.lang]||copy[html.lang.split('-')[0]]||copy.en;
     [settings.textContent,root.querySelector('p').textContent,yes.textContent,no.textContent,root.querySelector('a').textContent]=c;
   }
   label();
   new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-lang']});
   function display(open){panel.hidden=!open;settings.setAttribute('aria-expanded',String(open))}
+  root.addEventListener('keydown',e=>{if(e.key==='Escape'){display(false);settings.focus()}});
   settings.onclick=()=>{display(panel.hidden);if(!panel.hidden)yes.focus()};
   let active=false, choice;
   try {const x=JSON.parse(localStorage.getItem(key));if(x?.until>Date.now())choice=x.choice}catch{}
-  if(!choice)try {
-    const prior=JSON.parse(localStorage.getItem('tk.ga4.v1'));
+  for(const old of ['tk.ga4.v2','tk.ga4.v1'])if(!choice)try {
+    const prior=JSON.parse(localStorage.getItem(old));
     if(prior?.choice==='no' && prior.until>Date.now())choice='no';
   }catch{}
   function start(){
@@ -45,7 +48,7 @@
     function gtag(){window.dataLayer.push(arguments)}
     gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     gtag('js',new Date());
-    gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:document.referrer.split(/[?#]/)[0]});
+    gtag('config',id,{cookie_expires:15552000,cookie_update:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:document.referrer.split(/[?#]/)[0]});
     // Send only named actions, never contact URLs, query strings or message bodies.
     document.addEventListener('click', e => {
       if (e.defaultPrevented || window['ga-disable-'+id]) return;
@@ -94,7 +97,11 @@
     }
   }
   yes.onclick=()=>save('yes');no.onclick=()=>save('no');
+  if(choice!=='yes'){
+    for(const name of ['_ga','_ga_'+id.slice(2)])for(const domain of ['', '; Domain=tetianakotolup.com'])
+      document.cookie=name+'=; Max-Age=0; Path=/'+domain;
+  }
   if(choice==='yes')start();
   else if(choice!=='no')display(true);
-  window.addEventListener('storage',e=>{if(e.key===key)location.reload()});
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)location.reload()});
 })();
