@@ -1,0 +1,31 @@
+.policy .site-nav{display:flex;justify-content:space-between;flex-wrap:wrap;padding-block:.85rem}
+.policy .brand{font:600 .85rem var(--body);letter-spacing:.13em}
+.policy .hero{min-height:clamp(25rem,61svh,38rem);padding-block:clamp(3rem,7vw,6rem)}
+.policy .hero h1{font:400 clamp(2.6rem,6.6vw,5.9rem)/1.08 var(--display);letter-spacing:-.04em;max-width:100%;margin:1rem 0 1.25rem}
+.policy .hero h1 em{font-weight:400}
+.policy .hero .lead{max-width:60ch;font-size:clamp(1rem,1.45vw,1.15rem);line-height:1.55;margin:0}
+.policy .hero .location{margin-top:1.35rem;font-size:.88rem;color:var(--text)}
+.policy .hero .eyebrow{white-space:normal;line-height:1.5}
+.policy .hero-copy{min-width:0}
+.policy .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.7fr);gap:clamp(2rem,6vw,5rem);padding-block:3rem;position:relative;z-index:2}
+.policy .contents{align-self:start;position:sticky;top:3rem;display:grid;gap:0}
+.policy .contents a{display:flex;gap:.8rem;align-items:baseline;padding:.9rem 0;border-bottom:1px solid var(--line);line-height:1.4}
+.policy .contents span,.policy .number{font:400 .72rem var(--mono);letter-spacing:.08em;color:var(--muted)}
+.policy .contents a:hover,.policy .contents a:hover span,.policy article a:hover{color:var(--accent)}
+.policy article{min-width:0;overflow-wrap:anywhere}
+.policy article section{padding-block:2.6rem;border-top:1px solid var(--line)}
+.policy article section:first-child{padding-top:.7rem;border-top:none}
+.policy article h2{margin:.65rem 0 1.4rem;font:400 clamp(1.55rem,3.2vw,2.65rem)/1.17 var(--display);letter-spacing:-.02em}
+.policy article h3{margin:2rem 0 .6rem;font:600 1.2rem/1.35 var(--body)}
+.policy article p,.policy article aside{margin:.7rem 0 1rem;font:400 1.04rem/1.7 var(--body);color:color-mix(in srgb,var(--text) 86%,var(--bg))}
+.policy article aside{padding:1.2rem;background:var(--panel);border-left:2px solid var(--accent)}
+.policy article a{text-decoration:underline;text-underline-offset:.23em}
+.policy article nav{display:flex;gap:.5rem 1rem;flex-wrap:wrap}
+.policy table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.92rem}
+.policy th,.policy td{text-align:left;padding:.8rem;vertical-align:top;border:1px solid var(--line)}
+.policy th{background:var(--panel);font-weight:500}
+.policy code{font:400 .8rem var(--mono)}
+.policy .tk-rights{max-width:65rem}
+@media(max-width:850px){.policy .layout{grid-template-columns:minmax(0,1fr);padding-block:1.2rem}.policy .contents{position:static;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem}.policy .contents a{font-size:.92rem;overflow-wrap:anywhere}}
+@media(max-width:560px){.policy .site-nav{gap:.65rem}.policy .hero{min-height:auto}.policy .contents{grid-template-columns:1fr}.policy .contents a{padding:.65rem 0}.policy th,.policy td{padding:.35rem;font-size:.8rem}.policy code{font-size:.72rem}.policy .hero h1{font-size:clamp(2rem,9vw,3rem)}.policy .nav-tools{margin-left:auto}}
+@media print{.policy .site-header,.policy .contents,.policy .hero-bg,.policy .hero-overlay-v,.policy canvas,.policy .music-fab{display:none!important}.policy .layout{display:block}.policy .hero{min-height:auto;padding:0}.policy *{color:black!important;background:white!important;animation:none!important;opacity:1!important;transform:none!important}.policy h2,.policy h3{break-after:avoid}}
