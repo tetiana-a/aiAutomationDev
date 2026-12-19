@@ -75,6 +75,9 @@
         ...(action === 'case_click' ? {case_name: u.pathname.split('/').at(-2)} : {})
       });
     });
+    document.addEventListener('portfolio:saved',()=>{
+      if(!window['ga-disable-'+id]) gtag('event','generate_lead',{page_language:document.documentElement.lang});
+    });
     const tag=document.createElement('script');
     tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(tag);
   }

@@ -1,0 +1,15 @@
+.contact-panel .enquiry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0;padding-bottom:24px;border-bottom:1px solid var(--line);text-align:left}
+.enquiry .wide{grid-column:1/-1}
+.enquiry label{display:grid;gap:8px;font-size:1rem;min-width:0}
+.enquiry input:not([type=checkbox],[hidden]),.enquiry textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);color:var(--text);font:inherit;font-size:16px}
+.enquiry textarea{resize:vertical;min-height:110px}
+.enquiry textarea::placeholder{color:var(--text);opacity:.65}
+.enquiry .permission{grid-template-columns:auto 1fr;align-items:start;font-size:.94rem;line-height:1.5}
+.enquiry [type=checkbox]{margin-top:4px;width:17px;height:17px}
+.enquiry :focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.enquiry .button{cursor:pointer;font:inherit}
+.enquiry button:disabled{opacity:.55;cursor:progress}
+.contact-panel .enquiry [role=status]{font-size:.96rem;line-height:1.5;margin:12px 0 0;color:var(--text)}
+.enquiry [role=status]:empty{display:none}
+@media(max-width:640px){.contact-panel .enquiry{grid-template-columns:minmax(0,1fr)}.enquiry button{width:100%}}
+@media print{.contact-panel .enquiry{display:none}}
