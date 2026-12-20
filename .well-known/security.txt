@@ -1,0 +1,4 @@
+Contact: mailto:tetiana.kotolup.global@gmail.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en, cs, uk
+Canonical: https://tetianakotolup.com/.well-known/security.txt
