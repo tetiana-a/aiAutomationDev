@@ -2,6 +2,7 @@
 // Bindings: DB (D1), secrets TELEGRAM_TOKEN, TELEGRAM_CHAT_ID.
 const ORIGINS = ['https://tetianakotolup.com', 'https://www.tetianakotolup.com'];
 const LANGS = ['en', 'cs', 'uk', 'ru', 'it'];
+export const DAILY_LIMIT = 50;
 
 const cors = (origin) => ({
   'Cache-Control': 'no-store',
@@ -156,7 +157,12 @@ export default {
     const e = validate(body);
     if (!e) return json({ error: 'invalid' }, 400, allow);
 
-    // shortcut: no captcha or per-IP rate limit; add Turnstile if spam appears.
+    // A script can fake the Origin header: cap new enquiries per day so a flood cannot fill D1 or spam Telegram.
+    // shortcut: global cap, not per IP; add Turnstile if real visitors start hitting it.
+    const recent = await env.DB.prepare(
+      "SELECT count(*) AS n FROM enquiries WHERE created_at >= datetime('now','-1 day')"
+    ).first();
+    if (recent && recent.n >= DAILY_LIMIT) return json({ error: 'busy' }, 429, allow);
     const r = await env.DB.prepare(
       'INSERT OR IGNORE INTO enquiries (id, name, email, message, lang) VALUES (?, ?, ?, ?, ?)'
     ).bind(e.requestId, e.name, e.email, e.message, e.lang).run();

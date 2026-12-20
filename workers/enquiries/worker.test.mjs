@@ -1,6 +1,6 @@
 // node workers/enquiries/worker.test.mjs
 import assert from 'node:assert/strict';
-import worker, { validate, replyLanguage } from './worker.js';
+import worker, { validate, replyLanguage, DAILY_LIMIT } from './worker.js';
 
 const ok = { name: 'Jana', email: 'jana@firma.cz', message: 'Potřebuji CRM napojení', lang: 'cs', requestId: crypto.randomUUID(), consent: true };
 assert.ok(validate(ok));
@@ -15,10 +15,10 @@ assert.equal(validate({ ...ok, consent: false }), null);
 assert.equal(validate({ ...ok, email: 'bad' }), null);
 assert.equal(validate({ ...ok, message: 'short' }), null);
 
-const rows = new Set(); const sent = [];
+const rows = new Set(); const sent = []; let daily = 0;
 const env = {
   TELEGRAM_TOKEN: 't', TELEGRAM_CHAT_ID: '1',
-  DB: { prepare: () => ({ bind: (id) => ({ run: async () => ({ meta: { changes: rows.has(id) ? 0 : (rows.add(id), 1) } }) }) }) },
+  DB: { prepare: () => ({ first: async () => ({ n: daily }), bind: (id) => ({ run: async () => ({ meta: { changes: rows.has(id) ? 0 : (rows.add(id), 1) } }) }) }) },
 };
 globalThis.fetch = async (u, o) => { sent.push(JSON.parse(o.body).text); return new Response('{}'); };
 const post = (b, origin = 'https://tetianakotolup.com') => worker.fetch(new Request('https://w/api', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(b) }), env);
@@ -35,13 +35,16 @@ assert.equal(sent.length, 1);
 assert.ok(!sent[0].includes(ok.email) && !sent[0].includes(ok.name) && !sent[0].includes(ok.message));
 assert.equal((await post(ok, 'https://evil.example')).status, 403);
 assert.equal((await post({ ...ok, email: 'x' })).status, 400);
+daily = DAILY_LIMIT;
+assert.equal((await post({ ...ok, requestId: crypto.randomUUID() })).status, 429);
+daily = 0;
 console.log('ok');
 
 env.RESEND_API_KEY = 'mock';
 let recipient = 1;
 const prepare = env.DB.prepare;
 env.DB.prepare = sql => sql.startsWith('SELECT')
-  ? { bind: () => ({ first: async () => ({total: 4, recipient}) }) } : prepare();
+  ? { first: async () => ({ n: 0 }), bind: () => ({ first: async () => ({total: 4, recipient}) }) } : prepare();
 const mail = [];
 globalThis.fetch = async (url, opts) => {
   if (!url.includes('resend.com')) return new Response('{}');
