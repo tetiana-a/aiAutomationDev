@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark" data-lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://portfolio-enquiries.kotolup24.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salon AI — n8n Booking Agent for Telegram — Project Details</title>
+<link rel="canonical" href="https://tetianakotolup.com/21.html">
+<meta property="og:title" content="Salon AI — n8n Booking Agent for Telegram — Project Details">
+<meta property="og:description" content="Telegram booking agent for a hair studio built in n8n: AI conversation, price estimate, free slots in Google Calendar, one-tap approval by the stylist and reminders. Prototype by Tetiana Kotolup.">
+<meta property="og:url" content="https://tetianakotolup.com/21.html">
+<meta property="og:image" content="https://tetianakotolup.com/foto.jpeg">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Salon AI — n8n Booking Agent for Telegram — Project Details", "description": "Telegram booking agent for a hair studio built in n8n: AI conversation, price estimate, free slots in Google Calendar, one-tap approval by the stylist and reminders. Prototype by Tetiana Kotolup.", "url": "https://tetianakotolup.com/21.html", "inLanguage": ["cs", "en", "uk", "ru"], "datePublished": "2026", "author": {"@type": "Person", "name": "Tetiana Kotolup", "url": "https://tetianakotolup.com/", "jobTitle": "AI Automation Developer"}}</script>
+<meta name="description" content="Telegram booking agent for a hair studio built in n8n: AI conversation, price estimate, free slots in Google Calendar, one-tap approval by the stylist and reminders. Prototype by Tetiana Kotolup.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   SALON DESIGN SYSTEM
+   Deep plum / rose gold
+════════════════════════════════════════════════════════════════ */
+:root {
+  --tt: all .5s cubic-bezier(.4,0,.2,1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="dark"] {
+  --bg-deep: #210e1d;
+  --bg: #270f22;
+  --bg2: #24131f;
+  --bg3: #2e1928;
+  --surface: rgba(66, 34, 56, 0.55);
+  --surface-hover: rgba(84, 44, 71, 0.7);
+  --glass: rgba(44, 21, 37, 0.5);
+  --glass-border: rgba(227, 154, 166, 0.18);
+  --line: rgba(227, 154, 166, 0.1);
+  --line2: rgba(227, 154, 166, 0.22);
+  --txt: #f8edf0;
+  --txt2: #c4a9b6;
+  --txt3: #a3848f;
+  --accent: #e39aa6;
+  --accent-glow: rgba(227, 154, 166, 0.4);
+  --gold: #e6c08a;
+  --gold-glow: rgba(230, 192, 138, 0.26);
+  --slate: #8a5a86;
+  --gradient-1: #5a2348;
+  --gradient-2: #8c3f68;
+  --gradient-3: #e39aa6;
+}
+
+[data-theme="light"] {
+  --bg-deep: #fbeff1;
+  --bg: #fdf5f6;
+  --bg2: #ffffff;
+  --bg3: #f3dfe4;
+  --surface: rgba(255, 255, 255, 0.8);
+  --surface-hover: rgba(255, 255, 255, 0.95);
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(150, 58, 88, 0.22);
+  --line: rgba(150, 58, 88, 0.1);
+  --line2: rgba(150, 58, 88, 0.22);
+  --txt: #2a1420;
+  --txt2: #5f4351;
+  --txt3: #7d5f6c;
+  --accent: #9c3c5c;
+  --accent-glow: rgba(156, 60, 92, 0.25);
+  --gold: #855420;
+  --gold-glow: rgba(133, 84, 32, 0.2);
+  --slate: #744a70;
+  --gradient-1: #d58aa6;
+  --gradient-2: #e2a3b4;
+  --gradient-3: #e9c39a;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg-deep);
+  color:var(--txt);
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:400;
+  line-height:1.7;
+  font-size:18px;
+  overflow-x:hidden;
+  transition:var(--tt);
+  min-height:100vh;
+}
+::selection{background:var(--gold);color:var(--bg-deep)}
+a{color:inherit;text-decoration:none}
+
+/* ═══════════════════════════════════════════════════════════════
+   BACKGROUND EFFECTS
+════════════════════════════════════════════════════════════════ */
+.grove-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:0.4;animation:blob-float 22s ease-in-out infinite}
+.blob-1{width:620px;height:620px;background:linear-gradient(135deg,var(--gradient-1),var(--gradient-2));top:-220px;left:-120px;animation-delay:0s}
+.blob-2{width:520px;height:520px;background:linear-gradient(135deg,var(--gradient-2),var(--gradient-3));bottom:-160px;right:-120px;animation-delay:-8s}
+.blob-3{width:420px;height:420px;background:linear-gradient(135deg,var(--gold),var(--slate));top:42%;left:52%;animation-delay:-15s}
+@keyframes blob-float{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(30px,-50px) scale(1.05)}50%{transform:translate(-20px,30px) scale(0.95)}75%{transform:translate(40px,20px) scale(1.02)}}
+.dapple{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015' numOctaves='3' seed='9'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeBlend in='SourceGraphic'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23c)'/%3E%3C/svg%3E");opacity:0.035;mix-blend-mode:overlay;animation:dapple-move 32s linear infinite}
+@keyframes dapple-move{0%{transform:translate(0,0)}100%{transform:translate(-50px,-50px)}}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ═══════════════════════════════════════════════════════════════
+   CURSOR
+════════════════════════════════════════════════════════════════ */
+#cursor-dot{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);box-shadow:0 0 20px var(--accent-glow),0 0 40px var(--accent-glow);transition:width .2s,height .2s}
+#cursor-ring{position:fixed;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .3s var(--ease-out-expo),height .3s,border-color .2s;opacity:.4}
+@media(hover:none){#cursor-dot,#cursor-ring{display:none}}
+
+/* ═══════════════════════════════════════════════════════════════
+   LAYOUT
+════════════════════════════════════════════════════════════════ */
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(24px,5vw,60px);position:relative;z-index:1}
+
+/* ═══════════════════════════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════════════════════════════ */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;transition:var(--tt)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 clamp(24px,5vw,60px);display:flex;align-items:center;justify-content:space-between}
+.nav-glass{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:100px;padding:12px 24px;display:flex;align-items:center;gap:24px}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--txt)}
+.nav-link{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);transition:color .2s;position:relative}
+.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width .3s var(--ease-out-expo)}
+.nav-link:hover{color:var(--txt)}
+.nav-link:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.lang-switch{display:flex;background:rgba(0,0,0,.2);border-radius:6px;padding:2px}
+.lang-btn{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt3);background:transparent;border:none;padding:6px 9px;border-radius:4px;cursor:pointer;transition:all .2s}
+.lang-btn.active{background:var(--accent);color:var(--bg-deep);box-shadow:0 0 20px var(--accent-glow)}
+.theme-btn,.audio-btn{width:36px;height:36px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--txt);transition:all .2s}
+.theme-btn:hover,.audio-btn:hover{background:var(--surface-hover);box-shadow:0 0 20px var(--gold-glow)}
+.audio-btn.playing{background:var(--accent);color:var(--bg-deep);box-shadow:0 0 25px var(--accent-glow)}
+.audio-btn.playing svg{animation:pulse 1.4s ease-in-out infinite}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:1.5px;background:var(--txt);transition:all .3s;border-radius:1px}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+@media(max-width:768px){.nav-glass{padding:10px 16px;gap:16px}.nav-link{display:none}.hamburger{display:flex}}
+.mobile-menu{display:none;position:fixed;top:70px;left:16px;right:16px;background:var(--glass);backdrop-filter:blur(30px);border:1px solid var(--glass-border);border-radius:16px;padding:24px;z-index:999;flex-direction:column;gap:16px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt2);padding:12px 0;border-bottom:1px solid var(--line)}
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO
+════════════════════════════════════════════════════════════════ */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 80px}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:100px;padding:8px 16px;margin-bottom:32px;width:fit-content;opacity:0;animation:reveal .8s .2s var(--ease-out-expo) forwards}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent-glow);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.badge-text{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--txt2)}
+.hero-title{font-family:'Instrument Serif',serif;font-size:clamp(40px,7.5vw,84px);font-weight:400;line-height:1.05;letter-spacing:-.03em;color:var(--txt);margin-bottom:24px;opacity:0;animation:reveal .8s .3s var(--ease-out-expo) forwards}
+.hero-title em{font-style:italic;background:linear-gradient(135deg,var(--gold),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-desc{font-size:clamp(16px,2vw,20px);color:var(--txt2);max-width:640px;line-height:1.7;margin-bottom:40px;opacity:0;animation:reveal .8s .4s var(--ease-out-expo) forwards}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;opacity:0;animation:reveal .8s .5s var(--ease-out-expo) forwards}
+.tag{background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--glass-border);padding:10px 18px;border-radius:100px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--txt2);transition:all .2s}
+.tag:hover{background:var(--surface-hover);border-color:var(--gold);color:var(--txt);box-shadow:0 0 20px var(--gold-glow)}
+@keyframes reveal{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════════════════════════════════════════════════════
+   SECTIONS
+════════════════════════════════════════════════════════════════ */
+.sec{padding:100px 0;position:relative}
+.sec-header{margin-bottom:48px}
+.sec-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.sec-eyebrow::before{content:'';width:40px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.sec-title{font-family:'Instrument Serif',serif;font-size:clamp(30px,5vw,50px);font-weight:400;line-height:1.1;letter-spacing:-.02em}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease-out-expo),transform .8s var(--ease-out-expo)}
+.rv.visible{opacity:1;transform:translateY(0)}
+
+/* ═══════════════════════════════════════════════════════════════
+   GLASS CARDS
+════════════════════════════════════════════════════════════════ */
+.glass-card{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:20px;padding:32px;transition:all .3s var(--ease-out-expo);position:relative;overflow:hidden}
+.glass-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent)}
+.glass-card:hover{border-color:rgba(227,154,166,.35);box-shadow:0 20px 60px rgba(0,0,0,.35),0 0 40px var(--gold-glow);transform:translateY(-4px)}
+.links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:32px}
+.link-card{display:flex;align-items:center;gap:20px}
+.link-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--gradient-1),var(--gradient-2));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 24px rgba(61,86,112,.35)}
+.link-icon svg{width:22px;height:22px;color:#fff}
+.link-content{flex:1;min-width:0}
+.link-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);margin-bottom:4px}
+.link-url{font-size:14px;color:var(--txt);word-break:break-all}
+.link-arrow{color:var(--txt3);transition:transform .3s var(--ease-out-expo)}
+.link-card:hover .link-arrow{transform:translateX(6px);color:var(--accent)}
+
+/* ═══════════════════════════════════════════════════════════════
+   CONTENT / TABLE
+════════════════════════════════════════════════════════════════ */
+.text-content p{font-size:17px;color:var(--txt2);line-height:1.85;margin-bottom:1.5em}
+.text-content strong{color:var(--txt);font-weight:500}
+
+.sla-table{width:100%;border-collapse:collapse;margin-top:32px;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:20px;overflow:hidden}
+.sla-table th{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-align:left;padding:18px 24px;border-bottom:1px solid var(--line2)}
+.sla-table td{padding:20px 24px;border-bottom:1px solid var(--line);font-size:15px;color:var(--txt2)}
+.sla-table tr:last-child td{border-bottom:none}
+.sla-table td.pname{color:var(--txt);font-weight:500}
+.sla-table .fast{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-left:8px}
+
+/* Feature grid */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:32px}
+.feat-card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:18px;padding:26px}
+.feat-icon{font-size:22px;margin-bottom:14px}
+.feat-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;color:var(--txt);margin-bottom:8px}
+.feat-desc{font-size:13.5px;color:var(--txt2);line-height:1.6}
+
+.tech-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.tech-pill{display:flex;align-items:center;gap:8px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--glass-border);padding:12px 18px;border-radius:12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--txt2);transition:all .2s}
+.tech-pill:hover{border-color:var(--gold);color:var(--txt);box-shadow:0 0 20px var(--gold-glow)}
+
+/* Workflow blocks (tracks) */
+.workflow-block{margin-top:60px;padding-top:60px;border-top:1px solid var(--line)}
+.workflow-number{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.workflow-number::before{content:'';width:30px;height:1px;background:var(--accent);box-shadow:0 0 10px var(--accent-glow)}
+.workflow-title{font-family:'Instrument Serif',serif;font-size:clamp(22px,4vw,32px);font-weight:400;margin-bottom:16px}
+.workflow-desc{font-size:16px;color:var(--txt2);line-height:1.8;max-width:700px}
+
+/* Flow chips (simple text-based node flow, no diagram) */
+.flow-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.flow-chip{background:rgba(0,0,0,.25);border:1px solid var(--glass-border);padding:8px 14px;border-radius:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--txt2)}
+.flow-chip.trigger{background:var(--accent);color:var(--bg-deep);border-color:transparent;font-weight:600}
+.flow-sep{color:var(--gold);font-size:13px}
+
+/* Escalation levels */
+.lvl-list{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.lvl-row{display:flex;align-items:center;gap:14px;background:rgba(0,0,0,.22);border:1px solid var(--glass-border);border-radius:12px;padding:14px 18px}
+.lvl-badge{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;padding:4px 10px;border-radius:6px;flex-shrink:0}
+.lvl-badge.l0{background:var(--accent);color:var(--bg-deep)}
+.lvl-badge.l1{background:var(--gold);color:var(--bg-deep)}
+.lvl-badge.l2{background:var(--slate);color:#fff}
+.lvl-text{font-size:14px;color:var(--txt2)}
+
+/* Screenshots gallery */
+.screens-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start;gap:20px;margin-top:32px}
+.screenshot-card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:16px;overflow:hidden;transition:all .3s var(--ease-out-expo)}
+.screenshot-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 30px 60px rgba(0,0,0,.4),0 0 50px var(--gold-glow);border-color:var(--gold)}
+.screenshot-img{display:block;width:100%;height:auto;border-bottom:1px solid var(--glass-border);cursor:zoom-in}
+.screenshot-label{padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt3);display:flex;align-items:center;gap:8px;line-height:1.5}
+.screenshot-label::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--accent);box-shadow:0 0 10px var(--accent-glow);flex-shrink:0;margin-top:2px}
+
+.wf-map{margin-top:32px}
+.wf-map:hover{transform:none}
+.wf-scroll{overflow-x:auto}
+@media(max-width:900px){.wf-scroll img{min-width:1180px}}
+[data-theme="light"] :is(.flow-chip:not(.trigger),.lvl-row,.result-box){background:rgba(150,58,88,.06)}
+:is(a,button,[tabindex]):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Results */
+.results-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+@media(max-width:700px){.results-row{grid-template-columns:1fr}}
+.result-box{background:rgba(0,0,0,.22);border:1px solid var(--glass-border);border-radius:14px;padding:24px}
+.result-title{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.result-list{list-style:none}
+.result-list li{font-size:13px;color:var(--txt2);padding:8px 0;padding-left:16px;position:relative}
+.result-list li::before{content:'';position:absolute;left:0;top:14px;width:5px;height:5px;background:var(--accent);border-radius:50%;box-shadow:0 0 8px var(--accent-glow)}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(16,7,14,.94);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:100000;padding:40px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border-radius:12px;border:1px solid var(--glass-border);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+
+/* ═══════════════════════════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════════════════════════════ */
+footer{padding:60px 0;border-top:1px solid var(--line);margin-top:60px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.footer-brand{font-family:'Instrument Serif',serif;font-size:20px}
+.footer-info{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--txt3);text-align:right;line-height:2}
+@media(max-width:600px){.footer-inner{flex-direction:column;align-items:flex-start}.footer-info{text-align:left}}
+
+/* Particles */
+.particles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.particle{position:absolute;width:3px;height:3px;background:var(--gold);border-radius:50%;opacity:.3;animation:float-up 16s linear infinite}
+@keyframes float-up{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:.3}90%{opacity:.3}100%{transform:translateY(-100px) rotate(720deg);opacity:0}}
+
+@media(max-width:600px){.nav-inner{padding:0 10px}.nav-glass{width:100%;justify-content:space-between;padding:8px 12px;gap:8px}.nav-actions{gap:5px}.lang-btn{padding:8px 7px}.sec{padding:64px 0}.sla-table :is(th,td){padding:14px 12px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+
+a,button{cursor:none}
+@media(hover:none){a,button{cursor:auto}}
+</style>
+
+<script defer src="/assets/tk-ga4.js?v=3"></script>
+<link rel="stylesheet" href="/assets/site-rights.css">
+</head>
+
+<body>
+<div class="grove-bg">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="dapple"></div>
+</div>
+
+<div class="particles" id="particles"></div>
+
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-glass">
+      <a href="index.html" class="nav-logo">T. KOTOLUP</a>
+      <a href="index.html" class="nav-link" data-i18n="nav_back">Zpět na portfolio</a>
+
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="cs">CZ</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="uk">UA</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+        </div>
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+        <button class="audio-btn" id="audioBtn" aria-label="Toggle audio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+        </button>
+        <button class="hamburger" id="hamBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" data-i18n="nav_back" onclick="closeMobile()">Zpět na portfolio</a>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      <span class="badge-text" data-i18n="hero_type">💇 n8n · AI rezervace</span>
+    </div>
+
+    <h1 class="hero-title" data-i18n="hero_title">Salon AI — <em>rezervační agent</em></h1>
+
+    <p class="hero-desc" data-i18n="hero_desc">Telegram bot pro vlasové studio, postavený v n8n. Odpovídá klientkám, spočítá orientační cenu, najde volný termín v Google Kalendáři a zapíše ho. Kadeřnice jen klepne na „Potvrdit“ nebo „Odmítnout“.</p>
+
+    <div class="hero-tags">
+      <span class="tag">n8n</span>
+      <span class="tag">Telegram Bot API</span>
+      <span class="tag">OpenAI</span>
+      <span class="tag">AI Agent + Tool</span>
+      <span class="tag">Google Calendar API</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">Human-in-the-loop</span>
+      <span class="tag">2026</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-header">
+        <div class="sec-eyebrow" data-i18n="sec_problem">Proč to vzniklo</div>
+        <h2 class="sec-title" data-i18n="problem_title">Jaké problémy řeší</h2>
+      </div>
+      <div class="text-content">
+        <p data-i18n="context_p1">Kadeřnice pracuje rukama a na zprávy odpovídá až mezi klientkami. Mezitím se opakují stejné otázky: kolik to stojí, kdy máte volno, hodí se to na moje vlasy.</p>
+        <p data-i18n="context_p2"><strong>Cíl:</strong> rutinu převezme bot, ale každou rezervaci potvrzuje člověk.</p>
+      </div>
+      <table class="sla-table">
+        <thead><tr><th data-i18n="th_problem">Problém</th><th data-i18n="th_solution">Jak to řeší workflow</th></tr></thead>
+        <tbody>
+          <tr><td class="pname" data-i18n="q1">Zprávy čekají, když má kadeřnice plné ruce</td><td data-i18n="a1">Bot odpovídá kdykoli a rozumí běžné řeči i překlepům</td></tr>
+          <tr><td class="pname" data-i18n="q2">AI si může vymyslet cenu nebo termín</td><td data-i18n="a2">Ceny a volné termíny počítá kód podle ceníku a kalendáře, AI jen vede rozhovor</td></tr>
+          <tr><td class="pname" data-i18n="q3">Dvě klientky na stejný čas</td><td data-i18n="a3">Před zápisem se kontroluje kalendář, pracovní doba i délka procedury a termín se hned podrží</td></tr>
+          <tr><td class="pname" data-i18n="q4">Poškozené vlasy a rizikové procedury</td><td data-i18n="a4">Bot nic neslibuje: podrží termín a rozhodnutí nechá na kadeřnici</td></tr>
+          <tr><td class="pname" data-i18n="q5">Klientky zapomínají na termín</td><td data-i18n="a5">Připomínka 24 hodin a 2 hodiny předem</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-header">
+        <div class="sec-eyebrow" data-i18n="sec_feat">Funkce</div>
+        <h2 class="sec-title" data-i18n="feat_title">Co agent umí</h2>
+      </div>
+      <div class="feat-grid">
+        <div class="glass-card feat-card">
+          <div class="feat-icon">💬</div>
+          <div class="feat-title" data-i18n="f1_title">Živý rozhovor</div>
+          <div class="feat-desc" data-i18n="f1_desc">Pamatuje si posledních 20 zpráv: proceduru, délku vlasů i den. Neptá se dvakrát.</div>
+        </div>
+        <div class="glass-card feat-card">
+          <div class="feat-icon">💰</div>
+          <div class="feat-title" data-i18n="f2_title">Cena podle vlasů</div>
+          <div class="feat-desc" data-i18n="f2_desc">Orientační cena podle procedury, délky a hustoty vlasů.</div>
+        </div>
+        <div class="glass-card feat-card">
+          <div class="feat-icon">📅</div>
+          <div class="feat-title" data-i18n="f3_title">Google Kalendář</div>
+          <div class="feat-desc" data-i18n="f3_desc">Skutečné volné termíny na 45 dní dopředu, nejdřív za 3 hodiny.</div>
+        </div>
+        <div class="glass-card feat-card">
+          <div class="feat-icon">📷</div>
+          <div class="feat-title" data-i18n="f4_title">Fotka vlasů</div>
+          <div class="feat-desc" data-i18n="f4_desc">Fotku od klientky dostane kadeřnice rovnou do svého kabinetu.</div>
+        </div>
+        <div class="glass-card feat-card">
+          <div class="feat-icon">✅</div>
+          <div class="feat-title" data-i18n="f5_title">Potvrzení jedním klepnutím</div>
+          <div class="feat-desc" data-i18n="f5_desc">Klientka dostane datum, cenu a adresu až po souhlasu kadeřnice.</div>
+        </div>
+        <div class="glass-card feat-card">
+          <div class="feat-icon">🔒</div>
+          <div class="feat-title" data-i18n="f6_title">Oddělený kabinet</div>
+          <div class="feat-desc" data-i18n="f6_desc">Druhý bot jen pro kadeřnici: dnešek, týden a kdo čeká na zálohu. Cizí účet nepustí.</div>
+        </div>
+        <div class="glass-card feat-card">
+          <div class="feat-icon">🧭</div>
+          <div class="feat-title" data-i18n="f7_title">Menu bez AI</div>
+          <div class="feat-desc" data-i18n="f7_desc">Služby, ceny a časté otázky fungují na tlačítkách, bez nákladů na model.</div>
+        </div>
+        <div class="glass-card feat-card">
+          <div class="feat-icon">🛟</div>
+          <div class="feat-title" data-i18n="f8_title">Když něco vypadne</div>
+          <div class="feat-desc" data-i18n="f8_desc">Nejde kalendář nebo AI? Bot nehádá a předá klientku kadeřnici.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-header">
+        <div class="sec-eyebrow" data-i18n="sec_workflow">Architektura</div>
+        <h2 class="sec-title" data-i18n="workflow_title">Jedno workflow, 53 uzlů, 2 boti</h2>
+      </div>
+      <p class="workflow-desc" data-i18n="map_desc">Čtyři vstupy vedou přes jedno nastavení a jeden rozcestník. Každá větev dělá jednu věc.</p>
+      <div class="screenshot-card wf-map">
+        <div class="wf-scroll" tabindex="0"><img src="21.svg" width="2148" height="1240" alt="n8n workflow map: 4 triggers, settings, router and branches" class="screenshot-img" role="button" tabindex="0" onclick="openLightbox(this.src)"></div>
+        <div class="screenshot-label" data-i18n="map_cap">Mapa workflow podle skutečného exportu z n8n. Klepnutím zvětšíte</div>
+      </div>
+      <div class="workflow-block">
+        <div class="workflow-number">💬 <span data-i18n="t1_label">Krok 1 — klientka píše</span></div>
+        <h3 class="workflow-title" data-i18n="t1_title">Rozhovor, cena a volný termín</h3>
+        <p class="workflow-desc" data-i18n="t1_desc">AI vede rozhovor a pro cenu, volné termíny a zápis volá vlastní nástroj „salon“. Ten čte kalendář a pravidla kontroluje v kódu. Nová rezervace se v kalendáři zapíše jako předběžná ⏳.</p>
+        <div class="flow-chips">
+          <div class="flow-chip trigger">💬 Telegram Trigger</div><span class="flow-sep">→</span>
+          <div class="flow-chip">Settings</div><span class="flow-sep">→</span>
+          <div class="flow-chip">Switch</div><span class="flow-sep">→</span>
+          <div class="flow-chip">🧠 AI Agent</div><span class="flow-sep">→</span>
+          <div class="flow-chip">Tool: salon</div><span class="flow-sep">→</span>
+          <div class="flow-chip">📅 Read calendar</div><span class="flow-sep">→</span>
+          <div class="flow-chip">Prices and slots</div><span class="flow-sep">→</span>
+          <div class="flow-chip">⏳ Create hold</div>
+        </div>
+        <div class="screens-grid">
+          <div class="screenshot-card">
+            <img src="211.jpg" width="1000" height="992" alt="Client bot chat in Telegram" class="screenshot-img" loading="lazy" role="button" tabindex="0" onclick="openLightbox(this.src)">
+            <div class="screenshot-label" data-i18n="shot1_cap">Bot pro klientky: termín podržen, pak potvrzen</div>
+          </div>
+          <div class="screenshot-card">
+            <img src="212.jpg" width="1000" height="1040" alt="Stylist cabinet bot in Telegram" class="screenshot-img" loading="lazy" role="button" tabindex="0" onclick="openLightbox(this.src)">
+            <div class="screenshot-label" data-i18n="shot2_cap">Kabinet kadeřnice: tlačítka Potvrdit a Odmítnout</div>
+          </div>
+        </div>
+      </div>
+      <div class="workflow-block">
+        <div class="workflow-number">✅ <span data-i18n="t2_label">Krok 2 — kadeřnice rozhoduje</span></div>
+        <h3 class="workflow-title" data-i18n="t2_title">Potvrdit, nebo odmítnout</h3>
+        <p class="workflow-desc" data-i18n="t2_desc">Do kabinetu přijde souhrn: jméno, procedura, čas, cena a stav vlasů. Po potvrzení se událost změní na ✅ a klientka dostane detaily. Po odmítnutí se termín uvolní a bot nabídne jiný.</p>
+        <div class="flow-chips">
+          <div class="flow-chip trigger">👆 Button tap</div><span class="flow-sep">→</span>
+          <div class="flow-chip">Find booking</div><span class="flow-sep">→</span>
+          <div class="flow-chip">Stylist decision</div><span class="flow-sep">→</span>
+          <div class="flow-chip">📅 Confirm / free the slot</div><span class="flow-sep">→</span>
+          <div class="flow-chip">💬 Message client</div><span class="flow-sep">→</span>
+          <div class="flow-chip">Result to stylist</div>
+        </div>
+        <div class="screens-grid">
+          <div class="screenshot-card">
+            <img src="213.jpg" width="1400" height="722" alt="Confirmed booking in Google Calendar" class="screenshot-img" loading="lazy" role="button" tabindex="0" onclick="openLightbox(this.src)">
+            <div class="screenshot-label" data-i18n="shot3_cap">Google Kalendář: potvrzená rezervace</div>
+          </div>
+          <div class="screenshot-card">
+            <img src="214.jpg" width="1443" height="645" alt="n8n executions list" class="screenshot-img" loading="lazy" role="button" tabindex="0" onclick="openLightbox(this.src)">
+            <div class="screenshot-label" data-i18n="shot4_cap">n8n: seznam spuštění, vše Succeeded</div>
+          </div>
+        </div>
+      </div>
+      <div class="workflow-block">
+        <div class="workflow-number">⏰ <span data-i18n="t3_label">Každou hodinu</span></div>
+        <h3 class="workflow-title" data-i18n="t3_title">Připomínky a zpětná vazba</h3>
+        <p class="workflow-desc" data-i18n="t3_desc">Workflow každou hodinu projde potvrzené rezervace a pozná, komu má napsat.</p>
+        <div class="flow-chips">
+          <div class="flow-chip trigger">⏰ Schedule Trigger</div><span class="flow-sep">→</span>
+          <div class="flow-chip">Nearby bookings</div><span class="flow-sep">→</span>
+          <div class="flow-chip">Who to message</div><span class="flow-sep">→</span>
+          <div class="flow-chip">💬 Reminder / review</div>
+        </div>
+        <div class="lvl-list">
+          <div class="lvl-row"><span class="lvl-badge l0">−24 <span data-i18n="h">h</span></span><span class="lvl-text" data-i18n="lvl0">před termínem: připomínka a prosba o potvrzení</span></div>
+          <div class="lvl-row"><span class="lvl-badge l1">−2 <span data-i18n="h">h</span></span><span class="lvl-text" data-i18n="lvl1">před termínem: krátké „těšíme se na vás“</span></div>
+          <div class="lvl-row"><span class="lvl-badge l2">+24 <span data-i18n="h">h</span></span><span class="lvl-text" data-i18n="lvl2">po proceduře: jak jsou vlasy, jste spokojená?</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-header">
+        <div class="sec-eyebrow" data-i18n="sec_results">Stav projektu</div>
+        <h2 class="sec-title" data-i18n="results_title">Co je ověřené</h2>
+      </div>
+      <div class="results-row">
+        <div class="result-box">
+          <div class="result-title" data-i18n="r1">Živě vyzkoušeno</div>
+          <ul class="result-list">
+            <li data-i18n="r1_1">Dotaz s fotkou předán kadeřnici</li>
+            <li data-i18n="r1_2">Rezervace z chatu až do kalendáře</li>
+            <li data-i18n="r1_3">Potvrzení tlačítkem a zpráva klientce</li>
+            <li data-i18n="r1_4">24. 12. 2026, dva skuteční Telegram boti</li>
+          </ul>
+        </div>
+        <div class="result-box">
+          <div class="result-title" data-i18n="r2">Na testovacích datech</div>
+          <ul class="result-list">
+            <li data-i18n="r2_1">Připomínky a žádost o zpětnou vazbu</li>
+            <li data-i18n="r2_2">Zrušení rezervace klientkou</li>
+            <li data-i18n="r2_3">Výpadek kalendáře a AI</li>
+          </ul>
+        </div>
+        <div class="result-box">
+          <div class="result-title" data-i18n="r3">Poctivě k ukázce</div>
+          <ul class="result-list">
+            <li data-i18n="r3_1">Prototyp s ukázkovými daty a ceníkem</li>
+            <li data-i18n="r3_2">Ukázka na snímcích je v ruštině</li>
+            <li data-i18n="r3_3">Služby, ceny, měna, pracovní doba a časové pásmo jsou v jednom uzlu</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv glass-card" style="padding:40px">
+      <div class="sec-eyebrow" data-i18n="sec_author">Autorka</div>
+      <p class="text-content" style="font-size:17px;color:var(--txt2);line-height:1.85">
+        <span data-i18n="author_p">Workflow navrhla a postavila <strong style="color:var(--txt)">Tetiana Kotolup</strong> — AI Automation Developer &amp; Full-Stack Developer.</span>
+        <a href="index.html" style="color:var(--gold);text-decoration:underline">tetianakotolup.com</a><br>
+        <span data-i18n="cta">Chcete podobného bota pro svůj salon? Napište mi</span>: <a href="https://t.me/tetiana_kotolup" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">@tetiana_kotolup</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">Tetiana Kotolup</div>
+      <div class="footer-info">
+        AI Automation Developer<br>
+        tetiana.kotolup.global@gmail.com · @tetiana_kotolup · 2026
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<audio id="bgMusic" loop><source src="013.mp3" type="audio/mpeg"></audio>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   TRANSLATIONS — CZ / EN / UA / RU
+════════════════════════════════════════════════════════════════ */
+const i18n = {
+  cs: {
+    nav_back:"Zpět na portfolio",
+    hero_type:"💇 n8n · AI rezervace",
+    hero_title:"Salon AI — <em>rezervační agent</em>",
+    hero_desc:"Telegram bot pro vlasové studio, postavený v n8n. Odpovídá klientkám, spočítá orientační cenu, najde volný termín v Google Kalendáři a zapíše ho. Kadeřnice jen klepne na „Potvrdit“ nebo „Odmítnout“.",
+    sec_problem:"Proč to vzniklo",
+    problem_title:"Jaké problémy řeší",
+    context_p1:"Kadeřnice pracuje rukama a na zprávy odpovídá až mezi klientkami. Mezitím se opakují stejné otázky: kolik to stojí, kdy máte volno, hodí se to na moje vlasy.",
+    context_p2:"<strong>Cíl:</strong> rutinu převezme bot, ale každou rezervaci potvrzuje člověk.",
+    th_problem:"Problém",
+    th_solution:"Jak to řeší workflow",
+    q1:"Zprávy čekají, když má kadeřnice plné ruce",
+    a1:"Bot odpovídá kdykoli a rozumí běžné řeči i překlepům",
+    q2:"AI si může vymyslet cenu nebo termín",
+    a2:"Ceny a volné termíny počítá kód podle ceníku a kalendáře, AI jen vede rozhovor",
+    q3:"Dvě klientky na stejný čas",
+    a3:"Před zápisem se kontroluje kalendář, pracovní doba i délka procedury a termín se hned podrží",
+    q4:"Poškozené vlasy a rizikové procedury",
+    a4:"Bot nic neslibuje: podrží termín a rozhodnutí nechá na kadeřnici",
+    q5:"Klientky zapomínají na termín",
+    a5:"Připomínka 24 hodin a 2 hodiny předem",
+    sec_feat:"Funkce",
+    feat_title:"Co agent umí",
+    f1_title:"Živý rozhovor",
+    f1_desc:"Pamatuje si posledních 20 zpráv: proceduru, délku vlasů i den. Neptá se dvakrát.",
+    f2_title:"Cena podle vlasů",
+    f2_desc:"Orientační cena podle procedury, délky a hustoty vlasů.",
+    f3_title:"Google Kalendář",
+    f3_desc:"Skutečné volné termíny na 45 dní dopředu, nejdřív za 3 hodiny.",
+    f4_title:"Fotka vlasů",
+    f4_desc:"Fotku od klientky dostane kadeřnice rovnou do svého kabinetu.",
+    f5_title:"Potvrzení jedním klepnutím",
+    f5_desc:"Klientka dostane datum, cenu a adresu až po souhlasu kadeřnice.",
+    f6_title:"Oddělený kabinet",
+    f6_desc:"Druhý bot jen pro kadeřnici: dnešek, týden a kdo čeká na zálohu. Cizí účet nepustí.",
+    f7_title:"Menu bez AI",
+    f7_desc:"Služby, ceny a časté otázky fungují na tlačítkách, bez nákladů na model.",
+    f8_title:"Když něco vypadne",
+    f8_desc:"Nejde kalendář nebo AI? Bot nehádá a předá klientku kadeřnici.",
+    sec_workflow:"Architektura",
+    workflow_title:"Jedno workflow, 53 uzlů, 2 boti",
+    map_desc:"Čtyři vstupy vedou přes jedno nastavení a jeden rozcestník. Každá větev dělá jednu věc.",
+    map_cap:"Mapa workflow podle skutečného exportu z n8n. Klepnutím zvětšíte",
+    t1_label:"Krok 1 — klientka píše",
+    t1_title:"Rozhovor, cena a volný termín",
+    t1_desc:"AI vede rozhovor a pro cenu, volné termíny a zápis volá vlastní nástroj „salon“. Ten čte kalendář a pravidla kontroluje v kódu. Nová rezervace se v kalendáři zapíše jako předběžná ⏳.",
+    shot1_cap:"Bot pro klientky: termín podržen, pak potvrzen",
+    t2_label:"Krok 2 — kadeřnice rozhoduje",
+    t2_title:"Potvrdit, nebo odmítnout",
+    t2_desc:"Do kabinetu přijde souhrn: jméno, procedura, čas, cena a stav vlasů. Po potvrzení se událost změní na ✅ a klientka dostane detaily. Po odmítnutí se termín uvolní a bot nabídne jiný.",
+    shot2_cap:"Kabinet kadeřnice: tlačítka Potvrdit a Odmítnout",
+    shot3_cap:"Google Kalendář: potvrzená rezervace",
+    t3_label:"Každou hodinu",
+    t3_title:"Připomínky a zpětná vazba",
+    t3_desc:"Workflow každou hodinu projde potvrzené rezervace a pozná, komu má napsat.",
+    lvl0:"před termínem: připomínka a prosba o potvrzení",
+    lvl1:"před termínem: krátké „těšíme se na vás“",
+    lvl2:"po proceduře: jak jsou vlasy, jste spokojená?",
+    h:"h",
+    shot4_cap:"n8n: seznam spuštění, vše Succeeded",
+    sec_results:"Stav projektu",
+    results_title:"Co je ověřené",
+    r1:"Živě vyzkoušeno",
+    r1_1:"Dotaz s fotkou předán kadeřnici",
+    r1_2:"Rezervace z chatu až do kalendáře",
+    r1_3:"Potvrzení tlačítkem a zpráva klientce",
+    r1_4:"24. 12. 2026, dva skuteční Telegram boti",
+    r2:"Na testovacích datech",
+    r2_1:"Připomínky a žádost o zpětnou vazbu",
+    r2_2:"Zrušení rezervace klientkou",
+    r2_3:"Výpadek kalendáře a AI",
+    r3:"Poctivě k ukázce",
+    r3_1:"Prototyp s ukázkovými daty a ceníkem",
+    r3_2:"Ukázka na snímcích je v ruštině",
+    r3_3:"Služby, ceny, měna, pracovní doba a časové pásmo jsou v jednom uzlu",
+    sec_author:"Autorka",
+    author_p:"Workflow navrhla a postavila <strong style=\"color:var(--txt)\">Tetiana Kotolup</strong> — AI Automation Developer &amp; Full-Stack Developer.",
+    cta:"Chcete podobného bota pro svůj salon? Napište mi"
+  },
+  en: {
+    nav_back:"Back to Portfolio",
+    hero_type:"💇 n8n · AI booking",
+    hero_title:"Salon AI — <em>booking agent</em>",
+    hero_desc:"A Telegram bot for a hair studio, built in n8n. It answers clients, estimates the price, finds a free slot in Google Calendar and books it. The stylist just taps “Confirm” or “Decline”.",
+    sec_problem:"Why it exists",
+    problem_title:"What problems it solves",
+    context_p1:"A stylist works with her hands and answers messages only between clients. Meanwhile the same questions keep coming: how much is it, when are you free, will it suit my hair.",
+    context_p2:"<strong>Goal:</strong> the bot takes over the routine, but a person confirms every booking.",
+    th_problem:"Problem",
+    th_solution:"How the workflow solves it",
+    q1:"Messages wait while the stylist is busy",
+    a1:"The bot replies at any hour and understands everyday wording and typos",
+    q2:"AI can make up a price or a time",
+    a2:"Code works out prices and free slots from the price list and calendar; AI only holds the conversation",
+    q3:"Two clients in the same slot",
+    a3:"Calendar, working hours and treatment length are checked before booking, and the slot is held at once",
+    q4:"Damaged hair and risky treatments",
+    a4:"The bot promises nothing: it holds the slot and leaves the decision to the stylist",
+    q5:"Clients forget their appointment",
+    a5:"Reminders 24 hours and 2 hours before",
+    sec_feat:"Features",
+    feat_title:"What the agent can do",
+    f1_title:"Natural conversation",
+    f1_desc:"Remembers the last 20 messages: treatment, hair length, day. It does not ask twice.",
+    f2_title:"Price by hair",
+    f2_desc:"An estimate based on treatment, hair length and density.",
+    f3_title:"Google Calendar",
+    f3_desc:"Real free slots up to 45 days ahead, no sooner than 3 hours from now.",
+    f4_title:"Hair photo",
+    f4_desc:"The client’s photo goes straight to the stylist’s cabinet.",
+    f5_title:"One-tap approval",
+    f5_desc:"The client gets the date, price and address only after the stylist agrees.",
+    f6_title:"Separate cabinet",
+    f6_desc:"A second bot for the stylist only: today, the week and who still owes a deposit. Other accounts are refused.",
+    f7_title:"Menu without AI",
+    f7_desc:"Services, prices and FAQ run on buttons, with no model cost.",
+    f8_title:"When something fails",
+    f8_desc:"Calendar or AI down? The bot does not guess and hands the client to the stylist.",
+    sec_workflow:"Architecture",
+    workflow_title:"One workflow, 53 nodes, 2 bots",
+    map_desc:"Four entry points go through one settings node and one router. Each branch does one job.",
+    map_cap:"Workflow map drawn from the real n8n export. Tap to enlarge",
+    t1_label:"Step 1 — the client writes",
+    t1_title:"Conversation, price and a free slot",
+    t1_desc:"The AI holds the conversation and calls its own “salon” tool for prices, free slots and bookings. The tool reads the calendar and checks the rules in code. A new booking is saved in the calendar as provisional ⏳.",
+    shot1_cap:"Client bot: slot held, then confirmed",
+    t2_label:"Step 2 — the stylist decides",
+    t2_title:"Confirm or decline",
+    t2_desc:"The cabinet receives a summary: name, treatment, time, price and hair condition. On approval the event turns ✅ and the client gets the details. If declined, the slot is freed and the bot offers another time.",
+    shot2_cap:"Stylist’s cabinet: Confirm and Decline buttons",
+    shot3_cap:"Google Calendar: confirmed booking",
+    t3_label:"Every hour",
+    t3_title:"Reminders and feedback",
+    t3_desc:"Every hour the workflow goes through confirmed bookings and works out who to message.",
+    lvl0:"before the visit: a reminder and a request to confirm",
+    lvl1:"before the visit: a short “see you soon”",
+    lvl2:"after the treatment: how is your hair, are you happy?",
+    h:"h",
+    shot4_cap:"n8n: execution list, all Succeeded",
+    sec_results:"Project status",
+    results_title:"What has been verified",
+    r1:"Tested live",
+    r1_1:"Enquiry with a photo passed to the stylist",
+    r1_2:"Booking from chat to calendar",
+    r1_3:"Approval by button and client message",
+    r1_4:"24 Dec 2026, two real Telegram bots",
+    r2:"On test data",
+    r2_1:"Reminders and feedback request",
+    r2_2:"Cancellation by the client",
+    r2_3:"Calendar and AI outage",
+    r3:"Honest notes on the demo",
+    r3_1:"Prototype with sample data and prices",
+    r3_2:"The demo in the screenshots is in Russian",
+    r3_3:"Services, prices, currency, hours and time zone sit in one node",
+    sec_author:"Author",
+    author_p:"Workflow designed and built by <strong style=\"color:var(--txt)\">Tetiana Kotolup</strong> — AI Automation Developer &amp; Full-Stack Developer.",
+    cta:"Want a similar bot for your salon? Write to me"
+  },
+  uk: {
+    nav_back:"Назад до портфоліо",
+    hero_type:"💇 n8n · AI-запис",
+    hero_title:"Salon AI — <em>агент запису</em>",
+    hero_desc:"Telegram-бот для студії волосся, побудований в n8n. Він відповідає клієнткам, рахує орієнтовну ціну, знаходить вільний час у Google Календарі та записує. Майстру лишається натиснути «Підтвердити» або «Відхилити».",
+    sec_problem:"Навіщо це потрібно",
+    problem_title:"Які проблеми вирішує",
+    context_p1:"Майстер працює руками й відповідає на повідомлення лише між клієнтками. А питання ті самі: скільки коштує, коли є час, чи підійде це моєму волоссю.",
+    context_p2:"<strong>Мета:</strong> рутину бере на себе бот, але кожен запис підтверджує людина.",
+    th_problem:"Проблема",
+    th_solution:"Як це вирішує workflow",
+    q1:"Повідомлення чекають, поки майстер зайнята",
+    a1:"Бот відповідає будь-коли, розуміє розмовну мову та помилки",
+    q2:"AI може вигадати ціну або час",
+    a2:"Ціни та вільний час рахує код за прайсом і календарем, AI лише веде розмову",
+    q3:"Дві клієнтки на один час",
+    a3:"Перед записом перевіряються календар, графік і тривалість процедури, а час одразу резервується",
+    q4:"Пошкоджене волосся та ризикові процедури",
+    a4:"Бот нічого не обіцяє: тримає час і залишає рішення майстру",
+    q5:"Клієнтки забувають про запис",
+    a5:"Нагадування за 24 години та за 2 години",
+    sec_feat:"Функції",
+    feat_title:"Що вміє агент",
+    f1_title:"Жива розмова",
+    f1_desc:"Пам’ятає останні 20 повідомлень: процедуру, довжину волосся, день. Не питає двічі.",
+    f2_title:"Ціна за волоссям",
+    f2_desc:"Орієнтовна ціна за процедурою, довжиною та густотою волосся.",
+    f3_title:"Google Календар",
+    f3_desc:"Реальні вільні вікна на 45 днів уперед, не раніше ніж за 3 години.",
+    f4_title:"Фото волосся",
+    f4_desc:"Фото від клієнтки одразу потрапляє в кабінет майстра.",
+    f5_title:"Підтвердження одним дотиком",
+    f5_desc:"Клієнтка отримує дату, ціну й адресу лише після згоди майстра.",
+    f6_title:"Окремий кабінет",
+    f6_desc:"Другий бот лише для майстра: сьогодні, тиждень і хто чекає передоплати. Чужих не пускає.",
+    f7_title:"Меню без AI",
+    f7_desc:"Послуги, ціни та часті питання працюють на кнопках, без витрат на модель.",
+    f8_title:"Якщо щось не працює",
+    f8_desc:"Не працює календар або AI? Бот не вгадує, а передає клієнтку майстру.",
+    sec_workflow:"Архітектура",
+    workflow_title:"Один workflow, 53 вузли, 2 боти",
+    map_desc:"Чотири входи проходять через одні налаштування та один розподільник. Кожна гілка робить одну справу.",
+    map_cap:"Мапа workflow за справжнім експортом із n8n. Торкніться, щоб збільшити",
+    t1_label:"Крок 1 — клієнтка пише",
+    t1_title:"Розмова, ціна та вільний час",
+    t1_desc:"AI веде розмову, а для ціни, вільного часу й запису викликає власний інструмент «salon». Він читає календар і перевіряє правила в коді. Новий запис зберігається в календарі як попередній ⏳.",
+    shot1_cap:"Бот для клієнток: час зарезервовано, потім підтверджено",
+    t2_label:"Крок 2 — майстер вирішує",
+    t2_title:"Підтвердити або відхилити",
+    t2_desc:"У кабінет приходить підсумок: ім’я, процедура, час, ціна та стан волосся. Після підтвердження подія стає ✅, а клієнтка отримує деталі. Після відмови час звільняється, і бот пропонує інший.",
+    shot2_cap:"Кабінет майстра: кнопки «Підтвердити» та «Відхилити»",
+    shot3_cap:"Google Календар: підтверджений запис",
+    t3_label:"Щогодини",
+    t3_title:"Нагадування та відгук",
+    t3_desc:"Щогодини workflow переглядає підтверджені записи й визначає, кому написати.",
+    lvl0:"до візиту: нагадування з проханням підтвердити",
+    lvl1:"до візиту: коротке «чекаємо на вас»",
+    lvl2:"після процедури: як волосся, чи все подобається?",
+    h:"год",
+    shot4_cap:"n8n: список запусків, усі Succeeded",
+    sec_results:"Стан проєкту",
+    results_title:"Що перевірено",
+    r1:"Перевірено наживо",
+    r1_1:"Запит із фото передано майстру",
+    r1_2:"Запис із чату до календаря",
+    r1_3:"Підтвердження кнопкою та повідомлення клієнтці",
+    r1_4:"24.12.2026, два справжні Telegram-боти",
+    r2:"На тестових даних",
+    r2_1:"Нагадування та запит відгуку",
+    r2_2:"Скасування запису клієнткою",
+    r2_3:"Збій календаря та AI",
+    r3:"Чесно про демо",
+    r3_1:"Прототип із тестовими даними та прайсом",
+    r3_2:"Демо на знімках — російською",
+    r3_3:"Послуги, ціни, валюта, графік і часовий пояс — в одному вузлі",
+    sec_author:"Авторка",
+    author_p:"Workflow розробила і побудувала <strong style=\"color:var(--txt)\">Тетяна Котолуп</strong> — AI Automation Developer &amp; Full-Stack Developer.",
+    cta:"Хочете схожого бота для свого салону? Напишіть мені"
+  },
+  ru: {
+    nav_back:"Назад в портфолио",
+    hero_type:"💇 n8n · AI-запись",
+    hero_title:"Salon AI — <em>агент записи</em>",
+    hero_desc:"Telegram-бот для студии волос, построенный в n8n. Он отвечает клиенткам, считает предварительную цену, находит свободное время в Google Календаре и записывает. Мастеру остаётся нажать «Подтвердить» или «Отклонить».",
+    sec_problem:"Зачем это нужно",
+    problem_title:"Какие проблемы решает",
+    context_p1:"Мастер работает руками и отвечает на сообщения только между клиентками. А вопросы одни и те же: сколько стоит, когда есть время, подойдёт ли это моим волосам.",
+    context_p2:"<strong>Цель:</strong> рутину берёт на себя бот, но каждую запись подтверждает человек.",
+    th_problem:"Проблема",
+    th_solution:"Как это решает workflow",
+    q1:"Сообщения ждут, пока мастер занят",
+    a1:"Бот отвечает в любое время, понимает разговорную речь и опечатки",
+    q2:"AI может выдумать цену или время",
+    a2:"Цены и свободное время считает код по прайсу и календарю, AI только ведёт разговор",
+    q3:"Две клиентки на одно время",
+    a3:"Перед записью проверяются календарь, график и длительность процедуры, а время сразу придерживается",
+    q4:"Повреждённые волосы и рискованные процедуры",
+    a4:"Бот ничего не обещает: придерживает время и оставляет решение мастеру",
+    q5:"Клиентки забывают о записи",
+    a5:"Напоминания за 24 часа и за 2 часа",
+    sec_feat:"Функции",
+    feat_title:"Что умеет агент",
+    f1_title:"Живой разговор",
+    f1_desc:"Помнит последние 20 сообщений: процедуру, длину волос, день. Не спрашивает дважды.",
+    f2_title:"Цена по волосам",
+    f2_desc:"Предварительная цена по процедуре, длине и густоте волос.",
+    f3_title:"Google Календарь",
+    f3_desc:"Реальные свободные окна на 45 дней вперёд, не раньше чем через 3 часа.",
+    f4_title:"Фото волос",
+    f4_desc:"Фото от клиентки сразу попадает в кабинет мастера.",
+    f5_title:"Подтверждение одним касанием",
+    f5_desc:"Клиентка получает дату, цену и адрес только после согласия мастера.",
+    f6_title:"Отдельный кабинет",
+    f6_desc:"Второй бот только для мастера: сегодня, неделя и кто ждёт предоплату. Чужих не пускает.",
+    f7_title:"Меню без AI",
+    f7_desc:"Услуги, цены и частые вопросы работают на кнопках, без затрат на модель.",
+    f8_title:"Если что-то не работает",
+    f8_desc:"Не работает календарь или AI? Бот не гадает, а передаёт клиентку мастеру.",
+    sec_workflow:"Архитектура",
+    workflow_title:"Один workflow, 53 узла, 2 бота",
+    map_desc:"Четыре входа проходят через одни настройки и один распределитель. Каждая ветка делает одно дело.",
+    map_cap:"Карта workflow по реальному экспорту из n8n. Нажмите, чтобы увеличить",
+    t1_label:"Шаг 1 — клиентка пишет",
+    t1_title:"Разговор, цена и свободное время",
+    t1_desc:"AI ведёт разговор, а для цены, свободного времени и записи вызывает собственный инструмент «salon». Он читает календарь и проверяет правила в коде. Новая запись сохраняется в календаре как предварительная ⏳.",
+    shot1_cap:"Бот для клиенток: время придержано, потом подтверждено",
+    t2_label:"Шаг 2 — мастер решает",
+    t2_title:"Подтвердить или отклонить",
+    t2_desc:"В кабинет приходит сводка: имя, процедура, время, цена и состояние волос. После подтверждения событие становится ✅, а клиентка получает детали. После отказа время освобождается, и бот предлагает другое.",
+    shot2_cap:"Кабинет мастера: кнопки «Подтвердить» и «Отклонить»",
+    shot3_cap:"Google Календарь: подтверждённая запись",
+    t3_label:"Каждый час",
+    t3_title:"Напоминания и отзыв",
+    t3_desc:"Каждый час workflow просматривает подтверждённые записи и определяет, кому написать.",
+    lvl0:"до визита: напоминание с просьбой подтвердить",
+    lvl1:"до визита: короткое «ждём вас»",
+    lvl2:"после процедуры: как волосы, всё ли нравится?",
+    h:"ч",
+    shot4_cap:"n8n: список запусков, все Succeeded",
+    sec_results:"Статус проекта",
+    results_title:"Что проверено",
+    r1:"Проверено вживую",
+    r1_1:"Запрос с фото передан мастеру",
+    r1_2:"Запись из чата до календаря",
+    r1_3:"Подтверждение кнопкой и сообщение клиентке",
+    r1_4:"24.12.2026, два настоящих Telegram-бота",
+    r2:"На тестовых данных",
+    r2_1:"Напоминания и запрос отзыва",
+    r2_2:"Отмена записи клиенткой",
+    r2_3:"Сбой календаря и AI",
+    r3:"Честно о демо",
+    r3_1:"Прототип с тестовыми данными и прайсом",
+    r3_2:"Демо на снимках на русском языке",
+    r3_3:"Услуги, цены, валюта, график и часовой пояс — в одном узле",
+    sec_author:"Автор",
+    author_p:"Workflow разработала и построила <strong style=\"color:var(--txt)\">Татьяна Котолуп</strong> — AI Automation Developer &amp; Full-Stack Developer.",
+    cta:"Хотите похожего бота для своего салона? Напишите мне"
+  }
+};
+
+let currentLang = 'cs';
+
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click', () => {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('salonai-theme', next);
+});
+
+const audioBtn = document.getElementById('audioBtn');
+const bgMusic = document.getElementById('bgMusic');
+let isPlaying = false;
+audioBtn.addEventListener('click', () => {
+  if (isPlaying) {
+    bgMusic.pause();
+    audioBtn.classList.remove('playing');
+  } else {
+    bgMusic.play().catch(()=>{});
+    audioBtn.classList.add('playing');
+  }
+  isPlaying = !isPlaying;
+});
+
+const hamBtn = document.getElementById('hamBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+hamBtn.addEventListener('click', () => {
+  hamBtn.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+function closeMobile(){ hamBtn.classList.remove('open'); mobileMenu.classList.remove('open'); }
+
+function applyLang(lang) {
+  currentLang = lang;
+  const t = i18n[lang];
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.setAttribute('lang', lang);
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+
+  document.querySelectorAll('[data-lang]').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+
+  localStorage.setItem('salonai-lang', lang);
+}
+
+document.querySelectorAll('[data-lang]').forEach(b => {
+  b.addEventListener('click', () => applyLang(b.getAttribute('data-lang')));
+});
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.rv').forEach(el => revealObserver.observe(el));
+
+function openLightbox(src){
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+/* Phones: start the wide map at the branches, not at the empty left side */
+const wf = document.querySelector('.wf-scroll');
+wf.scrollLeft = 330;
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'Enter' && e.target.matches('.screenshot-img')) openLightbox(e.target.src);
+});
+
+/* Cursor */
+(function(){
+  if (!window.matchMedia('(hover:hover)').matches) return;
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    dot.style.left=mx+'px'; dot.style.top=my+'px';
+  }, {passive:true});
+  function animate(){
+    rx += (mx-rx)*0.15; ry += (my-ry)*0.15;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(animate);
+  }
+  animate();
+  document.querySelectorAll('a, button, .glass-card, .tech-pill, .tag, .screenshot-img').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.width='60px'; ring.style.height='60px'; ring.style.borderColor='var(--gold)'; });
+    el.addEventListener('mouseleave', () => { ring.style.width='40px'; ring.style.height='40px'; ring.style.borderColor='var(--gold)'; });
+  });
+})();
+
+/* Particles */
+(function(){
+  const container = document.getElementById('particles');
+  for (let i=0;i<15;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.animationDelay=Math.random()*15+'s';
+    p.style.animationDuration=(10+Math.random()*10)+'s';
+    container.appendChild(p);
+  }
+})();
+
+const savedTheme = localStorage.getItem('salonai-theme') || 'dark';
+const savedLang = localStorage.getItem('salonai-lang') || 'cs';
+document.documentElement.setAttribute('data-theme', savedTheme);
+applyLang(i18n[savedLang] ? savedLang : 'cs');
+</script>
+<div class="tk-rights"><span>© 2026 Tetiana Kotolup</span><a href="/legal/cs/#privacy">Soukromí</a><a href="/legal/cs/#cookies">Cookies</a><a href="/legal/cs/#terms">Podmínky použití</a></div>
+</body>
+</html>

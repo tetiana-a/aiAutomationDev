@@ -28,6 +28,7 @@ Profiles: [LinkedIn](https://www.linkedin.com/in/tetiana-kotolup/) · [GitHub](h
 
 ## Other projects
 
+- [Salon AI — n8n booking agent](https://tetianakotolup.com/21.html): two Telegram bots for a hair studio — AI conversation, price and slot checks in code, Google Calendar, one-tap approval by the stylist, reminders; prototype with sample data
 - [GrowthLab AI](https://tetianakotolup.com/15.html)
 - [LegisFlow](https://tetianakotolup.com/14.html): AI contract and HR document review that cites the Czech Labour Code and GDPR (RAG, hybrid search, live demo)
 - [AI CRM](https://tetianakotolup.com/13.html)
