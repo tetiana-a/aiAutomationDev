@@ -226,7 +226,6 @@
 #proj-grid .web-card[data-proj="legisflow"] { --tint: #a78bfa; }
 #proj-grid .web-card[data-proj="tradingjournal"] { --tint: #f0b45f; --delay: 90ms; --shine: 1.1s; }
 #proj-grid .web-card[data-proj="realitka"] { --tint: #5baa82; --delay: 180ms; --shine: 1.9s; }
-#proj-grid .web-card[data-proj="aicrm"] { --tint: #67c5e8; --delay: 270ms; --shine: 2.7s; }
 #proj-grid .web-shot { grid-row: 1/4; align-self: start; width: 100%; aspect-ratio: 16/10; border-radius: 14px; }
 #proj-grid .web-shot img { max-width: none; object-position: 0 0; }
 #proj-grid .web-txt { display: contents; }
@@ -240,6 +239,12 @@
   #proj-grid .web-card { grid-template-rows: auto 1fr auto auto; }
   #proj-grid .web-shot { grid-row: 1/3; }
   #proj-grid .web-txt p { grid-column: 1/-1; }
+}
+/* An odd last card fills the row instead of leaving a hole. */
+@media (min-width: 740px) {
+  #proj-grid .web-card:last-child:nth-child(odd) { grid-column: 1/-1; grid-template-columns: 19% minmax(0,1fr); grid-template-rows: auto auto 1fr auto; }
+  #proj-grid .web-card:last-child:nth-child(odd) .web-shot { grid-row: 1/5; }
+  #proj-grid .web-card:last-child:nth-child(odd) :is(p,.p-actions) { grid-column: 2; }
 }
 @media (max-width: 739px) { #proj-grid { grid-template-columns: minmax(0,1fr); } }
 @media (max-width: 480px) { #proj-grid .p-actions { gap: 6px; } #proj-grid .p-btn { padding: 6px 7px; font-size: 12px; } }
