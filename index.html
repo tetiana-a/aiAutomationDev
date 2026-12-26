@@ -188,7 +188,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;o
 .lang-btn{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--txt3);background:none;border:none;cursor:pointer;padding:6px 8px;border-radius:3px;transition:background .2s,color .2s;display:flex;align-items:center;justify-content:center;line-height:1}
 .lang-btn[href]{text-decoration:none}
 .project-case-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-.project-case-links a{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:100px;background:color-mix(in srgb,var(--txt) 8%,transparent);color:var(--txt);font-size:13px;text-decoration:none;transition:background .25s}
+.project-case-links a{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:100px;background:color-mix(in srgb,var(--txt) 3%,transparent);color:var(--txt);font-size:13px;text-decoration:none;transition:background .25s}
 .project-case-links a:hover{background:color-mix(in srgb,var(--txt) 16%,transparent)}
 .lang-btn.active{background:var(--txt);color:var(--bg)}
 .theme-tog{width:42px;height:22px;background:var(--bg3);border:1px solid var(--line2);border-radius:11px;cursor:pointer;position:relative;flex-shrink:0;transition:var(--tt)}
@@ -531,7 +531,7 @@ body{font-size:16px;letter-spacing:.005em}
   background:linear-gradient(145deg,color-mix(in srgb,var(--txt) 7%,transparent),color-mix(in srgb,var(--txt) 2%,transparent));
   border:1px solid color-mix(in srgb,var(--txt) 14%,transparent);
   box-shadow:inset 0 1px 0 color-mix(in srgb,var(--txt) 10%,transparent),0 18px 40px -28px rgba(0,0,0,.6);
-  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-radius:14px;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:14px;
   transition:border-color .35s,transform .35s}
 .a-cell:hover,.p-card:hover,.c-card:hover,.value-card:hover,.faq-item:hover{border-color:color-mix(in srgb,var(--txt) 28%,transparent)}
 .case-box .c-blk{border-radius:10px}
@@ -544,14 +544,14 @@ body{font-size:16px;letter-spacing:.005em}
 .job-list li,.c-list li,.app-item{display:block;position:relative;padding-left:18px}
 .job-list li::before,.c-list li::before,.app-item::before{position:absolute;left:0;top:.15em;margin:0}
 
-/* ===== borderless glass: 90% / 95% transparent ===== */
+/* ===== borderless glass: 97% / 98% transparent ===== */
 .a-cell,.job-item,.p-card,.c-card,.value-card,.faq-item,.mini-item,.case-box,.status-note,.folder-hdr,#certFolder,#prodFolder,.sk-row{
-  background:color-mix(in srgb,var(--txt) 10%,transparent)!important;border:0!important;box-shadow:none!important;outline:0}
+  background:color-mix(in srgb,var(--txt) 3%,transparent)!important;border:0!important;box-shadow:none!important;outline:0}
 .edu-box,.license-box,.c-blk,.case-box .c-blk,.case-hdr,.pat-head{
-  background:color-mix(in srgb,var(--txt) 5%,transparent)!important;border:0!important;box-shadow:none!important}
+  background:color-mix(in srgb,var(--txt) 2%,transparent)!important;border:0!important;box-shadow:none!important}
 .about-grid,.proj-grid,.case-box,.case-box *{border-color:transparent!important}
 .job-item,.faq-item,.mini-item{margin-bottom:10px}
-.a-cell:hover,.p-card:hover,.c-card:hover,.value-card:hover,.faq-item:hover,.job-item:hover{background:color-mix(in srgb,var(--txt) 13%,transparent)!important}
+.a-cell:hover,.p-card:hover,.c-card:hover,.value-card:hover,.faq-item:hover,.job-item:hover{background:color-mix(in srgb,var(--txt) 6%,transparent)!important}
 /* ===== eyebrow pill: slow colour drift at 85% transparency ===== */
 @property --hue{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes eyeHue{to{--hue:360deg}}
@@ -586,12 +586,16 @@ body{font-size:16px;letter-spacing:.005em}
 #contact .c-item{min-width:0}
 #contact .c-item span,#contact .c-item{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:380px){#contact .contact-list{grid-template-columns:1fr}}
+.proj-folder.proj-folder,#prodFolder,#certFolder{margin-top:12px;overflow:hidden;border-radius:24px;background:color-mix(in srgb,var(--txt) 3%,transparent)!important;border:1px solid color-mix(in srgb,var(--txt) 13%,transparent)!important;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.proj-folder .folder-header:hover,.proj-folder .mini-row:hover{background:color-mix(in srgb,var(--txt) 4%,transparent)}
+.proj-folder .folder-sub{color:var(--txt2)}
+.a-cell .edu-box,.a-cell .license-box{-webkit-backdrop-filter:none;backdrop-filter:none}
 </style>
 
 <link rel="stylesheet" href="/assets/portfolio-print.css" media="print">
 <script defer src="/assets/tk-ga4.js?v=3"></script>
 <link rel="stylesheet" href="/assets/site-rights.css">
-<link rel="stylesheet" href="/assets/websites.css?v=4">
+<link rel="stylesheet" href="/assets/websites.css?v=5">
 <script src="/assets/websites.js?v=2" defer></script>
 </head>
 <body class="portfolio-home">
