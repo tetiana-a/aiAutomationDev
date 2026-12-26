@@ -500,14 +500,13 @@ body{font-size:16px;letter-spacing:.005em}
     footer .ft-info {flex:none;width:100%}
   }
 }
-.p-card{display:flex;flex-direction:column;padding:18px 18px 20px}.p-card .p-actions{margin-top:auto;padding-top:14px}.p-thumb{display:block;width:calc(100% + 36px);margin:-18px -18px 14px;aspect-ratio:16/7;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);transition:transform .5s}.p-card:hover .p-thumb{transform:scale(1.03)}.p-card .p-desc{font-size:13.5px;line-height:1.55;margin-bottom:12px}
 </style>
 
 <link rel="stylesheet" href="/assets/portfolio-print.css" media="print">
 <script defer src="/assets/tk-ga4.js?v=3"></script>
 <link rel="stylesheet" href="/assets/site-rights.css">
-<link rel="stylesheet" href="/assets/websites.css?v=2">
-<script src="/assets/websites.js?v=1" defer></script>
+<link rel="stylesheet" href="/assets/websites.css?v=3">
+<script src="/assets/websites.js?v=2" defer></script>
 </head>
 <body class="portfolio-home">
 <div class="scroll-bar"></div>
@@ -2660,12 +2659,13 @@ function applyLang(lang){
   };
   flagship.forEach((p,i)=>{
     const el=document.createElement('div');
-    el.className=`p-card rv rv-d${(i%4)+1}`;
+    el.className='web-card';
+    el.dataset.proj=p.id;
     const acts=`<div class="p-actions"><button class="p-btn accent" onclick="openProject('${p.id}')">${t.btn_details}</button>${linkBtns(p)}</div>`;
-    const badge=`<span style="font-family:'JetBrains Mono',monospace;font-size:8px;background:var(--txt);color:var(--bg);padding:2px 7px;border-radius:2px;margin-left:8px;">${p.year} · ${t.badge_case||'Case study'}</span>`;
-    el.innerHTML=`${p.img?`<img class="p-thumb" src="${p.img}" alt="" loading="lazy" decoding="async">`:''}<div class="p-idx">${String(i+1).padStart(2,'0')}/0${flagship.length}${badge}</div><div class="p-ttl">${p.title}</div><div class="p-desc">${p.short||p.desc}</div><div class="p-tags">${p.tags.slice(0,4).map(tag=>`<span class="p-tag">${tag}</span>`).join('')}</div>${acts}`;
+    el.innerHTML=`<a class="web-shot" href="${projectMap[p.id]}" target="_blank" rel="noopener" aria-label="${p.title}"><img src="${p.img}" alt="" loading="lazy" decoding="async"></a><div class="web-txt"><h3>${p.title}</h3><div class="web-url">${p.tags.slice(0,4).join(' · ')}</div><p>${p.short}</p>${acts}</div>`;
     grid.appendChild(el);
   });
+  window.initWebCards?.();
   const miniRow=(p,idx)=>`<div class="mini-row"><div class="mini-idx">${idx}</div><div class="mini-main"><div class="mini-title">${p.title}</div><div class="mini-desc">${p.desc}</div><div class="mini-tags">${p.tags.map(tag=>`<span class="mini-tag">${tag}</span>`).join('')}</div></div><button class="mini-btn" onclick="openProject('${p.id}')">${t.btn_details}</button></div>`;
   document.getElementById('prodFolderList').innerHTML=products.map((p,i)=>miniRow(p,String(i+1).padStart(2,'0'))).join('');
   const patHead=lbl=>`<div class="pat-head">${lbl}</div>`;

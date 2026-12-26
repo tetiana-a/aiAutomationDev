@@ -1,6 +1,7 @@
 // Reveal each card once. Content remains visible even without JS.
-(() => {
-  const cards = document.querySelectorAll('#websites .web-card');
+// Project cards are redrawn on language change, so index.html calls this again.
+(window.initWebCards = () => {
+  const cards = document.querySelectorAll('.web-card:not([data-ready])');
   if (!cards.length) return;
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const pointer = matchMedia('(any-hover: hover) and (any-pointer: fine)');
@@ -16,6 +17,7 @@
   }
 
   for (const card of cards) {
+    card.dataset.ready = '';
     let frame = 0;
     const reset = () => {
       cancelAnimationFrame(frame);
