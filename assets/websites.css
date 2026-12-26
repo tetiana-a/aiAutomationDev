@@ -21,3 +21,4 @@
 .case-shot img{display:block;width:100%;height:auto}
 .case-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:2rem}
 @media(max-width:800px){.web-grid,.web-card.wide{grid-template-columns:minmax(0,1fr)}.web-card.wide .web-shot{aspect-ratio:16/9;min-height:0}.web-txt,.web-card.wide .web-txt{padding:22px 20px 24px}}
+.case-more a{color:inherit;text-decoration:underline;text-underline-offset:4px}
