@@ -24,7 +24,15 @@ Profiles: [LinkedIn](https://www.linkedin.com/in/tetiana-kotolup/) · [GitHub](h
 - [AI Trading Journal](https://tetianakotolup.com/19.html): personal trading workspace with a TradingView-style Pro Terminal on live Binance data, AI market forecast (technical summary + Claude analysis with live news), futures positioning, Polymarket macro odds, a forecast accuracy log, a gold and metals desk, strategy desk, pre-trade risk sizing, performance dashboard, MT5 import and server-side AI reviews; vanilla JavaScript and Supabase
 - [AURELIUS — Universal AI Search Agent](https://tetianakotolup.com/18.html): demo of an AI research agent — one query to sources, evidence checks, deduplication, CSV/XLSX/PDF/JSON export, Telegram delivery; Next.js, TypeScript
 - [RealityPraha — AI ticket routing & SLA agent](https://tetianakotolup.com/17.html): classifies client e-mails for a real-estate office, assigns an owner, calculates SLA deadlines and escalates; n8n + OpenAI
-- [Apulia Olive Oil CZ](https://tetianakotolup.com/16.html): multilingual e-shop — product data, payment gateway, Google Ads, GDPR Consent Mode v2
+
+## Websites
+
+- [Pramen](https://tetiana-a.github.io/pramen-ai-salon/): A demo website for hair salons with an AI receptionist: playable booking, moving photos, clear pricing. Four languages, dark and light theme.
+  - Case study: [English](https://tetianakotolup.com/cases/pramen/), [čeština](https://tetianakotolup.com/cs/pripadove-studie/pramen/), [українська](https://tetianakotolup.com/uk/keisy/pramen/), [русский](https://tetianakotolup.com/ru/keisy/pramen/)
+- [VIA BASILICATA](https://viabasilicata.com/): A B2B catalogue of food and wine producers from southern Italy and Moravia. Over 30 products, search and filters, seven languages.
+  - Case study: [English](https://tetianakotolup.com/cases/via-basilicata/), [čeština](https://tetianakotolup.com/cs/pripadove-studie/via-basilicata/), [українська](https://tetianakotolup.com/uk/keisy/via-basilicata/), [русский](https://tetianakotolup.com/ru/keisy/via-basilicata/)
+- [Apulia Olive Oil CZ](https://apuliaoliveoil.cz/): An online shop with olive oil from Apulia for the Czech market. Cart, eight languages, Google and Meta advertising with cookie consent.
+  - Case study: [English](https://tetianakotolup.com/cases/apulia-olive-oil/), [čeština](https://tetianakotolup.com/cs/pripadove-studie/apulia-olive-oil/), [українська](https://tetianakotolup.com/uk/keisy/apulia-olive-oil/), [русский](https://tetianakotolup.com/ru/keisy/apulia-olive-oil/)
 
 ## Other projects
 

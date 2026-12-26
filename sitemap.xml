@@ -8,7 +8,7 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/"/>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -19,7 +19,7 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/"/>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://tetianakotolup.com/uk/</loc>
@@ -28,7 +28,7 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/"/>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://tetianakotolup.com/ru/</loc>
@@ -37,7 +37,7 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/"/>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://tetianakotolup.com/15.html</loc>
@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://tetianakotolup.com/16.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -172,7 +172,7 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/posluhy/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/uslugi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/services/"/>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://tetianakotolup.com/services/</loc>
@@ -181,7 +181,7 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/posluhy/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/uslugi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/services/"/>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://tetianakotolup.com/uk/posluhy/</loc>
@@ -190,7 +190,7 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/posluhy/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/uslugi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/services/"/>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://tetianakotolup.com/ru/uslugi/</loc>
@@ -199,7 +199,7 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/posluhy/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/uslugi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/services/"/>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://tetianakotolup.com/cases/realitypraha/</loc>
@@ -452,5 +452,113 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/keisy/salon-ai/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/cases/salon-ai/"/>
     <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/cases/pramen/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/cases/pramen/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/pripadove-studie/pramen/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/keisy/pramen/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/keisy/pramen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/cases/pramen/"/>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/cs/pripadove-studie/pramen/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/cases/pramen/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/pripadove-studie/pramen/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/keisy/pramen/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/keisy/pramen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/cases/pramen/"/>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/uk/keisy/pramen/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/cases/pramen/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/pripadove-studie/pramen/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/keisy/pramen/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/keisy/pramen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/cases/pramen/"/>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/ru/keisy/pramen/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/cases/pramen/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/pripadove-studie/pramen/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/keisy/pramen/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/keisy/pramen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/cases/pramen/"/>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/cases/via-basilicata/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/cases/via-basilicata/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/pripadove-studie/via-basilicata/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/keisy/via-basilicata/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/keisy/via-basilicata/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/cases/via-basilicata/"/>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/cs/pripadove-studie/via-basilicata/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/cases/via-basilicata/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/pripadove-studie/via-basilicata/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/keisy/via-basilicata/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/keisy/via-basilicata/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/cases/via-basilicata/"/>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/uk/keisy/via-basilicata/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/cases/via-basilicata/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/pripadove-studie/via-basilicata/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/keisy/via-basilicata/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/keisy/via-basilicata/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/cases/via-basilicata/"/>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/ru/keisy/via-basilicata/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/cases/via-basilicata/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/pripadove-studie/via-basilicata/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/keisy/via-basilicata/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/keisy/via-basilicata/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/cases/via-basilicata/"/>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/cases/apulia-olive-oil/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/cases/apulia-olive-oil/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/pripadove-studie/apulia-olive-oil/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/keisy/apulia-olive-oil/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/keisy/apulia-olive-oil/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/cases/apulia-olive-oil/"/>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/cs/pripadove-studie/apulia-olive-oil/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/cases/apulia-olive-oil/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/pripadove-studie/apulia-olive-oil/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/keisy/apulia-olive-oil/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/keisy/apulia-olive-oil/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/cases/apulia-olive-oil/"/>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/uk/keisy/apulia-olive-oil/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/cases/apulia-olive-oil/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/pripadove-studie/apulia-olive-oil/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/keisy/apulia-olive-oil/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/keisy/apulia-olive-oil/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/cases/apulia-olive-oil/"/>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://tetianakotolup.com/ru/keisy/apulia-olive-oil/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tetianakotolup.com/cases/apulia-olive-oil/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tetianakotolup.com/cs/pripadove-studie/apulia-olive-oil/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tetianakotolup.com/uk/keisy/apulia-olive-oil/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tetianakotolup.com/ru/keisy/apulia-olive-oil/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tetianakotolup.com/cases/apulia-olive-oil/"/>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>
