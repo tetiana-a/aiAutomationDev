@@ -14,6 +14,13 @@ Profiles: [LinkedIn](https://www.linkedin.com/in/tetiana-kotolup/) · [GitHub](h
 - [Послуги (українська)](https://tetianakotolup.com/uk/posluhy/): AI-автоматизація, n8n, інтеграція CRM для бізнесу в Європі та світі
 - [Услуги (русский)](https://tetianakotolup.com/ru/uslugi/): AI-автоматизация, n8n, интеграция CRM для бизнеса в Европе и мире
 
+## Service examples and pilot scope
+
+- n8n workflows · [English](https://tetianakotolup.com/services/n8n-workflows/) · [Čeština](https://tetianakotolup.com/cs/sluzby/automatizace-procesu-n8n/) · [Deutsch](https://tetianakotolup.com/de/leistungen/n8n-workflows/)
+- CRM automation · [English](https://tetianakotolup.com/services/crm-automation/) · [Čeština](https://tetianakotolup.com/cs/sluzby/automatizace-crm/) · [Deutsch](https://tetianakotolup.com/de/leistungen/crm-automatisierung/)
+- AI agents · [English](https://tetianakotolup.com/services/ai-agent-development/) · [Čeština](https://tetianakotolup.com/cs/sluzby/vyvoj-ai-agentu/) · [Deutsch](https://tetianakotolup.com/de/leistungen/ki-agenten-terminbuchung/)
+- Voice assistants · [English](https://tetianakotolup.com/services/ai-voice-agent/) · [Čeština](https://tetianakotolup.com/cs/sluzby/ai-hlasovy-asistent/) · [Deutsch](https://tetianakotolup.com/de/leistungen/ki-telefonassistent/)
+
 ## Main page
 
 - [Portfolio](https://tetianakotolup.com/): experience, skills, certificates, all projects and FAQ in five languages (CZ, EN, UA, RU, IT)

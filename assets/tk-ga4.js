@@ -2,6 +2,7 @@
   'use strict';
   const id = 'G-KY1MXCHP4R', key = 'tk.ga4.v3';
   const copy = {
+    de: ['Analyse-Einstellungen','Darf Google Analytics mit Cookies Besuche, Seitenaufrufe und Klicks auf Leistungen, Projekte und Kontaktlinks messen? Die Einwilligung ist freiwillig und kann hier jederzeit geändert werden.','Zulassen','Ablehnen','Datenschutz (EN)'],
     en: ['Analytics settings','May Google Analytics use cookies to measure visits, page views and clicks on services, projects and contact links? Optional. Change your choice here anytime.','Allow','Decline','Privacy'],
     cs: ['Nastavení analytiky','Může Google Analytics používat cookies k měření návštěv, zobrazení stránek a kliknutí na služby, projekty a kontakty? Volbu můžete kdykoli změnit.','Povolit','Odmítnout','Soukromí'],
     uk: ['Налаштування аналітики','Дозволити Google Analytics використовувати файли cookie для підрахунку відвідувань, переглядів і кліків на послуги, проєкти та контакти? Вибір можна змінити будь-коли.','Дозволити','Відхилити','Конфіденційність'],
@@ -59,6 +60,7 @@
       const same = u.origin === location.origin;
       const service = /^\/(services|cs\/sluzby|uk\/posluhy|ru\/uslugi)\/$/;
       const project = /^\/(cases|cs\/pripadove-studie|uk\/keisy|ru\/keisy)\/[a-z0-9-]+\/$/;
+      const offer = /^\/(?:services|cs\/sluzby|de\/leistungen)\/[a-z0-9-]+\/$/;
       const channel = u.protocol === 'mailto:' ? 'email' :
         u.hostname === 'mail.google.com' ? 'gmail' :
         u.hostname === 'wa.me' && u.pathname === '/420608317700' ? 'whatsapp' :
@@ -68,12 +70,12 @@
       else if (!same || link.hasAttribute('hreflang')) return;
       else if (u.hash === '#contact') action = 'contact_open';
       else if (u.pathname === location.pathname) return;
-      else if (service.test(u.pathname)) action = 'services_click';
+      else if (service.test(u.pathname) || offer.test(u.pathname)) action = 'services_click';
       else if (project.test(u.pathname)) action = 'case_click';
       else return;
       gtag('event', action, {
         page_language: lang,
-        source_section: project.test(location.pathname) ? 'case' : service.test(location.pathname) ? 'services' : 'portfolio',
+        source_section: project.test(location.pathname) ? 'case' : (service.test(location.pathname) || offer.test(location.pathname)) ? 'services' : 'portfolio',
         ...(channel ? {contact_method: channel} : {}),
         ...(action === 'case_click' ? {case_name: u.pathname.split('/').at(-2)} : {})
       });

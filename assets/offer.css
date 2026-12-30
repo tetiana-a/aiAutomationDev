@@ -1,0 +1,94 @@
+:root{color-scheme:dark;--bg:#0b0c0e;--ink:#f7f6f1;--quiet:#bcbdc3;--line:#333539;--sheet:#15171a;--tag:#83e5c4;--accent:#f6bf66;--wash:#112923;--button:#e7fcf4;--btntext:#10201c;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--display:Georgia,'Times New Roman',serif}
+[data-theme=light]{color-scheme:light;--bg:#f9f8f3;--ink:#19231f;--quiet:#465852;--line:#ced9d3;--sheet:#fff;--tag:#066451;--accent:#895300;--wash:#e0f2e9;--button:#13473c;--btntext:#fff}
+*{box-sizing:border-box}
+body{overflow-wrap:break-word;margin:0;color:var(--ink);background:var(--bg);font:17px/1.6 'Segoe UI',Arial,'Liberation Sans',sans-serif}
+html{scroll-padding-top:2rem}
+a{color:inherit;text-underline-offset:.25em;text-decoration-color:var(--quiet)}
+a:hover,summary:hover{color:var(--tag)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.frame{width:91%;max-width:1120px;margin:auto}
+.top,.row,.langs,.switch,.jump,.head,.follow,.bar{display:flex;align-items:center;flex-wrap:wrap}
+.top,.head,.follow,.bar{justify-content:space-between}
+.top,.jump,.head,.follow,.bar{gap:1.2rem}
+.top{border-bottom:1px solid var(--line);padding:1rem 0}
+.brand{font:1.35rem var(--display);letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.row{gap:1.3rem}
+.row a,.langs a,.jump a,.bar a{font-size:.92rem}
+.langs{gap:.15rem}
+.langs a,.theme-toggle{display:inline-block;text-decoration:none;text-align:center;padding:.5rem .62rem;font:600 .85rem/1.4 var(--mono);border-radius:.42rem}
+.langs [aria-current=page]{background:var(--wash);color:var(--tag)}
+.theme-toggle{cursor:pointer;color:var(--ink);border:1px solid var(--line);margin-left:.5rem;background:var(--sheet)}
+[hidden]{display:none!important}
+.intro,.how{display:grid;grid-template-columns:1.23fr 1fr;gap:6%;padding:clamp(2rem,4.8vw,4.8rem) 0;align-items:center}
+.intro>*,.how>*,.parts>*{min-width:0}
+.kicker,.stamp,.part em,.label{font:500 .78rem/1.55 var(--mono);text-transform:uppercase;letter-spacing:.085em;color:var(--tag)}
+.kicker{margin:0 0 1rem}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,summary,.jump a,.row a{overflow-wrap:anywhere;hyphens:auto}
+h1{font:400 3.7rem/1.05 var(--display);font-size:clamp(2.4rem,4.65vw,4.4rem);letter-spacing:-.043em;max-width:19ch;text-wrap:balance}
+.lead{font-size:1.1rem;line-height:1.57;margin-top:1.2rem;max-width:49ch}
+p{color:var(--quiet)}
+.jump{margin-top:1.6rem}
+.action,.jump a.action{display:inline-block;max-width:100%;padding:.9rem 1.28rem;font-size:1rem;background:var(--button);color:var(--btntext);font-weight:650;line-height:1.4;text-decoration:none;border-radius:1.6rem}
+.action:hover{opacity:.9}
+.sample{background:var(--sheet);border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,2.4vw,2rem)}
+.stamp{display:flex;align-items:center;gap:.55rem;color:var(--accent);font-size:.74rem;letter-spacing:.065em}
+.stamp:before{content:'';flex:none;width:.55rem;height:.55rem;background:var(--accent);border-radius:50%}
+h2{font:400 2.1rem/1.14 var(--display);letter-spacing:-.025em;text-wrap:balance}
+.sample h2{margin:.75rem 0 1.2rem;font-size:1.73rem}
+details{border-top:1px solid var(--line)}
+summary{display:flex;align-items:baseline;cursor:pointer;list-style:none;padding:.87rem 0;font-weight:600;line-height:1.42;font-size:1rem}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'+';color:var(--accent);font:1.15rem var(--mono);margin-right:.9rem}
+details[open] summary::before{content:'−'}
+details[open] summary{color:var(--tag)}
+details p{padding:0 0 1rem 1.6rem;font-size:.95rem;line-height:1.55}
+.stage,.how,.follow,.bar{border-top:1px solid var(--line)}
+.stage,.follow{padding:clamp(2rem,4vw,3.8rem) 0}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.1rem;margin-top:1.6rem}
+.part em{display:flex;align-items:center;gap:1rem;color:var(--accent)}
+.part em::after{content:'';display:block;height:1px;flex:auto;background:var(--line)}
+.part h3{margin:.7rem 0 .45rem;font-size:1.16rem;font-weight:600;line-height:1.3}
+.part p,.how p{font-size:1rem}
+.how{align-items:start;grid-template-columns:1fr 1.23fr}
+.how h2,.follow h2{margin-bottom:1rem}
+.how a{display:inline-block;color:var(--tag);margin-top:1rem}
+.follow>div{max-width:62ch}
+.bar{padding:1.6rem 0}
+.bar .label{margin-bottom:0}
+.frame+.tk-rights{width:91%;max-width:1120px;padding-inline:0;color:var(--quiet)}
+@media(max-width:850px){
+.intro,.how{grid-template-columns:minmax(0,1fr);gap:2.1rem}
+.parts{grid-template-columns:minmax(0,1fr);gap:1.7rem}
+.lead{max-width:63ch}
+.part p,.how p{max-width:68ch}
+h1{max-width:22ch;font-size:clamp(2.25rem,8vw,3.6rem)}
+.top{gap:.6rem}.row{gap:1rem}
+}
+@media(max-width:620px){
+.top>.row{order:3;flex:0 0 100%;justify-content:space-between}.top .brand{font-size:1.03rem}
+.langs a,.theme-toggle{font-size:.8rem;padding:.5rem}.theme-toggle{margin-left:.18rem}
+.kicker{font-size:.74rem}h2{font-size:1.84rem}.lead{font-size:1.01rem}
+.frame{width:89%}.jump{gap:1rem}.sample{border-radius:.75rem}
+.bar .row{align-items:flex-start;flex-direction:column;gap:.8rem}
+}
+@media print{.top,.switch,.jump,.bar,.action,.tk-rights{display:none}body{background:white;color:black;font-size:11pt}p,.stamp,.kicker,.label{color:#222}h1{font-size:30pt}.sample{background:white}.intro,.how{display:block}.how>*,.sample{margin-top:1rem}.part,.sample,.how{break-inside:avoid}}
+
+/* Spacing also works in web views without flex gap. */
+.row,.jump,.stamp,.part em{gap:0}
+.stamp::before{margin-right:.6rem}
+.part em::after{margin-left:1rem}
+.row a+a{margin-left:1.35rem}
+.jump{margin-top:1.1rem}
+.jump a{margin:.65rem 1.15rem 0 0}
+.action::after,.pick a::after{content:'';display:inline-block;width:.4em;height:.4em;vertical-align:.12em;margin-left:.72em;transform:rotate(45deg);border-right:1.5px solid;border-top:1.5px solid}
+.follow .action{margin-block:.75rem}
+.top .row a{padding:.35rem 0}
+h1,h2,h3,summary{word-break:normal;overflow-wrap:break-word;overflow-wrap:anywhere}
+@media(max-width:620px){
+.top .row{margin-top:.8rem}
+.bar .row a+a{margin-left:0}.bar .row a{margin-top:.7rem}.bar .row{gap:0;width:100%}
+.jump a{margin:.9rem 1rem 0 0}.jump a.action{margin-right:1rem}
+.jump{margin-top:.7rem}
+}
+@media(max-width:380px){.top .row a+a{margin-left:.5rem}.brand,.top .brand{font-size:.98rem}.theme-toggle{margin-left:0}.langs a,.theme-toggle{padding:.43rem}}
