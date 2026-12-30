@@ -1,0 +1,40 @@
+.rev-intro{display:flex;gap:32px;align-items:center;justify-content:space-between;margin-top:-28px}
+.rev-lead{font-size:17px;line-height:1.55;color:var(--txt)}
+.rev-policy{margin-top:8px;max-width:640px;font-size:14px;line-height:1.55;color:var(--txt2)}
+.rev-btn{flex-shrink:0;min-height:46px;padding:12px 24px;border:1px solid var(--txt);border-radius:12px;background:var(--txt);color:var(--bg);font-size:16px;cursor:pointer;transition:opacity .2s}
+.rev-btn:hover{opacity:.85}.rev-btn:disabled{opacity:.5}
+.rev-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:32px}
+.rev-card,.rev-none{margin:0;padding:24px;border:1px solid var(--line2);border-radius:16px;background:var(--hov)}
+.rev-none{text-align:center;font-size:15px;color:var(--txt2)}
+.rev-stars{color:#f59e0b;letter-spacing:3px}
+.rev-card blockquote{margin:12px 0 16px;font-size:16px;line-height:1.6;color:var(--txt);white-space:pre-line}
+.rev-card figcaption{font-size:14px;color:var(--txt2)}
+.rev-dialog{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid var(--line2);border-radius:20px;background:var(--bg2);color:var(--txt);overflow:hidden}
+.rev-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+.rev-dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 26px)}
+.rev-dialog header,.rev-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line2)}
+.rev-foot{border:0;border-top:1px solid var(--line2)}
+.rev-dialog h3{font-size:22px;font-weight:400}
+.rev-x{width:44px;height:44px;border:0;border-radius:50%;background:var(--tag);color:var(--txt);font-size:24px;line-height:1;cursor:pointer}
+.rev-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:22px 24px;overflow-y:auto}
+.rev-body .wide,.rev-rate{grid-column:1/-1}
+.rev-body label{display:grid;gap:7px;align-content:start;font-size:15px}
+.rev-body small{font-size:13px;color:var(--txt2)}
+.rev-body input:not([type=radio],[type=checkbox],[hidden]),.rev-body select,.rev-body textarea{box-sizing:border-box;width:100%;padding:11px 13px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--txt);font-size:16px}
+.rev-body textarea{resize:vertical;min-height:110px}
+.rev-body ::placeholder{color:var(--txt2);opacity:1}
+.rev-body fieldset{margin:0;padding:0;border:0}
+.rev-body legend{margin-bottom:8px;padding:0;font-size:15px}
+.rev-rate label{position:relative;display:inline-block;width:44px;font-size:36px;line-height:44px;text-align:center;color:var(--txt2);cursor:pointer}
+.rev-rate input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.rev-rate label:has(input:checked),.rev-rate label:has(~ label input:checked){color:#f59e0b}
+.rev-rate label:has(:focus-visible){outline:2px solid var(--txt);border-radius:8px}
+.rev-body .rev-pub label,.rev-body .rev-consent{grid-template-columns:18px 1fr;gap:10px;line-height:1.5}
+.rev-pub label{padding:5px 0}
+.rev-pub input,.rev-consent input{width:17px;height:17px;margin:3px 0 0;accent-color:#f59e0b}
+.rev-dialog a{color:inherit;text-decoration:underline}
+.rev-dialog [role=status]{font-size:14px;line-height:1.5}
+#reviews :focus-visible{outline:2px solid var(--txt);outline-offset:2px}
+/* The page's custom cursor cannot be drawn above a modal dialog. */
+@media(pointer:fine){.rev-dialog,.rev-dialog *{cursor:auto!important}.rev-dialog button,.rev-dialog [type=radio],.rev-dialog [type=checkbox],.rev-dialog a{cursor:pointer!important}}
+@media(max-width:640px){.rev-intro{flex-direction:column;align-items:stretch;gap:20px}.rev-body{grid-template-columns:minmax(0,1fr);padding:18px}.rev-foot{flex-direction:column;align-items:stretch;padding:14px 18px}.rev-dialog [role=status]:empty{display:none}}
