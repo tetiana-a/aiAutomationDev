@@ -1907,7 +1907,7 @@ cs:{
   btn_details:"Detaily",btn_site:"Web ↗",btn_bot:"Telegram Bot ↗",btn_github:"GitHub ↗",
   hero_eyebrow:"IT specialista · automatizace a full-stack · AI Hlasoví Agenti · Full-Stack AI produkty",
   hero_hint:"Pohněte myší pro odhalení",
-  hero_desc:"Automatizuji každodenní práci a vytvářím AI asistenty, Telegram boty, CRM integrace, weby a webové aplikace. Působím v Brně, přijímám projekty z Česka, Ukrajiny, Evropy i celého světa.",cv_dl:"Životopis EN (PDF)",hero_h1:"AI automatizace, chatboti a webové aplikace pro firmy",
+  hero_desc:"Automatizuji každodenní práci a vytvářím AI asistenty, Telegram boty, CRM integrace, weby a webové aplikace. Působím v Brně, přijímám projekty z Česka, Ukrajiny, Evropy i celého světa.",cv_dl:"Životopis (PDF)",hero_h1:"AI automatizace, chatboti a webové aplikace pro firmy",
   stat_projects:"Projektů",stat_certs:"Certifikátů",stat_saas:"Live SaaS",stat_first:"AI-first přístup",
   about_title:"O mně",about_who_lbl:"Kdo jsem",
   about_who_p1:"<strong>Tetiana Kotolup</strong> — IT specialista · automatizace a full-stack. Vytvářím n8n automatizace, AI hlasové agenty, Telegram AI boty a full-stack AI SaaS produkty s Node.js, TypeScript, PostgreSQL, OpenAI, Anthropic Claude a React.",
@@ -2720,6 +2720,7 @@ function applyLang(lang){
   document.documentElement.setAttribute('data-lang',lang);
   document.documentElement.setAttribute('lang',lang==='uk'?'uk':lang==='ru'?'ru':lang==='cs'?'cs':'en');
   document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(t[k]!==undefined)el.innerHTML=t[k]});
+  document.querySelector('a.c-item[download]').href=lang==='cs'?'/Tetiana_Kotolup_Zivotopis_CZ.pdf':'/Tetiana_Kotolup_AI_Automation_Developer_Resume.pdf';
   const skNames=document.querySelectorAll('.sk-name');
   const skDescs=document.querySelectorAll('.sk-desc');
   skKeys.forEach(([nk,dk],i)=>{if(skNames[i]&&t[nk])skNames[i].innerHTML=t[nk];if(skDescs[i]&&t[dk])skDescs[i].innerHTML=t[dk]});
