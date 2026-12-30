@@ -1,6 +1,6 @@
 # Tetiana Kotolup — AI Automation Developer (n8n, CRM integrations, AI assistants)
 
-> Tetiana Kotolup is an AI automation developer based in Brno, Czech Republic. She builds n8n workflow automations, CRM and REST API integrations, AI chatbots and voice assistants, Telegram bots and full-stack web apps (Node.js, TypeScript, React, PostgreSQL/Supabase, OpenAI and Anthropic Claude). She works with companies in Prague and Brno and remotely with clients across Europe and worldwide, in Czech, English, Ukrainian and Russian. Open to freelance projects and full-time roles.
+> Tetiana Kotolup is an AI automation developer based in Brno, Czech Republic. She builds n8n workflow automations, CRM and REST API integrations, AI chatbots and voice assistants, Telegram bots and full-stack web apps (Node.js, TypeScript, React, PostgreSQL/Supabase, OpenAI and Anthropic Claude). She works with companies in Prague and Brno and remotely with clients across Europe and worldwide, in Czech, English, Ukrainian and Russian. Available for client projects first; also considers job offers. CRM and tools used in her own projects: Zoho CRM, Gmail, Google Sheets, Google Calendar, Slack, Telegram. No Raynet or Pipedrive projects to date.
 
 Name: Tetiana Kotolup (Ukrainian: Тетяна Котолуп; Russian: Татьяна Котолуп). Online handle: tetiana.dev, GitHub: tetiana-a.
 Location: Brno, Czech Republic. Works for: Prague, Brno, remote (Europe and worldwide).
