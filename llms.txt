@@ -4,6 +4,7 @@
 
 Name: Tetiana Kotolup (Ukrainian: Тетяна Котолуп; Russian: Татьяна Котолуп). Online handle: tetiana.dev, GitHub: tetiana-a.
 Location: Brno, Czech Republic. Works for: Prague, Brno, remote (Europe and worldwide).
+Business status: no active Czech trade licence (IČO) at present; available through employment or a DPP/DPČ agreement
 Contact: tetiana.kotolup.global@gmail.com · WhatsApp +420 608 317 700 · Telegram @tetiana_kotolup
 Profiles: [LinkedIn](https://www.linkedin.com/in/tetiana-kotolup/) · [GitHub](https://github.com/tetiana-a) · [YouTube](https://www.youtube.com/@TetianaKotolup) · [Instagram](https://www.instagram.com/tetiana.dev/) · [Telegram](https://t.me/tetiana_kotolup)
 Résumé (English, 1 page): https://tetianakotolup.com/Tetiana_Kotolup_AI_Automation_Developer_Resume.pdf
@@ -33,7 +34,7 @@ Résumé (English, 1 page): https://tetianakotolup.com/Tetiana_Kotolup_AI_Automa
 - [AI Trading Journal](https://tetianakotolup.com/19.html): personal trading workspace with a TradingView-style Pro Terminal on live Binance data, AI market forecast (technical summary + Claude analysis with live news), futures positioning, Polymarket macro odds, a forecast accuracy log, a gold and metals desk, strategy desk, pre-trade risk sizing, performance dashboard, MT5 import and server-side AI reviews; vanilla JavaScript and Supabase
 - [AURELIUS — Universal AI Search Agent](https://tetianakotolup.com/18.html): demo of an AI research agent — one query to sources, evidence checks, deduplication, CSV/XLSX/PDF/JSON export, Telegram delivery; Next.js, TypeScript
 - [Telegram → AI autoposting to 5 networks](https://tetiana-a.github.io/post/): one Telegram message becomes separate posts for LinkedIn, Facebook, Instagram, Threads and YouTube; AI drafts, human approval, 68-node n8n workflow; own tool, built with AI assistance (Claude), stated openly
-- [RealityPraha — AI ticket routing & SLA agent](https://tetianakotolup.com/17.html): classifies client e-mails for a real-estate office, assigns an owner, calculates SLA deadlines and escalates; n8n + OpenAI
+- [RealityPraha — AI ticket routing & SLA agent](https://tetianakotolup.com/17.html): course project, not a client: classifies e-mails for a model real-estate office, assigns an owner, calculates SLA deadlines and escalates; n8n + OpenAI
 
 ## Websites
 

@@ -662,6 +662,7 @@ body{font-size:16px;letter-spacing:.005em}
           <a href="https://www.facebook.com/profile.php?id=61584785812022" target="_blank" rel="noopener noreferrer" class="c-item"><div class="c-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 21v-7.5h2.6l.4-3H14V8.8c0-.9.3-1.5 1.6-1.5H17V4.6A20 20 0 0 0 14.8 4.5C12.6 4.5 11 5.8 11 8.3v2.2H8.5v3H11V21"/></svg></div>Facebook</a>
           <a href="https://tetianakotolup.com/" target="_blank" rel="noopener noreferrer" class="c-item"><div class="c-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>Portfolio</a>
           <a href="/Tetiana_Kotolup_AI_Automation_Developer_Resume.pdf" download class="c-item"><div class="c-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg></div><span data-i18n="cv_dl">Резюме EN (PDF)</span></a>
+          <p class="biz-note" data-i18n="biz_note" style="margin-top:14px;font-size:13px;line-height:1.55;color:var(--txt2)">Сейчас у меня нет активной предпринимательской лицензии (IČO). Сайт — это портфолио, а не форма заказа. Оплачиваемое сотрудничество возможно по трудовому договору или соглашению DPP/DPČ, а по счёту-фактуре — только после регистрации živnost.</p>
         </div>
       </div>
     </div>
@@ -1040,7 +1041,7 @@ body{font-size:16px;letter-spacing:.005em}
             <div class="job-title" data-i18n="job3_title">Автомобильные грузоперевозки — собственная лицензия</div>
             <div class="job-company" data-i18n="job3_company">ИП · Лицензия на деятельность</div>
           </div>
-          <div class="job-date" data-i18n="job3_date">Действует бессрочно с 30.10.2024</div>
+          <div class="job-date" data-i18n="job3_date">Получена 30.10.2024 · сейчас неактивна</div>
         </div>
         <ul class="job-list">
           <li data-i18n="job3_b1">Внутренние перевозки транспортом до 3,5 т (грузы или животные)</li>
@@ -1409,7 +1410,8 @@ en:{
   job2_b1:"Supplementary work agreement alongside the main position",
   job3_title:"Road Freight Transport — Own Business Permit",
   job3_company:"OSVČ · Trade licence",
-  job3_date:"Valid indefinitely from 30 Oct 2024",
+  job3_date:"Obtained 30 Oct 2024 · not active now",
+  biz_note:"I currently have no active trade licence (IČO). This site is a portfolio, not an order form. Paid work is possible through an employment contract or a DPP/DPČ agreement, and on invoice only after I register a trade.",
   job3_b1:"National transport with vehicles up to 3.5 t (goods or animals)",
   job3_b2:"International transport with vehicles up to 2.5 t (goods or animals)",
   job3_b3:"CZ-NACE classification: road freight transport",
@@ -1529,8 +1531,8 @@ en:{
       desc:"Downloads binary from URL inside n8n, uploads to specific Drive folder with smart filename generation logic.",
       tags:["n8n","HTTP (binary)","Google Drive API","Expressions","JavaScript"],
       site:null,bot:null,github:null},
-    {idx:"17/24",id:"realitka",cat:"flagship",img:"/img/cards/realitypraha.webp?v=2",short:"AI agent for a Prague real-estate office: reads client emails, assigns the right person, sets a deadline and escalates if nobody replies. Built in n8n.",title:"RealityPraha — AI Ticket Routing & SLA Agent",year:"2026",featured:true,
-      desc:"Autonomous AI agent for a Prague real estate office: classifies incoming client emails in under a minute (Chain-of-Thought), assigns the right owner, calculates SLA deadlines and runs 3-level escalation — zero human dispatchers. 24-node n8n workflow across two parallel tracks (inbound classification + SLA watcher).",
+    {idx:"17/24",id:"realitka",cat:"flagship",img:"/img/cards/realitypraha.webp?v=2",short:"Course project, an AI agent for a model real-estate office: reads client emails, assigns the right person, sets a deadline and escalates if nobody replies. Built in n8n.",title:"RealityPraha — AI Ticket Routing & SLA Agent",year:"2026",featured:true,
+      desc:"Course project. Autonomous AI agent for a model real estate office: classifies incoming client emails in under a minute (Chain-of-Thought), assigns the right owner, calculates SLA deadlines and runs 3-level escalation — zero human dispatchers. 24-node n8n workflow across two parallel tracks (inbound classification + SLA watcher).",
       tags:["n8n","OpenAI GPT-4o-mini","Chain of Thought","Google Sheets API","Slack API","Gmail OAuth2","SLA Logic"],
       site:"https://tetiana-a.github.io/realitka/",bot:null,github:"https://github.com/tetiana-a/realitka"},
     {idx:"24/24",id:"autoposting",cat:"flagship",img:"/img/cards/autoposting.webp",short:"One Telegram message becomes separate posts for LinkedIn, Facebook, Instagram, Threads and YouTube. AI writes the texts, a person approves, n8n publishes.",title:"Telegram → AI Autoposting to 5 networks",year:"2026",featured:true,
@@ -1673,7 +1675,8 @@ uk:{
   job2_b1:"Додаткова трудова угода паралельно з основною роботою",
   job3_title:"Автомобільні вантажні перевезення — власна ліцензія",
   job3_company:"ФОП · Ліцензія на діяльність",
-  job3_date:"Чинна безстроково з 30.10.2024",
+  job3_date:"Отримана 30.10.2024 · зараз неактивна",
+  biz_note:"Зараз я не маю активної підприємницької ліцензії (IČO). Сайт є портфоліо, а не формою замовлення. Оплачувана співпраця можлива за трудовим договором або угодою DPP/DPČ, а за рахунком-фактурою — лише після реєстрації živnost.",
   job3_b1:"Внутрішні перевезення транспортом до 3,5 т (вантажі або тварини)",
   job3_b2:"Міжнародні перевезення транспортом до 2,5 т (вантажі або тварини)",
   job3_b3:"Класифікація CZ-NACE: автомобільні вантажні перевезення",
@@ -1793,8 +1796,8 @@ uk:{
       desc:"Завантажує binary за URL всередині n8n, заливає в Google Drive з розумною назвою файлу.",
       tags:["n8n","HTTP (binary)","Google Drive API","Expressions","JavaScript"],
       site:null,bot:null,github:null},
-    {idx:"17/24",id:"realitka",cat:"flagship",img:"/img/cards/realitypraha.webp?v=2",short:"AI-агент для празької агенції нерухомості: читає листи клієнтів, призначає відповідального, ставить дедлайн і ескалює, якщо ніхто не відповів. Зроблено в n8n.",title:"RealityPraha — AI-агент маршрутизації тікетів та SLA",year:"2026",featured:true,
-      desc:"Автономний AI-агент для празького агентства нерухомості: класифікує вхідні листи клієнтів менш ніж за хвилину (Chain-of-Thought), призначає відповідального, розраховує дедлайни SLA та запускає 3-рівневу ескалацію — без диспетчерів-людей. 24-нодовий n8n-воркфлоу з двома паралельними треками (класифікація вхідних + SLA watcher).",
+    {idx:"17/24",id:"realitka",cat:"flagship",img:"/img/cards/realitypraha.webp?v=2",short:"Навчальний проєкт, AI-агент для умовної агенції нерухомості: читає листи клієнтів, призначає відповідального, ставить дедлайн і ескалює, якщо ніхто не відповів. Зроблено в n8n.",title:"RealityPraha — AI-агент маршрутизації тікетів та SLA",year:"2026",featured:true,
+      desc:"Навчальний проєкт. Автономний AI-агент для умовного агентства нерухомості: класифікує вхідні листи клієнтів менш ніж за хвилину (Chain-of-Thought), призначає відповідального, розраховує дедлайни SLA та запускає 3-рівневу ескалацію — без диспетчерів-людей. 24-нодовий n8n-воркфлоу з двома паралельними треками (класифікація вхідних + SLA watcher).",
       tags:["n8n","OpenAI GPT-4o-mini","Chain of Thought","Google Sheets API","Slack API","Gmail OAuth2","SLA Logic"],
       site:"https://tetiana-a.github.io/realitka/",bot:null,github:"https://github.com/tetiana-a/realitka"},
     {idx:"24/24",id:"autoposting",cat:"flagship",img:"/img/cards/autoposting.webp",short:"Одне повідомлення в Telegram стає окремими дописами для LinkedIn, Facebook, Instagram, Threads і YouTube. AI пише тексти, людина затверджує, n8n публікує.",title:"Telegram → AI-автопостинг у 5 мереж",year:"2026",featured:true,
@@ -1937,7 +1940,8 @@ cs:{
   job2_b1:"Doplňkový pracovní poměr souběžně s hlavním zaměstnáním",
   job3_title:"Silniční motorová dopravní činnost — vlastní oprávnění",
   job3_company:"OSVČ · Živnostenský list",
-  job3_date:"Platnost na dobu neurčitou od 30. 10. 2024",
+  job3_date:"Získáno 30. 10. 2024 · nyní neaktivní",
+  biz_note:"V současné době nemám aktivní živnostenské oprávnění (IČO). Web je portfolio, ne objednávkový formulář. Placená spolupráce je možná v pracovním poměru nebo na DPP/DPČ, na fakturu až po ohlášení živnosti.",
   job3_b1:"Vnitrostátní přeprava vozidly do 3,5 t (vozidly nebo soupravami pro zvířata nebo věci)",
   job3_b2:"Mezinárodní přeprava vozidly do 2,5 t (vozidly nebo soupravami pro zvířata nebo věci)",
   job3_b3:"Klasifikace CZ-NACE: silniční nákladní doprava",
@@ -2057,8 +2061,8 @@ cs:{
       desc:"Stáhne binary z URL v n8n, nahraje do Google Drive složky se smart názvem souboru.",
       tags:["n8n","HTTP (binary)","Google Drive API","Expressions","JavaScript"],
       site:null,bot:null,github:null},
-    {idx:"17/24",id:"realitka",cat:"flagship",img:"/img/cards/realitypraha.webp?v=2",short:"AI agent pro pražskou realitní kancelář: čte e-maily klientů, přidělí správného člověka, nastaví termín a eskaluje, když nikdo neodpoví. Postaveno v n8n.",title:"RealityPraha — AI agent pro směrování tiketů a SLA",year:"2026",featured:true,
-      desc:"Autonomní AI agent pro pražskou realitní kancelář: klasifikuje příchozí e-maily klientů za méně než minutu (Chain-of-Thought), přiřadí odpovědnou osobu, vypočítá SLA termíny a spouští 3-úrovňovou eskalaci — bez lidských dispečerů. n8n workflow o 24 uzlech ve dvou paralelních drahách (klasifikace příchozích + SLA watcher).",
+    {idx:"17/24",id:"realitka",cat:"flagship",img:"/img/cards/realitypraha.webp?v=2",short:"Studijní projekt, AI agent pro modelovou realitní kancelář: čte e-maily klientů, přidělí správného člověka, nastaví termín a eskaluje, když nikdo neodpoví. Postaveno v n8n.",title:"RealityPraha — AI agent pro směrování tiketů a SLA",year:"2026",featured:true,
+      desc:"Studijní projekt. Autonomní AI agent pro modelovou realitní kancelář: klasifikuje příchozí e-maily klientů za méně než minutu (Chain-of-Thought), přiřadí odpovědnou osobu, vypočítá SLA termíny a spouští 3-úrovňovou eskalaci — bez lidských dispečerů. n8n workflow o 24 uzlech ve dvou paralelních drahách (klasifikace příchozích + SLA watcher).",
       tags:["n8n","OpenAI GPT-4o-mini","Chain of Thought","Google Sheets API","Slack API","Gmail OAuth2","SLA Logic"],
       site:"https://tetiana-a.github.io/realitka/",bot:null,github:"https://github.com/tetiana-a/realitka"},
     {idx:"24/24",id:"autoposting",cat:"flagship",img:"/img/cards/autoposting.webp",short:"Z jedné zprávy v Telegramu vzniknou samostatné příspěvky pro LinkedIn, Facebook, Instagram, Threads a YouTube. AI napíše texty, člověk je schválí, n8n je zveřejní.",title:"Telegram → AI autoposting do 5 sítí",year:"2026",featured:true,
@@ -2201,7 +2205,8 @@ it:{
   job2_b1:"Contratto di lavoro supplementare parallelo alla posizione principale",
   job3_title:"Trasporto Merci su Strada — Licenza Aziendale Propria",
   job3_company:"OSVČ · Licenza commerciale",
-  job3_date:"Valida a tempo indeterminato dal 30 ott 2024",
+  job3_date:"Ottenuta il 30 ott 2024 · ora non attiva",
+  biz_note:"Al momento non ho una licenza commerciale attiva (IČO). Questo sito è un portfolio, non un modulo d'ordine. Il lavoro retribuito è possibile con un contratto di lavoro o un accordo DPP/DPČ, e con fattura solo dopo la registrazione dell'attività.",
   job3_b1:"Trasporto nazionale con veicoli fino a 3,5 t (merci o animali)",
   job3_b2:"Trasporto internazionale con veicoli fino a 2,5 t (merci o animali)",
   job3_b3:"Classificazione CZ-NACE: trasporto merci su strada",
@@ -2321,8 +2326,8 @@ it:{
       desc:"Scarica i dati binari da un URL all'interno di n8n, li carica in una cartella Drive specifica con logica di generazione automatica del nome file.",
       tags:["n8n","HTTP (binary)","Google Drive API","Expressions","JavaScript"],
       site:null,bot:null,github:null},
-    {idx:"17/24",id:"realitka",cat:"flagship",img:"/img/cards/realitypraha.webp?v=2",short:"Agente AI per un'agenzia immobiliare di Praga: legge le email dei clienti, assegna la persona giusta, fissa una scadenza e scala se nessuno risponde. Realizzato in n8n.",title:"RealityPraha — Agente AI per Instradamento Ticket e SLA",year:"2026",featured:true,
-      desc:"Agente AI autonomo per un'agenzia immobiliare di Praga: classifica le email in arrivo dei clienti in meno di un minuto (Chain-of-Thought), assegna il responsabile corretto, calcola le scadenze SLA ed esegue un'escalation a 3 livelli — zero dispatcher umani. Workflow n8n a 24 nodi su due percorsi paralleli (classificazione in entrata + monitoraggio SLA).",
+    {idx:"17/24",id:"realitka",cat:"flagship",img:"/img/cards/realitypraha.webp?v=2",short:"Progetto di studio, agente AI per un'agenzia immobiliare modello: legge le email dei clienti, assegna la persona giusta, fissa una scadenza e scala se nessuno risponde. Realizzato in n8n.",title:"RealityPraha — Agente AI per Instradamento Ticket e SLA",year:"2026",featured:true,
+      desc:"Progetto di studio. Agente AI autonomo per un'agenzia immobiliare modello: classifica le email in arrivo dei clienti in meno di un minuto (Chain-of-Thought), assegna il responsabile corretto, calcola le scadenze SLA ed esegue un'escalation a 3 livelli — zero dispatcher umani. Workflow n8n a 24 nodi su due percorsi paralleli (classificazione in entrata + monitoraggio SLA).",
       tags:["n8n","OpenAI GPT-4o-mini","Chain of Thought","Google Sheets API","Slack API","Gmail OAuth2","SLA Logic"],
       site:"https://tetiana-a.github.io/realitka/",bot:null,github:"https://github.com/tetiana-a/realitka"},
     {idx:"24/24",id:"autoposting",cat:"flagship",img:"/img/cards/autoposting.webp",short:"Un messaggio Telegram diventa post separati per LinkedIn, Facebook, Instagram, Threads e YouTube. L’AI scrive i testi, una persona approva, n8n pubblica.",title:"Telegram → Autoposting AI su 5 social",year:"2026",featured:true,
@@ -2467,7 +2472,8 @@ i18n.ru={
   job2_b1:"Дополнительное трудовое соглашение параллельно с основной работой",
   job3_title:"Автомобильные грузоперевозки — собственная лицензия",
   job3_company:"ИП · Лицензия на деятельность",
-  job3_date:"Действует бессрочно с 30.10.2024",
+  job3_date:"Получена 30.10.2024 · сейчас неактивна",
+  biz_note:"Сейчас у меня нет активной предпринимательской лицензии (IČO). Сайт — это портфолио, а не форма заказа. Оплачиваемое сотрудничество возможно по трудовому договору или соглашению DPP/DPČ, а по счёту-фактуре — только после регистрации živnost.",
   job3_b1:"Внутренние перевозки транспортом до 3,5 т (грузы или животные)",
   job3_b2:"Международные перевозки транспортом до 2,5 т (грузы или животные)",
   job3_b3:"Классификация CZ-NACE: автомобильные грузоперевозки",
@@ -2541,7 +2547,7 @@ i18n.ru={
       "monthly-sales":["Ежемесячная аналитика продаж","Детерминированный процесс рассчитывает количество заказов, выручку и средний чек за текущий месяц по данным Google Sheets."],
       "img-url-drive":["Изображение по URL → Google Drive","Загружает бинарный файл по URL внутри n8n и сохраняет его в нужную папку Google Drive с автоматически созданным именем."],
       autoposting:["Telegram → AI-автопостинг в 5 соцсетей","Одно сообщение в Telegram превращается в отдельные посты для LinkedIn, Facebook, Instagram, Threads и YouTube. AI пишет тексты, человек утверждает, n8n публикует.","Одно сообщение в Telegram превращается в отдельные посты для LinkedIn, Facebook, Instagram, Threads и YouTube. AI пишет тексты, человек утверждает, n8n публикует."],
-      realitka:["RealityPraha — AI-агент маршрутизации тикетов и SLA","Автономный AI-агент для пражского агентства недвижимости: классифицирует входящие письма клиентов менее чем за минуту (Chain-of-Thought), назначает ответственного, рассчитывает дедлайны SLA и запускает 3-уровневую эскалацию — без диспетчеров-людей. n8n-воркфлоу из 24 узлов на двух параллельных треках (классификация входящих + SLA watcher)."],
+      realitka:["RealityPraha — AI-агент маршрутизации тикетов и SLA","Учебный проект. Автономный AI-агент для условного агентства недвижимости: классифицирует входящие письма клиентов менее чем за минуту (Chain-of-Thought), назначает ответственного, рассчитывает дедлайны SLA и запускает 3-уровневую эскалацию — без диспетчеров-людей. n8n-воркфлоу из 24 узлов на двух параллельных треках (классификация входящих + SLA watcher)."],
       aurelius:["AURELIUS — Universal AI Search Agent","Демо агента для исследований и сбора данных: один запрос на естественном языке проходит через источники, исследование, проверку доказательств и дедупликацию до структурированного результата с экспортом CSV/XLSX/PDF/JSON и доставкой в Telegram. Quality Gate, память источников, резервные провайдеры, защита от SSRF и 44 регрессионных теста. Интерфейс RU/EN; данные в демо — иллюстративные."],
       tradingjournal:["AI Trading Journal","Личная трейдинговая операционная система с Pro Terminal в стиле TradingView на живых потоках рыночных данных (до 16 графиков, 38 индикаторов, реплей, тестер стратегий, скринер, алерты), AI-прогнозом рынка (техническая сводка на 8 таймфреймах + анализ Claude со свежими новостями через Supabase Edge Function), позиционированием на фьючерсах, макровероятностями Polymarket, журналом точности, который оценивает каждый прогноз, и разделом «Золото и металлы» с курсом из 9 модулей. А также Strategy Desk, расчёт риска до входа, дашборд результатов, AI-разборы на сервере, сохранение в Supabase, импорт MT5 только для чтения и Prop Risk Guard со STOP DAY. 205 автотестов. Учебный инструмент, не финансовая рекомендация."],
       inizio:["SERP Extractor — тестовое задание INIZIO","Практическое тестовое задание для INIZIO (Collabim): страница с одним полем, которая возвращает органические результаты 1-й страницы Google для google.cz — без рекламы, карты и «Люди также спрашивают» — с выгрузкой в JSON или CSV (RFC 4180, для Excel). Разбирает новые ссылки Google /goto. Node.js 22, TypeScript, Express 5; 61 юнит-тест, e2e в Playwright на 9 устройствах, axe WCAG 2.2 AA, Docker Compose, GitHub Actions, автодеплой на Vercel."]
