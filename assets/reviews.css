@@ -4,8 +4,18 @@
 .rev-btn{flex-shrink:0;min-height:46px;padding:12px 24px;border:1px solid var(--txt);border-radius:12px;background:var(--txt);color:var(--bg);font-size:16px;cursor:pointer;transition:opacity .2s}
 .rev-btn:hover{opacity:.85}.rev-btn:disabled{opacity:.5}
 .rev-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:32px}
-.rev-card,.rev-none{margin:0;padding:24px;border:1px solid var(--line2);border-radius:16px;background:var(--hov)}
-.rev-none{text-align:center;font-size:15px;color:var(--txt2)}
+.rev-card{margin:0;padding:24px;border:1px solid var(--line2);border-radius:16px;background:var(--hov)}
+.rev-none{margin-top:32px;font-size:16px;color:var(--txt)}
+.rev-none+.rev-list{margin-top:16px}
+.rev-demo{display:grid;gap:8px;padding:0 0 20px;overflow:hidden;color:var(--txt);text-decoration:none;transition:transform .25s,border-color .25s}
+.rev-demo:hover{transform:translateY(-3px);border-color:var(--txt2)}
+.rev-demo img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.rev-demo :not(img){padding:0 20px}
+.rev-demo b{margin-top:8px;font-size:19px}
+.rev-demo span{font-size:15px;line-height:1.5;color:var(--txt2)}
+.rev-demo em{font-size:15px;font-style:normal;text-decoration:underline;text-underline-offset:4px}
+.rev-code{margin-top:18px;font-size:15px}.rev-code a{color:var(--txt2);text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){.rev-demo{transition:none}.rev-demo:hover{transform:none}}
 .rev-stars{color:#f59e0b;letter-spacing:3px}
 .rev-card blockquote{margin:12px 0 16px;font-size:16px;line-height:1.6;color:var(--txt);white-space:pre-line}
 .rev-card figcaption{font-size:14px;color:var(--txt2)}
